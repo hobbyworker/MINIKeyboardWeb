@@ -105,7 +105,11 @@ branchés, un bouton à côté de l’état de la connexion permet de choisir ce
 | Attribut | |
 |---|---|
 | `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
-| `theme` | `light` ou `dark`. Sans lui, l’app suit le mode sombre de la page – `data-theme` (comme le pose Hugo FixIt), une classe `dark` ou un `color-scheme` en ligne sur `<html>` ou `<body>` – et sinon le système. |
+
+Le mode clair ou sombre suit le réglage de l’appareil. Pour que l’app suive le mode sombre de la page, donnez à
+l’élément un `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` reprend celui de la page, ou
+`minikeyboard-app { color-scheme: dark; }` tant que la page est sombre. L’app ne lit pas les marques de mode sombre
+propres à chaque site.
 
 L’app dessine dans une shadow root, si bien que les styles de la page et ceux de l’app ne se mélangent pas ; elle
 reprend la police de la page. Elle n’a ni nom, ni icône, ni liens à elle – ceux-ci appartiennent à la page. Les textes

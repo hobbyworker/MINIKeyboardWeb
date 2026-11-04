@@ -1,10 +1,11 @@
 // <minikeyboard-app>: the app as an element of someone else's page. It draws in a shadow root of its own, so the page's
 // styles and the app's never meet, and it is the composition root — the one place that knows every layer.
 //
-// Attributes: `lang` — the page's language (`ko`, `pt`, `zh-hans` …), `theme` — `light` or `dark`. Without them the app
-// follows the page: the `lang` of the element or an ancestor, and the page's dark mode (see page.ts), else the system's.
-// A development build also takes `simulator` — a simulated model's ID, e.g. `1189:8840-6-1-10` — to start on that
-// keyboard.
+// Attribute: `lang` — the page's language (`ko`, `pt-br`, `zh-hans` …); without it, the `lang` of the element or an
+// ancestor (see page.ts). Light or dark is the CSS colour scheme the page gives the element — `minikeyboard-app {
+// color-scheme: inherit; }` passes the page's on — and else the device's setting; the app reads no site's own marks of
+// dark mode. A development build also takes `simulator` — a simulated model's ID, e.g. `1189:8840-6-1-10` — to start on
+// that keyboard.
 //
 // Event: `minikeyboard`, bubbling out to the page, its detail what happened (EditorEvent — a connection, a read, a save,
 // a problem; kinds and outcomes, never the keys' settings). A build of its own can subclass the element and give
@@ -39,8 +40,8 @@ import {
 import { DeviceLogModel, EditorModel, setModifierStyle } from "$presentation";
 import App from "$ui/App.svelte";
 import { setLanguage } from "$ui/l10n.svelte";
-import type { AppFooter, Platform, Theme } from "$ui/props";
-import { pageLanguage, pageTheme } from "./page";
+import type { AppFooter, Platform } from "$ui/props";
+import { pageLanguage } from "./page";
 
 export const TAG = "minikeyboard-app";
 
@@ -58,9 +59,8 @@ function platform(): Platform {
 }
 
 export class MiniKeyboardElement extends HTMLElement {
-    static observedAttributes = ["lang", "theme"];
+    static observedAttributes = ["lang"];
 
-    #props = $state({ theme: "auto" as Theme });
     #teardown: (() => void) | null = null;
 
     /** What the app draws below itself; none here. A build of its own overrides it. */
@@ -104,7 +104,6 @@ export class MiniKeyboardElement extends HTMLElement {
         const stopLog = deviceLog.start();
 
         const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
-        const props = this.#props;
         const app = mount(App, {
             target: root,
             props: {
@@ -114,15 +113,12 @@ export class MiniKeyboardElement extends HTMLElement {
                 platform: computer,
                 // A development build offers every simulated model; the published one, the kinds people have.
                 allSimulators: import.meta.env.DEV,
-                get theme() {
-                    return props.theme;
-                },
             },
         });
-        // The page may change its language or dark mode while the app is open (a theme switch).
+        // The page may change its language while the app is open.
         const page = new MutationObserver(() => this.#follow());
         for (const element of [document.documentElement, document.body]) {
-            page.observe(element, { attributes: true, attributeFilter: ["lang", "data-theme", "class", "style"] });
+            page.observe(element, { attributes: true, attributeFilter: ["lang"] });
         }
         this.#teardown = () => {
             page.disconnect();
@@ -143,14 +139,9 @@ export class MiniKeyboardElement extends HTMLElement {
         if (this.#teardown) this.#follow();
     }
 
-    /** The language and theme the element was given, or else the page's. */
+    /** The language the element was given, or else the page's. */
     #follow(): void {
         void setLanguage(pageLanguage(this, this.parentElement?.closest("[lang]"), document.documentElement));
-        const theme = this.getAttribute("theme");
-        this.#props.theme =
-            theme === "light" || theme === "dark"
-                ? theme
-                : (pageTheme(document.documentElement, document.body) ?? "auto");
     }
 
     #initialSource(): KeyboardSource {

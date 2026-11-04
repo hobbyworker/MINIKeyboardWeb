@@ -95,7 +95,11 @@ status chooses the one to open.
 | Attribute | |
 |---|---|
 | `lang` | The page's language — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (region forms such as `ko-KR` or `zh-TW` work too). Anything else is English. Without it, the page's: the `lang` of the element or an ancestor, up to `<html>`. |
-| `theme` | `light` or `dark`. Without it the app follows the page's dark mode — `data-theme` (as Hugo FixIt sets it), a `dark` class or an inline `color-scheme` on `<html>` or `<body>` — and else the system. |
+
+Light or dark follows the device's setting. For the app to follow the page's dark mode, give the element a
+`color-scheme`: `minikeyboard-app { color-scheme: inherit; }` takes the page's, or
+`minikeyboard-app { color-scheme: dark; }` while the page is dark. The app doesn't read a site's own marks of dark
+mode.
 
 The app draws in a shadow root, so the page's styles and the app's don't mix; it takes the page's font. It has no
 name, icon or links of its own — those belong to the page. Each language's words are a file beside `minikeyboard.js`,

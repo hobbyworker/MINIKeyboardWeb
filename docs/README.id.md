@@ -102,7 +102,11 @@ ketik yang diizinkan tercolok, pilih papan ketik yang akan dibuka dengan tombol 
 | Atribut | |
 |---|---|
 | `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
-| `theme` | `light` atau `dark`. Tanpa atribut ini, aplikasi mengikuti mode gelap halaman — `data-theme` (seperti yang dipasang Hugo FixIt), kelas `dark`, atau `color-scheme` inline pada `<html>` atau `<body>` — dan jika tidak ada, sistem. |
+
+Terang atau gelap mengikuti pengaturan perangkat. Agar aplikasi mengikuti mode gelap halaman, berikan `color-scheme`
+pada elemen — `minikeyboard-app { color-scheme: inherit; }` mengambil milik halaman, atau
+`minikeyboard-app { color-scheme: dark; }` selama halaman gelap. Aplikasi tidak membaca penanda mode gelap milik
+masing-masing situs.
 
 Aplikasi menggambar di dalam shadow root, sehingga gaya halaman dan gaya aplikasi tidak bercampur; fonnya diambil dari
 halaman. Aplikasi tidak punya nama, ikon, atau tautan sendiri — semua itu milik halaman. Teks setiap bahasa berada di

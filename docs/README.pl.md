@@ -102,7 +102,11 @@ jest kilka dozwolonych klawiatur, przycisk obok stanu połączenia wybiera tę, 
 | Atrybut | |
 |---|---|
 | `lang` | Język strony — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (działają też formy z regionem, takie jak `ko-KR` czy `zh-TW`). Każda inna wartość oznacza angielski. Bez niego — język strony: `lang` elementu lub przodka, aż do `<html>`. |
-| `theme` | `light` lub `dark`. Bez tego atrybutu aplikacja używa trybu ciemnego strony — `data-theme` (tak jak ustawia go Hugo FixIt), klasy `dark` lub `color-scheme` w stylu wbudowanym na `<html>` albo `<body>` — a w przeciwnym razie ustawienia systemu. |
+
+Jasny lub ciemny wygląd podąża za ustawieniem urządzenia. Aby aplikacja podążała za trybem ciemnym strony, nadaj
+elementowi `color-scheme` — `minikeyboard-app { color-scheme: inherit; }` przejmuje ten ze strony, a
+`minikeyboard-app { color-scheme: dark; }` można dać, gdy strona jest ciemna. Aplikacja nie odczytuje własnych
+oznaczeń trybu ciemnego witryny.
 
 Aplikacja rysuje w shadow root, więc style strony i aplikacji się nie mieszają; czcionkę przejmuje ze strony. Nie ma
 własnej nazwy, ikony ani linków — to należy do strony. Teksty każdego języka są w pliku obok `minikeyboard.js`,

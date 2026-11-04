@@ -104,7 +104,11 @@ geöffnet wird.
 | Attribut | |
 |---|---|
 | `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
-| `theme` | `light` oder `dark`. Ohne das Attribut folgt die App dem dunklen Modus der Seite – `data-theme` (wie Hugo FixIt es setzt), einer Klasse `dark` oder einem Inline-`color-scheme` an `<html>` oder `<body>` – und sonst dem System. |
+
+Hell oder dunkel folgt der Einstellung des Geräts. Soll die App dem Dunkelmodus der Seite folgen, gib dem Element ein
+`color-scheme` – `minikeyboard-app { color-scheme: inherit; }` übernimmt das der Seite, oder
+`minikeyboard-app { color-scheme: dark; }`, solange die Seite dunkel ist. Eigene Kennzeichen einer Website für den
+Dunkelmodus liest die App nicht.
 
 Die App zeichnet in einem Shadow Root, daher vermischen sich die Stile der Seite und die der App nicht; die Schrift
 übernimmt sie von der Seite. Sie hat keinen eigenen Namen, kein Symbol und keine Links – die gehören zur Seite. Die

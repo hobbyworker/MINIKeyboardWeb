@@ -5,25 +5,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>MINIKeyboard Web — development page</title>
         <!-- For development only: a stand-in for the page that holds the app, with a header and footer of its own,
-             and switches for the language, the theme and the width the page gives the app. -->
+             and switches for the language, the page's dark mode and the width the page gives the app. -->
         <style>
+            /* The page's colour scheme as Hugo FixIt 1.0 sets it: data-theme-mode on <html>, auto by default. */
             :root {
                 color-scheme: light dark;
-                --page: #ffffff;
-                --text: #1d1d1f;
-                --line: #d2d2d7;
+                --page: light-dark(#ffffff, #16161a);
+                --text: light-dark(#1d1d1f, #e8e8ed);
+                --line: light-dark(#d2d2d7, #3a3a3f);
             }
-            :root[data-theme="dark"] {
-                --page: #16161a;
-                --text: #e8e8ed;
-                --line: #3a3a3f;
+            :root[data-theme-mode="light"] {
+                color-scheme: light;
             }
-            @media (prefers-color-scheme: dark) {
-                :root:not([data-theme="light"]) {
-                    --page: #16161a;
-                    --text: #e8e8ed;
-                    --line: #3a3a3f;
-                }
+            :root[data-theme-mode="dark"] {
+                color-scheme: dark;
+            }
+            /* The one line a page adds for the app to follow its colour scheme; without it the app follows the device. */
+            minikeyboard-app {
+                color-scheme: inherit;
             }
             body {
                 margin: 0;
@@ -69,6 +68,7 @@
                     <option>zh-hans</option>
                     <option>zh-hant</option>
                     <option>es</option>
+                    <option>pt-br</option>
                     <option>pt</option>
                     <option>fr</option>
                     <option>de</option>
@@ -79,9 +79,9 @@
                 </select>
             </label>
             <label
-                >Theme
+                >Dark mode
                 <select id="theme">
-                    <option value="">auto</option>
+                    <option>auto</option>
                     <option>light</option>
                     <option>dark</option>
                 </select>
@@ -102,22 +102,14 @@
         <footer>Host page footer (stand-in)</footer>
         <script type="module">
             // ?lang=ko&theme=dark&width=420&simulator=1189:8840-6-1-10 — set before the element is defined, so a
-            // screenshot can open on any scene.
+            // screenshot can open on any scene. The theme is the page's (data-theme-mode); the element is given none.
             const params = new URLSearchParams(location.search);
             const app = document.getElementById("app");
             const lang = document.getElementById("lang");
             const theme = document.getElementById("theme");
             const width = document.getElementById("width");
             const main = document.getElementById("main");
-            const applyTheme = (value) => {
-                if (value) {
-                    app.setAttribute("theme", value);
-                    document.documentElement.dataset.theme = value;
-                } else {
-                    app.removeAttribute("theme");
-                    delete document.documentElement.dataset.theme;
-                }
-            };
+            const applyTheme = (value) => (document.documentElement.dataset.themeMode = value);
             if (params.get("lang")) lang.value = params.get("lang");
             if (params.get("theme")) theme.value = params.get("theme");
             if (params.get("width")) main.style.maxWidth = params.get("width") + "px";

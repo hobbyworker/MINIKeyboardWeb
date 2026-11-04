@@ -101,7 +101,11 @@ botão ao lado do status da conexão escolhe qual abrir.
 | Atributo | |
 |---|---|
 | `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ancestral, até o `<html>`. |
-| `theme` | `light` ou `dark`. Sem ele, o app segue o modo escuro da página — `data-theme` (como o Hugo FixIt define), uma classe `dark` ou um `color-scheme` inline em `<html>` ou `<body>` — e, se não houver, o sistema. |
+
+Claro ou escuro segue o ajuste do dispositivo. Para o app seguir o modo escuro da página, dê ao elemento um
+`color-scheme` — `minikeyboard-app { color-scheme: inherit; }` herda o da página, ou
+`minikeyboard-app { color-scheme: dark; }` enquanto a página estiver escura. O app não lê as marcas de modo escuro
+próprias de cada site.
 
 O app desenha em um shadow root, então os estilos da página e os do app não se misturam; ele usa a fonte da página.
 Ele não tem nome, ícone nem links próprios — isso fica a cargo da página. Os textos de cada idioma ficam em um arquivo

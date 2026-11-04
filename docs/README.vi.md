@@ -99,7 +99,10 @@ hãy chọn bàn phím cần mở bằng nút bên cạnh trạng thái kết n�
 | Thuộc tính | |
 |---|---|
 | `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
-| `theme` | `light` hoặc `dark`. Nếu không có, ứng dụng theo chế độ tối của trang — `data-theme` (như Hugo FixIt đặt), lớp `dark` hoặc `color-scheme` nội tuyến trên `<html>` hay `<body>` — và nếu không có thì theo hệ thống. |
+
+Sáng hay tối theo cài đặt của thiết bị. Để ứng dụng theo chế độ tối của trang, hãy đặt `color-scheme` cho phần tử —
+`minikeyboard-app { color-scheme: inherit; }` lấy theo trang, hoặc `minikeyboard-app { color-scheme: dark; }` khi
+trang đang tối. Ứng dụng không đọc các dấu hiệu chế độ tối riêng của từng trang web.
 
 Ứng dụng vẽ trong shadow root, nên kiểu dáng của trang và của ứng dụng không lẫn vào nhau; phông chữ thì lấy theo
 trang. Ứng dụng không có tên, biểu tượng hay liên kết riêng — những thứ đó thuộc về trang. Văn bản của từng ngôn ngữ là

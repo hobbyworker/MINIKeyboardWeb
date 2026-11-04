@@ -72,7 +72,8 @@ MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相�
 | 屬性 | |
 |---|---|
 | `lang` | 頁面的語言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`pt-br`、`pt`、`fr`、`de`、`it`、`pl`、`id`、`vi`（`ko-KR`、`zh-TW` 這類帶地區的形式也可以）。其他值一律為英文。未指定時跟隨頁面：元素或其祖先（直到 `<html>`）的 `lang`。 |
-| `theme` | `light` 或 `dark`。未指定時跟隨頁面的深色模式（`<html>` 或 `<body>` 上的 `data-theme`（Hugo FixIt 的做法）、`dark` 類別或行內的 `color-scheme`），都沒有時跟隨系統。 |
+
+淺色或深色會依照裝置的設定。若要依照頁面的深色模式，請為元素指定 `color-scheme`：`minikeyboard-app { color-scheme: inherit; }` 會沿用頁面的設定，也可以在頁面為深色時指定 `minikeyboard-app { color-scheme: dark; }`。App 不會讀取各網站自己的深色模式標記。
 
 App 在 shadow root 中繪製，因此頁面的樣式和 App 的樣式不會混在一起；字型沿用頁面的字型。App 沒有自己的名稱、圖像或連結——這些由頁面負責。各語言的文字是 `minikeyboard.js` 旁邊的檔案，選擇該語言時以 `minikeyboard.js` 為基準依相對路徑載入——請將整個 `dist/` 資料夾一起部署。
 

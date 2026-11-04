@@ -87,7 +87,11 @@ MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 �
 | 속성 | |
 |---|---|
 | `lang` | 페이지의 언어 — `en` · `ko` · `ja` · `zh-hans` · `zh-hant` · `es` · `pt-br` · `pt` · `fr` · `de` · `it` · `pl` · `id` · `vi` (`ko-KR` · `zh-TW` 같은 지역 꼴도 됩니다). 그 밖에는 영어입니다. 없으면 페이지의 것 — 요소나 그 조상(`<html>` 까지)의 `lang` 을 따릅니다. |
-| `theme` | `light` 또는 `dark`. 없으면 페이지의 다크 모드 — `<html>` 이나 `<body>` 의 `data-theme`(Hugo FixIt 처럼), `dark` 클래스, 인라인 `color-scheme` — 를, 그것도 없으면 시스템을 따릅니다. |
+
+밝게 · 어둡게는 기기 설정을 따릅니다. 페이지의 다크 모드를 따르게 하려면 요소에 `color-scheme` 을 주세요 —
+`minikeyboard-app { color-scheme: inherit; }` 은 페이지의 것을 물려받고, 페이지가 어두울 때
+`minikeyboard-app { color-scheme: dark; }` 를 줄 수도 있습니다. 앱은 사이트마다 다른 다크 모드 표시(속성 · 클래스)를
+읽지 않습니다.
 
 앱은 shadow root 에 그리므로 페이지의 스타일과 앱의 스타일이 섞이지 않고, 글꼴은 페이지의 것을 물려받습니다. 앱에는 이름 ·
 아이콘 · 링크가 없습니다 — 그것은 페이지의 몫입니다. 언어마다의 문구는 `minikeyboard.js` 옆의 파일이고, 그 언어를 고를 때

@@ -15,13 +15,12 @@
     import { Live } from "./live.svelte";
     import { noticeMessage } from "./names";
     import PermissionGuide from "./PermissionGuide.svelte";
-    import type { AppFooter, Platform, Theme } from "./props";
+    import type { AppFooter, Platform } from "./props";
 
     let {
         editor,
         deviceLog,
         footer: Footer = null,
-        theme,
         platform,
         allSimulators,
     }: {
@@ -29,7 +28,6 @@
         deviceLog: DeviceLogModel;
         /** A build's own content below the app (none in this one). */
         footer?: AppFooter | null;
-        theme: Theme;
         platform: Platform;
         allSimulators: boolean;
     } = $props();
@@ -116,7 +114,7 @@
     }
 </script>
 
-<div class="app" data-theme={theme}>
+<div class="app">
     <Header
         {ed}
         {platform}
@@ -241,83 +239,64 @@
 </div>
 
 <style>
+    /* Light or dark: the colour scheme the page gives the element — `minikeyboard-app { color-scheme: inherit; }` passes
+       the page's on — and else the device's setting. Not inline on the element, which the page couldn't override. */
     :global(:host) {
         display: block;
+        color-scheme: light dark;
     }
 
-    /* The colours, light and dark. The page says which with `theme`; `auto` follows the system. */
+    /* The colours, each one light or dark by that colour scheme. */
     .app {
-        --mk-fg: #1d1d21;
-        --mk-dim: rgb(29 29 33 / 0.62);
-        --mk-surface: #ffffff;
-        --mk-raised: #ffffff;
-        --mk-tint: rgb(29 29 33 / 0.06);
-        --mk-segment: #ffffff;
-        --mk-line: rgb(29 29 33 / 0.12);
-        --mk-line-strong: rgb(29 29 33 / 0.2);
-        --mk-field: #ffffff;
-        --mk-keycap: #ffffff;
-        --mk-keycap-hover: rgb(38 158 102 / 0.12);
+        --mk-fg: light-dark(#1d1d21, #ececf1);
+        --mk-dim: light-dark(rgb(29 29 33 / 0.62), rgb(236 236 241 / 0.6));
+        --mk-surface: light-dark(#ffffff, #222226);
+        --mk-raised: light-dark(#ffffff, #2b2b30);
+        --mk-tint: light-dark(rgb(29 29 33 / 0.06), rgb(255 255 255 / 0.07));
+        --mk-segment: light-dark(#ffffff, rgb(255 255 255 / 0.15));
+        --mk-line: light-dark(rgb(29 29 33 / 0.12), rgb(255 255 255 / 0.11));
+        --mk-line-strong: light-dark(rgb(29 29 33 / 0.2), rgb(255 255 255 / 0.2));
+        --mk-field: light-dark(#ffffff, #1a1a1e);
+        --mk-keycap: light-dark(#ffffff, #2e2e34);
+        --mk-keycap-hover: light-dark(rgb(38 158 102 / 0.12), rgb(38 158 102 / 0.24));
         --mk-accent: #269e66;
         --mk-accent-hover: #1f8a58;
-        --mk-accent-text: #1c7a4e;
-        --mk-success: #2a9d5c;
-        --mk-warning: #e5a50a;
-        --mk-warning-text: #9a6200;
-        --mk-error: #d0312d;
+        --mk-accent-text: light-dark(#1c7a4e, #4cc78f);
+        --mk-success: light-dark(#2a9d5c, #3fbf7f);
+        --mk-warning: light-dark(#e5a50a, #f0b429);
+        --mk-warning-text: light-dark(#9a6200, #f5c451);
+        --mk-error: light-dark(#d0312d, #ef5350);
         --mk-simulator: #c2410c;
         --mk-canvas-selection: #3ccf8a;
-        --mk-toast: #2b2b30;
-        --mk-toast-error: #8f1d1a;
-        --mk-shadow-raised: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
-        color-scheme: light;
+        --mk-toast: light-dark(#2b2b30, #3b3b41);
+        --mk-toast-error: light-dark(#8f1d1a, #a8302c);
+        --mk-shadow-raised:
+            0 12px 32px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5)),
+            0 2px 6px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
     }
 
-    .app[data-theme="dark"] {
-        --mk-fg: #ececf1;
-        --mk-dim: rgb(236 236 241 / 0.6);
-        --mk-surface: #222226;
-        --mk-raised: #2b2b30;
-        --mk-tint: rgb(255 255 255 / 0.07);
-        --mk-segment: rgb(255 255 255 / 0.15);
-        --mk-line: rgb(255 255 255 / 0.11);
-        --mk-line-strong: rgb(255 255 255 / 0.2);
-        --mk-field: #1a1a1e;
-        --mk-keycap: #2e2e34;
-        --mk-keycap-hover: rgb(38 158 102 / 0.24);
-        --mk-accent-text: #4cc78f;
-        --mk-success: #3fbf7f;
-        --mk-warning: #f0b429;
-        --mk-warning-text: #f5c451;
-        --mk-error: #ef5350;
-        --mk-toast: #3b3b41;
-        --mk-toast-error: #a8302c;
-        --mk-shadow-raised: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
-        color-scheme: dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .app[data-theme="auto"] {
-            --mk-fg: #ececf1;
-            --mk-dim: rgb(236 236 241 / 0.6);
-            --mk-surface: #222226;
-            --mk-raised: #2b2b30;
-            --mk-tint: rgb(255 255 255 / 0.07);
-            --mk-segment: rgb(255 255 255 / 0.15);
-            --mk-line: rgb(255 255 255 / 0.11);
-            --mk-line-strong: rgb(255 255 255 / 0.2);
-            --mk-field: #1a1a1e;
-            --mk-keycap: #2e2e34;
-            --mk-keycap-hover: rgb(38 158 102 / 0.24);
-            --mk-accent-text: #4cc78f;
-            --mk-success: #3fbf7f;
-            --mk-warning: #f0b429;
-            --mk-warning-text: #f5c451;
-            --mk-error: #ef5350;
-            --mk-toast: #3b3b41;
-            --mk-toast-error: #a8302c;
-            --mk-shadow-raised: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
-            color-scheme: dark;
+    /* A browser without light-dark() — Chrome and Edge before 123, Firefox before 120, Safari before 17.5 — draws light. */
+    @supports not (color: light-dark(#000, #fff)) {
+        .app {
+            --mk-fg: #1d1d21;
+            --mk-dim: rgb(29 29 33 / 0.62);
+            --mk-surface: #ffffff;
+            --mk-raised: #ffffff;
+            --mk-tint: rgb(29 29 33 / 0.06);
+            --mk-segment: #ffffff;
+            --mk-line: rgb(29 29 33 / 0.12);
+            --mk-line-strong: rgb(29 29 33 / 0.2);
+            --mk-field: #ffffff;
+            --mk-keycap: #ffffff;
+            --mk-keycap-hover: rgb(38 158 102 / 0.12);
+            --mk-accent-text: #1c7a4e;
+            --mk-success: #2a9d5c;
+            --mk-warning: #e5a50a;
+            --mk-warning-text: #9a6200;
+            --mk-error: #d0312d;
+            --mk-toast: #2b2b30;
+            --mk-toast-error: #8f1d1a;
+            --mk-shadow-raised: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
         }
     }
 
