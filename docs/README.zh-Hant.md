@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b></p>
 
 這是一個透過 WebHID 在瀏覽器中將按鍵設定寫入 884x 系列小型 USB 巨集鍵盤的 Web 元件，不需要安裝任何東西。可以為每個按鍵和旋鈕的動作（向左旋轉、按下、向右旋轉）在第 1–3 層設定按鍵輸入、多媒體鍵或滑鼠動作，也可以設定鍵盤的燈光。它是依相同規則打造的 macOS、Windows 和 Linux App 的瀏覽器版，使用相同的指令。
 
@@ -25,13 +25,13 @@
 
 廠商的 Windows 設定工具「MINI KeyBoard」所支援的 `1189:8890` 無法在瀏覽器中使用。它的設定介面只有一個 OUT 端點，因此 macOS 和 Linux 不會將它建立為 HID 裝置，而瀏覽器也不允許網頁存取 HID 類別的 USB 介面。請用下方的 App 設定這款鍵盤。
 
-App 提供 14 種語言：英文、韓文、日文、中文（簡體、繁體）、德文、西班牙文、法文、義大利文、葡萄牙文（巴西、葡萄牙）、波蘭文、印尼文和越南文。App 會依照所在頁面的語言顯示，其他語言則顯示英文。
+App 提供 16 種語言：英文、韓文、日文、中文（簡體、繁體）、德文、西班牙文、法文、義大利文、葡萄牙文（巴西、葡萄牙）、波蘭文、俄文、印尼文、越南文和泰文。App 會依照所在頁面的語言顯示，其他語言則顯示英文。
 
 本儲存庫的原始碼採用 MIT 授權條款。最上方的圖像僅供展示，它不採用 MIT 授權條款，而是採用 CC BY-SA 4.0 授權條款（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)），以本儲存庫建置的 App 也不包含它。
 
 ## macOS、Windows、Linux 和網頁
 
-MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相同的 14 種語言。三個 App 支援相同的鍵盤；在瀏覽器中執行的網頁版支援其中除 `1189:8890` 以外的鍵盤。
+MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相同的 16 種語言。三個 App 支援相同的鍵盤；在瀏覽器中執行的網頁版支援其中除 `1189:8890` 以外的鍵盤。
 
 | 儲存庫 | GitHub |
 |---|---|
@@ -71,7 +71,7 @@ MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相�
 
 | 屬性 | |
 |---|---|
-| `lang` | 頁面的語言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`pt-br`、`pt`、`fr`、`de`、`it`、`pl`、`id`、`vi`（`ko-KR`、`zh-TW` 這類帶地區的形式也可以）。其他值一律為英文。未指定時跟隨頁面：元素或其祖先（直到 `<html>`）的 `lang`。 |
+| `lang` | 頁面的語言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`pt-br`、`pt`、`fr`、`de`、`it`、`pl`、`ru`、`id`、`vi`、`th`（`ko-KR`、`zh-TW` 這類帶地區的形式也可以）。其他值一律為英文。未指定時跟隨頁面：元素或其祖先（直到 `<html>`）的 `lang`。 |
 
 淺色或深色會依照裝置的設定。若要依照頁面的深色模式，請為元素指定 `color-scheme`：`minikeyboard-app { color-scheme: inherit; }` 會沿用頁面的設定，也可以在頁面為深色時指定 `minikeyboard-app { color-scheme: dark; }`。App 不會讀取各網站自己的深色模式標記。
 

@@ -9,7 +9,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><b>English</b> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/README.pt-PT.md">Português (Portugal)</a> · <a href="docs/README.vi.md">Tiếng Việt</a> · <a href="docs/README.zh-Hans.md">简体中文</a> · <a href="docs/README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><b>English</b> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/README.pt-PT.md">Português (Portugal)</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.th.md">ไทย</a> · <a href="docs/README.vi.md">Tiếng Việt</a> · <a href="docs/README.zh-Hans.md">简体中文</a> · <a href="docs/README.zh-Hant.md">繁體中文</a></p>
 
 A web component that writes key settings to small USB macro keyboards of the 884x family from the browser, over
 WebHID — nothing to install. For each key and knob action (rotate left, press, rotate right) it sets key presses, a
@@ -32,9 +32,9 @@ The `1189:8890`, the keyboard of the vendor's Windows tool "MINI KeyBoard", isn'
 configuration interface has an OUT endpoint only, so macOS and Linux make no HID device of it, and browsers keep web
 pages away from HID-class USB interfaces. Use one of the apps below for it.
 
-The app is available in 14 languages — English, Korean, Japanese, Chinese (Simplified and Traditional), German,
-Spanish, French, Italian, Portuguese (Brazil and Portugal), Polish, Indonesian and Vietnamese — and follows the language of the
-page it sits in. Other languages get English.
+The app is available in 16 languages — English, Korean, Japanese, Chinese (Simplified and Traditional), German,
+Spanish, French, Italian, Portuguese (Brazil and Portugal), Polish, Russian, Indonesian, Vietnamese and Thai — and
+follows the language of the page it sits in. Other languages get English.
 
 The source in this repository is MIT licensed. The icon at the top is shown for reference: it is not covered by the
 MIT license but by CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt)), and builds from this
@@ -42,7 +42,7 @@ repository don't include it.
 
 ## macOS, Windows, Linux and the web
 
-MINIKeyboard comes in four editions built on the same rules — the same commands, the same 14 languages. The three apps take the same keyboards; the web edition, which runs in the browser, takes them all but the `1189:8890`.
+MINIKeyboard comes in four editions built on the same rules — the same commands, the same 16 languages. The three apps take the same keyboards; the web edition, which runs in the browser, takes them all but the `1189:8890`.
 
 | Repository | GitHub |
 |---|---|
@@ -94,7 +94,7 @@ status chooses the one to open.
 
 | Attribute | |
 |---|---|
-| `lang` | The page's language — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (region forms such as `ko-KR` or `zh-TW` work too). Anything else is English. Without it, the page's: the `lang` of the element or an ancestor, up to `<html>`. |
+| `lang` | The page's language — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (region forms such as `ko-KR` or `zh-TW` work too). Anything else is English. Without it, the page's: the `lang` of the element or an ancestor, up to `<html>`. |
 
 Light or dark follows the device's setting. For the app to follow the page's dark mode, give the element a
 `color-scheme`: `minikeyboard-app { color-scheme: inherit; }` takes the page's, or

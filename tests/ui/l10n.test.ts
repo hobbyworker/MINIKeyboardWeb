@@ -23,7 +23,9 @@ describe("the app's language for a page's or browser's code", () => {
     it("takes any other by its language, and English when there is none", () => {
         expect(languageFor("ko-KR")).toBe("ko");
         expect(languageFor(" de ")).toBe("de");
-        expect(languageFor("ru")).toBe("en");
+        expect(languageFor("ru-RU")).toBe("ru");
+        expect(languageFor("th")).toBe("th");
+        expect(languageFor("ar")).toBe("en");
         expect(languageFor("")).toBe("en");
         expect(languageFor(null)).toBe("en");
     });

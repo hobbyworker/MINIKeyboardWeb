@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Komponen web untuk menulis pengaturan tombol ke papan ketik makro USB berukuran kecil dari keluarga 884x langsung dari
 browser, melalui WebHID — tanpa perlu memasang apa pun. Untuk setiap tombol dan setiap tindakan kenop (putar ke kiri,
@@ -35,9 +35,9 @@ browser. Saluran konfigurasinya hanya punya satu endpoint OUT, jadi macOS dan Li
 dan browser mencegah halaman web menjangkau antarmuka USB kelas HID. Atur papan ketik ini dengan salah satu aplikasi
 di bawah.
 
-Aplikasi ini tersedia dalam 14 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol,
-Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Indonesia, dan Vietnam. Aplikasi mengikuti bahasa halaman tempatnya
-berada; untuk bahasa lainnya, aplikasi tampil dalam bahasa Inggris.
+Aplikasi ini tersedia dalam 16 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol,
+Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Rusia, Indonesia, Vietnam, dan Thai. Aplikasi mengikuti
+bahasa halaman tempatnya berada; untuk bahasa lainnya, aplikasi tampil dalam bahasa Inggris.
 
 Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu tidak
 dicakup lisensi MIT, melainkan berlisensi CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
@@ -45,7 +45,7 @@ dan tidak disertakan dalam aplikasi yang dibangun dari repositori ini.
 
 ## macOS, Windows, Linux, dan web
 
-MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 14 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
+MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 16 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
 
 | Repositori | GitHub |
 |---|---|
@@ -101,7 +101,7 @@ ketik yang diizinkan tercolok, pilih papan ketik yang akan dibuka dengan tombol 
 
 | Atribut | |
 |---|---|
-| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
+| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
 
 Terang atau gelap mengikuti pengaturan perangkat. Agar aplikasi mengikuti mode gelap halaman, berikan `color-scheme`
 pada elemen — `minikeyboard-app { color-scheme: inherit; }` mengambil milik halaman, atau
