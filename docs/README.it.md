@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Italiano</b> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Italiano</b> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Un componente web che scrive dal browser, tramite WebHID, le impostazioni dei tasti su piccole tastiere macro USB
 della famiglia 884x – senza installare nulla. Per ogni azione di un tasto o di una manopola (ruota a sinistra, premi,
@@ -36,8 +36,7 @@ app qui sotto.
 
 L’app è disponibile in 17 lingue – inglese, coreano, giapponese, cinese (semplificato e tradizionale), tedesco, spagnolo
 (Spagna e America Latina), francese, italiano, portoghese (Brasile e Portogallo), polacco, russo, indonesiano,
-vietnamita e thailandese – e segue la lingua della pagina in cui si trova. Nelle altre lingue appare in inglese. Per ora
-lo spagnolo dell’America Latina c’è solo nell’edizione web.
+vietnamita e thailandese – e segue la lingua della pagina in cui si trova. Nelle altre lingue appare in inglese.
 
 Il codice sorgente di questo repository è distribuito con licenza MIT. L’icona in alto è mostrata solo a titolo
 illustrativo: non è coperta dalla licenza MIT ma dalla licenza CC BY-SA 4.0
@@ -46,7 +45,7 @@ repository.
 
 ## macOS, Windows, Linux e il web
 
-MINIKeyboard esiste in quattro edizioni costruite sulle stesse regole – gli stessi comandi, le stesse 16 lingue. Le tre app gestiscono le stesse tastiere, e l’edizione web, che funziona nel browser, tutte tranne la `1189:8890`.
+MINIKeyboard esiste in quattro edizioni costruite sulle stesse regole – gli stessi comandi, le stesse 17 lingue. Le tre app gestiscono le stesse tastiere, e l’edizione web, che funziona nel browser, tutte tranne la `1189:8890`.
 
 | Repository | GitHub |
 |---|---|

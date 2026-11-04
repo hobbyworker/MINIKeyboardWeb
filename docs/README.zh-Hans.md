@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 这是一个通过 WebHID 在浏览器中向 884x 系列小型 USB 宏键盘写入按键设置的 Web 组件，无需安装任何东西。对于每个按键和旋钮的动作（向左旋转、按下、向右旋转），可以在第 1–3 层设置按键输入、多媒体键或鼠标动作，还可以设置键盘的灯光。它是按同样规则打造的 macOS、Windows 和 Linux 应用的浏览器版，使用相同的命令。
 
@@ -25,13 +25,13 @@
 
 厂商的 Windows 设置工具“MINI KeyBoard”所支持的 `1189:8890` 无法在浏览器中使用。它的设置接口只有一个 OUT 端点，因此 macOS 和 Linux 不会把它创建为 HID 设备，而浏览器也不允许网页访问 HID 类的 USB 接口。请用下方的应用设置这款键盘。
 
-应用提供 17 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、印度尼西亚语、越南语和泰语。应用跟随所在页面的语言，其他语言则显示为英语。拉丁美洲西班牙语目前只在网页版中提供。
+应用提供 17 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、印度尼西亚语、越南语和泰语。应用跟随所在页面的语言，其他语言则显示为英语。
 
 本仓库的源代码采用 MIT 许可证。顶部的图标仅供展示，它不采用 MIT 许可证，而是采用 CC BY-SA 4.0 许可证（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)），用本仓库构建的应用中也不包含它。
 
 ## macOS、Windows、Linux 和网页
 
-MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 16 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
+MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 17 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
 
 | 仓库 | GitHub |
 |---|---|

@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Thành phần web dùng để ghi thiết lập phím vào những bàn phím macro USB cỡ nhỏ thuộc dòng 884x ngay từ trình duyệt, qua
 WebHID — không cần cài đặt gì. Với từng phím và từng thao tác của núm xoay (xoay sang trái, nhấn, xoay sang phải), bạn
@@ -36,7 +36,7 @@ dụng bên dưới.
 Ứng dụng có 17 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
 Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Nga,
 tiếng Indonesia, tiếng Việt và tiếng Thái. Ứng dụng theo ngôn ngữ của trang chứa nó; với các ngôn ngữ khác, ứng dụng
-hiển thị bằng tiếng Anh. Hiện tại, tiếng Tây Ban Nha Mỹ Latinh chỉ có ở phiên bản web.
+hiển thị bằng tiếng Anh.
 
 Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm vi
 giấy phép MIT mà được cấp phép CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), và không có
@@ -44,7 +44,7 @@ trong ứng dụng được build từ kho này.
 
 ## macOS, Windows, Linux và web
 
-MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 16 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
+MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 17 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
 
 | Kho mã | GitHub |
 |---|---|
