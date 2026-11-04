@@ -12,6 +12,19 @@ describe("the app's language for a page's or browser's code", () => {
         expect(languageFor("pt-AO")).toBe("pt-PT");
     });
 
+    it("is Latin American Spanish for Latin America and the US, Spain's for any other Spanish", () => {
+        expect(languageFor("es-419")).toBe("es-419");
+        expect(languageFor("es-MX")).toBe("es-419");
+        expect(languageFor("es-ar")).toBe("es-419");
+        expect(languageFor("es_CO")).toBe("es-419");
+        expect(languageFor("es-CL")).toBe("es-419");
+        expect(languageFor("es-PE")).toBe("es-419");
+        expect(languageFor("es-US")).toBe("es-419");
+        expect(languageFor("es")).toBe("es");
+        expect(languageFor("es-ES")).toBe("es");
+        expect(languageFor("es-GQ")).toBe("es");
+    });
+
     it("tells the Chinese scripts apart by script or region", () => {
         expect(languageFor("zh-hans")).toBe("zh-Hans");
         expect(languageFor("zh-CN")).toBe("zh-Hans");

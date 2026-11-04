@@ -34,9 +34,10 @@ El `1189:8890`, el teclado con el que trabaja la herramienta de configuración p
 macOS y Linux no crean un dispositivo HID para ella, y los navegadores no dejan que las páginas web accedan a las
 interfaces USB de clase HID. Para ese teclado, usa una de las apps de abajo.
 
-La app está disponible en 16 idiomas: inglés, coreano, japonés, chino (simplificado y tradicional), alemán, español,
-francés, italiano, portugués (Brasil y Portugal), polaco, ruso, indonesio, vietnamita y tailandés. Sigue el idioma de
-la página en la que está; en cualquier otro idioma, aparece en inglés.
+La app está disponible en 17 idiomas: inglés, coreano, japonés, chino (simplificado y tradicional), alemán, español
+(España y Latinoamérica), francés, italiano, portugués (Brasil y Portugal), polaco, ruso, indonesio, vietnamita y
+tailandés. Sigue el idioma de la página en la que está; en cualquier otro idioma, aparece en inglés. Por ahora, el
+español de Latinoamérica solo está en la edición web.
 
 El código fuente de este repositorio tiene licencia MIT. El icono de arriba se muestra solo como referencia: no está
 cubierto por la licencia MIT, sino por CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), y
@@ -99,7 +100,7 @@ conectados, un botón junto al estado de la conexión elige cuál abrir.
 
 | Atributo | |
 |---|---|
-| `lang` | El idioma de la página: `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (también sirven las formas con región, como `ko-KR` o `zh-TW`). Con cualquier otro, la app aparece en inglés. Sin él, el de la página: el `lang` del elemento o de un antecesor, hasta `<html>`. |
+| `lang` | El idioma de la página: `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (también sirven las formas con región, como `ko-KR` o `zh-TW`). Con cualquier otro, la app aparece en inglés. Sin él, el de la página: el `lang` del elemento o de un antecesor, hasta `<html>`. |
 
 El modo claro u oscuro sigue la configuración del dispositivo. Para que la app siga el modo oscuro de la página, dale
 al elemento un `color-scheme`: `minikeyboard-app { color-scheme: inherit; }` toma el de la página, o

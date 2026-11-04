@@ -35,9 +35,10 @@ navigateur : son interface de configuration n’a qu’un point de terminaison O
 pas un périphérique HID, et les navigateurs tiennent les pages web à l’écart des interfaces USB de classe HID. Pour ce
 clavier, utilisez l’une des apps ci-dessous.
 
-L’app est disponible en 16 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand,
-espagnol, français, italien, portugais (Brésil et Portugal), polonais, russe, indonésien, vietnamien et thaï – et suit
-la langue de la page dans laquelle elle se trouve. Dans les autres langues, elle s’affiche en anglais.
+L’app est disponible en 17 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand, espagnol
+(Espagne et Amérique latine), français, italien, portugais (Brésil et Portugal), polonais, russe, indonésien, vietnamien
+et thaï – et suit la langue de la page dans laquelle elle se trouve. Dans les autres langues, elle s’affiche en anglais.
+Pour l’instant, l’espagnol d’Amérique latine n’existe que dans l’édition web.
 
 Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre d’illustration :
 elle n’est pas couverte par la licence MIT mais par la licence CC BY-SA 4.0
@@ -104,7 +105,7 @@ branchés, un bouton à côté de l’état de la connexion permet de choisir ce
 
 | Attribut | |
 |---|---|
-| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
+| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
 
 Le mode clair ou sombre suit le réglage de l’appareil. Pour que l’app suive le mode sombre de la page, donnez à
 l’élément un `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` reprend celui de la page, ou

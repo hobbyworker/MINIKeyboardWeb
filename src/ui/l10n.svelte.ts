@@ -8,6 +8,7 @@ export const LANGUAGES = [
     "zh-Hans",
     "zh-Hant",
     "es",
+    "es-419",
     "pt-BR",
     "pt-PT",
     "fr",
@@ -27,10 +28,38 @@ let table = $state<Record<string, string>>({});
 let current = $state<Language>("en");
 let requested: Language = "en";
 
+/** The regions whose Spanish is Latin America's (`es-419`): Latin America itself (`419`), its countries and the US. */
+const LATIN_AMERICAN_SPANISH = new Set([
+    "419",
+    "ar",
+    "bo",
+    "br",
+    "bz",
+    "cl",
+    "co",
+    "cr",
+    "cu",
+    "do",
+    "ec",
+    "gt",
+    "hn",
+    "mx",
+    "ni",
+    "pa",
+    "pe",
+    "pr",
+    "py",
+    "sv",
+    "us",
+    "uy",
+    "ve",
+]);
+
 /**
  * One of the app's languages for a language code as pages and browsers write it — `ko`, `ko-KR`, `pt-br` or `pt-BR`,
- * `pt` or `pt-PT` (Portugal's, as for any Portuguese outside Brazil), `zh-hans` or `zh-CN`, `zh-hant` or `zh-TW` — or
- * English.
+ * `pt` or `pt-PT` (Portugal's, as for any Portuguese outside Brazil), `es-419` or `es-MX` (Latin America's, as for the
+ * Spanish of its countries and of the US) and `es` or `es-ES` (Spain's, as for any other), `zh-hans` or `zh-CN`,
+ * `zh-hant` or `zh-TW` — or English.
  */
 export function languageFor(code: string | null | undefined): Language {
     const lower = (code ?? "").trim().toLowerCase().replace("_", "-");
@@ -40,6 +69,14 @@ export function languageFor(code: string | null | undefined): Language {
     }
     if (lower === "pt" || lower.startsWith("pt-")) {
         return lower.split("-").includes("br") ? "pt-BR" : "pt-PT";
+    }
+    if (lower === "es" || lower.startsWith("es-")) {
+        return lower
+            .split("-")
+            .slice(1)
+            .some((part) => LATIN_AMERICAN_SPANISH.has(part))
+            ? "es-419"
+            : "es";
     }
     const base = lower.split("-")[0];
     return LANGUAGES.find((language) => language.toLowerCase() === base) ?? "en";

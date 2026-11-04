@@ -35,10 +35,10 @@ nicht unterstützt: Ihre Konfigurationsschnittstelle hat nur einen OUT-Endpunkt,
 HID-Gerät daraus, und Browser halten Webseiten von USB-Schnittstellen der HID-Klasse fern. Verwende für sie eine der
 Apps unten.
 
-Die App gibt es in 16 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
-Spanisch, Französisch, Italienisch, Portugiesisch (Brasilien und Portugal), Polnisch, Russisch, Indonesisch,
-Vietnamesisch und Thailändisch. Sie folgt der Sprache der Seite, in der sie steckt; in allen anderen Sprachen
-erscheint sie auf Englisch.
+Die App gibt es in 17 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
+Spanisch (Spanien und Lateinamerika), Französisch, Italienisch, Portugiesisch (Brasilien und Portugal), Polnisch,
+Russisch, Indonesisch, Vietnamesisch und Thailändisch. Sie folgt der Sprache der Seite, in der sie steckt; in allen
+anderen Sprachen erscheint sie auf Englisch. Lateinamerikanisches Spanisch gibt es vorerst nur in der Web-Ausgabe.
 
 Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das Symbol ganz oben dient nur der Anschauung: Es
 fällt nicht unter die MIT-Lizenz, sondern unter CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
@@ -104,7 +104,7 @@ geöffnet wird.
 
 | Attribut | |
 |---|---|
-| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
+| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
 
 Hell oder dunkel folgt der Einstellung des Geräts. Soll die App dem Dunkelmodus der Seite folgen, gib dem Element ein
 `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` übernimmt das der Seite, oder

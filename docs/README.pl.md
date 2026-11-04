@@ -34,10 +34,10 @@ obsługiwana w przeglądarce: jej interfejs konfiguracyjny ma tylko punkt końco
 niego urządzenia HID, a przeglądarki nie dopuszczają stron internetowych do interfejsów USB klasy HID. Do tej
 klawiatury użyj jednej z aplikacji poniżej.
 
-Aplikacja jest dostępna w 16 językach — angielskim, koreańskim, japońskim, chińskim (uproszczonym i tradycyjnym),
-niemieckim, hiszpańskim, francuskim, włoskim, portugalskim (Brazylia i Portugalia), polskim, rosyjskim, indonezyjskim,
-wietnamskim i tajskim — i używa języka strony, w której jest osadzona. W pozostałych językach wyświetla się po
-angielsku.
+Aplikacja jest dostępna w 17 językach — angielskim, koreańskim, japońskim, chińskim (uproszczonym i tradycyjnym),
+niemieckim, hiszpańskim (Hiszpania i Ameryka Łacińska), francuskim, włoskim, portugalskim (Brazylia i Portugalia),
+polskim, rosyjskim, indonezyjskim, wietnamskim i tajskim — i używa języka strony, w której jest osadzona. W pozostałych
+językach wyświetla się po angielsku. Hiszpański z Ameryki Łacińskiej jest na razie tylko w wydaniu webowym.
 
 Kod źródłowy w tym repozytorium jest objęty licencją MIT. Ikona na górze jest pokazana wyłącznie poglądowo: nie
 obejmuje jej licencja MIT, lecz CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), i nie ma
@@ -102,7 +102,7 @@ jest kilka dozwolonych klawiatur, przycisk obok stanu połączenia wybiera tę, 
 
 | Atrybut | |
 |---|---|
-| `lang` | Język strony — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (działają też formy z regionem, takie jak `ko-KR` czy `zh-TW`). Każda inna wartość oznacza angielski. Bez niego — język strony: `lang` elementu lub przodka, aż do `<html>`. |
+| `lang` | Język strony — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (działają też formy z regionem, takie jak `ko-KR` czy `zh-TW`). Każda inna wartość oznacza angielski. Bez niego — język strony: `lang` elementu lub przodka, aż do `<html>`. |
 
 Jasny lub ciemny wygląd podąża za ustawieniem urządzenia. Aby aplikacja podążała za trybem ciemnym strony, nadaj
 elementowi `color-scheme` — `minikeyboard-app { color-scheme: inherit; }` przejmuje ten ze strony, a

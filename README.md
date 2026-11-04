@@ -32,9 +32,10 @@ The `1189:8890`, the keyboard of the vendor's Windows tool "MINI KeyBoard", isn'
 configuration interface has an OUT endpoint only, so macOS and Linux make no HID device of it, and browsers keep web
 pages away from HID-class USB interfaces. Use one of the apps below for it.
 
-The app is available in 16 languages — English, Korean, Japanese, Chinese (Simplified and Traditional), German,
-Spanish, French, Italian, Portuguese (Brazil and Portugal), Polish, Russian, Indonesian, Vietnamese and Thai — and
-follows the language of the page it sits in. Other languages get English.
+The app is available in 17 languages — English, Korean, Japanese, Chinese (Simplified and Traditional), German, Spanish
+(Spain and Latin America), French, Italian, Portuguese (Brazil and Portugal), Polish, Russian, Indonesian, Vietnamese
+and Thai — and follows the language of the page it sits in. Other languages get English. For now, Latin American Spanish
+is only in the web edition.
 
 The source in this repository is MIT licensed. The icon at the top is shown for reference: it is not covered by the
 MIT license but by CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt)), and builds from this
@@ -94,7 +95,7 @@ status chooses the one to open.
 
 | Attribute | |
 |---|---|
-| `lang` | The page's language — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (region forms such as `ko-KR` or `zh-TW` work too). Anything else is English. Without it, the page's: the `lang` of the element or an ancestor, up to `<html>`. |
+| `lang` | The page's language — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (region forms such as `ko-KR` or `zh-TW` work too). Anything else is English. Without it, the page's: the `lang` of the element or an ancestor, up to `<html>`. |
 
 Light or dark follows the device's setting. For the app to follow the page's dark mode, give the element a
 `color-scheme`: `minikeyboard-app { color-scheme: inherit; }` takes the page's, or

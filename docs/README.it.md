@@ -34,9 +34,10 @@ browser: la sua interfaccia di configurazione ha un solo endpoint OUT, quindi ma
 HID, e i browser tengono le pagine web lontane dalle interfacce USB di classe HID. Per questa tastiera usa una delle
 app qui sotto.
 
-L’app è disponibile in 16 lingue – inglese, coreano, giapponese, cinese (semplificato e tradizionale), tedesco,
-spagnolo, francese, italiano, portoghese (Brasile e Portogallo), polacco, russo, indonesiano, vietnamita e thailandese
-– e segue la lingua della pagina in cui si trova. Nelle altre lingue appare in inglese.
+L’app è disponibile in 17 lingue – inglese, coreano, giapponese, cinese (semplificato e tradizionale), tedesco, spagnolo
+(Spagna e America Latina), francese, italiano, portoghese (Brasile e Portogallo), polacco, russo, indonesiano,
+vietnamita e thailandese – e segue la lingua della pagina in cui si trova. Nelle altre lingue appare in inglese. Per ora
+lo spagnolo dell’America Latina c’è solo nell’edizione web.
 
 Il codice sorgente di questo repository è distribuito con licenza MIT. L’icona in alto è mostrata solo a titolo
 illustrativo: non è coperta dalla licenza MIT ma dalla licenza CC BY-SA 4.0
@@ -101,7 +102,7 @@ consentite, un pulsante accanto allo stato della connessione sceglie quella da a
 
 | Attributo | |
 |---|---|
-| `lang` | La lingua della pagina – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (funzionano anche le forme con la regione, come `ko-KR` o `zh-TW`). Qualsiasi altro valore dà l’inglese. Senza, quella della pagina: il `lang` dell’elemento o di un antenato, fino a `<html>`. |
+| `lang` | La lingua della pagina – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (funzionano anche le forme con la regione, come `ko-KR` o `zh-TW`). Qualsiasi altro valore dà l’inglese. Senza, quella della pagina: il `lang` dell’elemento o di un antenato, fino a `<html>`. |
 
 Chiaro o scuro segue l’impostazione del dispositivo. Perché l’app segua la modalità scura della pagina, dai
 all’elemento un `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` prende quello della pagina, oppure

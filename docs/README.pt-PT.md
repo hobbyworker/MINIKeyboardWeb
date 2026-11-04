@@ -34,9 +34,10 @@ não funciona no navegador: a interface de configuração dele só tem um endpoi
 criam um dispositivo HID para ela, e os navegadores não deixam as páginas web aceder a interfaces USB da classe HID.
 Para este teclado, utilize uma das apps abaixo.
 
-A app está disponível em 16 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão, espanhol,
-francês, italiano, português (Brasil e Portugal), polaco, russo, indonésio, vietnamita e tailandês — e segue o idioma
-da página em que está. Em qualquer outro idioma, aparece em inglês.
+A app está disponível em 17 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão, espanhol
+(Espanha e América Latina), francês, italiano, português (Brasil e Portugal), polaco, russo, indonésio, vietnamita e
+tailandês — e segue o idioma da página em que está. Em qualquer outro idioma, aparece em inglês. Por agora, o espanhol
+da América Latina só existe na edição web.
 
 O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: não está
 abrangido pela licença MIT, mas pela CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), e as
@@ -99,7 +100,7 @@ botão ao lado do estado da ligação escolhe qual abrir.
 
 | Atributo | |
 |---|---|
-| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (as formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ascendente, até ao `<html>`. |
+| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (as formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ascendente, até ao `<html>`. |
 
 Claro ou escuro segue a definição do dispositivo. Para a app seguir o modo escuro da página, dê ao elemento um
 `color-scheme` — `minikeyboard-app { color-scheme: inherit; }` herda o da página, ou

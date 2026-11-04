@@ -35,9 +35,10 @@ browser. Saluran konfigurasinya hanya punya satu endpoint OUT, jadi macOS dan Li
 dan browser mencegah halaman web menjangkau antarmuka USB kelas HID. Atur papan ketik ini dengan salah satu aplikasi
 di bawah.
 
-Aplikasi ini tersedia dalam 16 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol,
-Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Rusia, Indonesia, Vietnam, dan Thai. Aplikasi mengikuti
-bahasa halaman tempatnya berada; untuk bahasa lainnya, aplikasi tampil dalam bahasa Inggris.
+Aplikasi ini tersedia dalam 17 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol
+(Spanyol dan Amerika Latin), Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Rusia, Indonesia, Vietnam, dan
+Thai. Aplikasi mengikuti bahasa halaman tempatnya berada; untuk bahasa lainnya, aplikasi tampil dalam bahasa Inggris.
+Untuk saat ini, bahasa Spanyol Amerika Latin hanya ada di edisi web.
 
 Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu tidak
 dicakup lisensi MIT, melainkan berlisensi CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
@@ -101,7 +102,7 @@ ketik yang diizinkan tercolok, pilih papan ketik yang akan dibuka dengan tombol 
 
 | Atribut | |
 |---|---|
-| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
+| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
 
 Terang atau gelap mengikuti pengaturan perangkat. Agar aplikasi mengikuti mode gelap halaman, berikan `color-scheme`
 pada elemen — `minikeyboard-app { color-scheme: inherit; }` mengambil milik halaman, atau

@@ -33,9 +33,10 @@ trình duyệt. Kênh cấu hình của nó chỉ có một endpoint OUT, nên m
 duyệt thì không cho trang web chạm tới giao diện USB thuộc lớp HID. Hãy cấu hình bàn phím này bằng một trong các ứng
 dụng bên dưới.
 
-Ứng dụng có 16 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây
-Ban Nha, tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Nga, tiếng Indonesia, tiếng
-Việt và tiếng Thái. Ứng dụng theo ngôn ngữ của trang chứa nó; với các ngôn ngữ khác, ứng dụng hiển thị bằng tiếng Anh.
+Ứng dụng có 17 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
+Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Nga,
+tiếng Indonesia, tiếng Việt và tiếng Thái. Ứng dụng theo ngôn ngữ của trang chứa nó; với các ngôn ngữ khác, ứng dụng
+hiển thị bằng tiếng Anh. Hiện tại, tiếng Tây Ban Nha Mỹ Latinh chỉ có ở phiên bản web.
 
 Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm vi
 giấy phép MIT mà được cấp phép CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), và không có
@@ -98,7 +99,7 @@ hãy chọn bàn phím cần mở bằng nút bên cạnh trạng thái kết n�
 
 | Thuộc tính | |
 |---|---|
-| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
+| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
 
 Sáng hay tối theo cài đặt của thiết bị. Để ứng dụng theo chế độ tối của trang, hãy đặt `color-scheme` cho phần tử —
 `minikeyboard-app { color-scheme: inherit; }` lấy theo trang, hoặc `minikeyboard-app { color-scheme: dark; }` khi
