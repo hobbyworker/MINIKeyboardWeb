@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 884xシリーズの小さなUSBマクロキーボードに、ブラウザからWebHIDでキー設定を書き込むWebコンポーネントです。インストールは必要ありません。キーとノブの操作（反時計回りに回す・押す・時計回りに回す）ごとに、レイヤー1–3にキー入力・マルチメディアキー・マウス操作を割り当て、キーボードのライティングも設定します。同じルールで作られたmacOS・Windows・Linuxアプリのブラウザ版で、同じコマンドを使います。
 
@@ -25,13 +25,13 @@
 
 メーカーのWindows用設定ツール「MINI KeyBoard」が扱う`1189:8890`は、ブラウザでは扱えません。設定用インターフェイスにはOUTエンドポイントが1つしかないため、macOSとLinuxはこれをHIDデバイスにせず、ブラウザはWebページがHIDクラスのUSBインターフェイスに触れられないようにしています。このキーボードは、下のアプリで設定してください。
 
-アプリは13の言語で表示されます：英語・韓国語・日本語・中国語（簡体字・繁体字）・ドイツ語・スペイン語・フランス語・イタリア語・ポルトガル語（ブラジル）・ポーランド語・インドネシア語・ベトナム語。アプリを置いたページの言語に従い、それ以外の言語では英語で表示されます。
+アプリは14の言語で表示されます：英語・韓国語・日本語・中国語（簡体字・繁体字）・ドイツ語・スペイン語・フランス語・イタリア語・ポルトガル語（ブラジル・ポルトガル）・ポーランド語・インドネシア語・ベトナム語。アプリを置いたページの言語に従い、それ以外の言語では英語で表示されます。
 
 このリポジトリのソースはMITライセンスです。冒頭のアイコンは紹介のために置いた画像で、MITライセンスではなくCC BY-SA 4.0です（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)）。このリポジトリからビルドしたアプリには含まれません。
 
 ## macOS・Windows・Linux・Web
 
-MINIKeyboardには、同じルールで作られた4つの版があります。コマンドも、13の言語も同じです。3つのアプリは同じキーボードに対応し、ブラウザで動くWeb版は、そのうち`1189:8890`を除くキーボードに対応します。
+MINIKeyboardには、同じルールで作られた4つの版があります。コマンドも、14の言語も同じです。3つのアプリは同じキーボードに対応し、ブラウザで動くWeb版は、そのうち`1189:8890`を除くキーボードに対応します。
 
 | リポジトリ | GitHub |
 |---|---|
@@ -71,7 +71,7 @@ MINIKeyboardには、同じルールで作られた4つの版があります。�
 
 | 属性 | |
 |---|---|
-| `lang` | ページの言語：`en`・`ko`・`ja`・`zh-hans`・`zh-hant`・`es`・`pt`・`fr`・`de`・`it`・`pl`・`id`・`vi`（`ko-KR`・`zh-TW`のような地域付きの形も使えます）。それ以外は英語です。指定しなければページの言語（要素またはその祖先、`<html>`までの`lang`）に従います。 |
+| `lang` | ページの言語：`en`・`ko`・`ja`・`zh-hans`・`zh-hant`・`es`・`pt-br`・`pt`・`fr`・`de`・`it`・`pl`・`id`・`vi`（`ko-KR`・`zh-TW`のような地域付きの形も使えます）。それ以外は英語です。指定しなければページの言語（要素またはその祖先、`<html>`までの`lang`）に従います。 |
 | `theme` | `light`または`dark`。指定しなければページのダークモード（`<html>`または`<body>`の`data-theme`（Hugo FixItの方式）・`dark`クラス・インラインの`color-scheme`）に、それもなければシステムに従います。 |
 
 アプリはshadow rootに描画するため、ページのスタイルとアプリのスタイルは混ざらず、フォントはページのものを引き継ぎます。アプリには名前・アイコン・リンクがありません。それらはページが受け持ちます。言語ごとの文言は`minikeyboard.js`の隣にあるファイルで、その言語を選んだときに`minikeyboard.js`を基準にした相対パスで読み込みます。`dist/`フォルダーをまるごと一緒に配置してください。

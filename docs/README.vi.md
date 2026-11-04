@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Thành phần web dùng để ghi thiết lập phím vào những bàn phím macro USB cỡ nhỏ thuộc dòng 884x ngay từ trình duyệt, qua
 WebHID — không cần cài đặt gì. Với từng phím và từng thao tác của núm xoay (xoay sang trái, nhấn, xoay sang phải), bạn
@@ -33,8 +33,8 @@ trình duyệt. Kênh cấu hình của nó chỉ có một endpoint OUT, nên m
 duyệt thì không cho trang web chạm tới giao diện USB thuộc lớp HID. Hãy cấu hình bàn phím này bằng một trong các ứng
 dụng bên dưới.
 
-Ứng dụng có 13 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
-Nha, tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil), tiếng Ba Lan, tiếng Indonesia và tiếng Việt. Ứng dụng theo ngôn ngữ
+Ứng dụng có 14 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
+Nha, tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Indonesia và tiếng Việt. Ứng dụng theo ngôn ngữ
 của trang chứa nó; với các ngôn ngữ khác, ứng dụng hiển thị bằng tiếng Anh.
 
 Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm vi
@@ -43,7 +43,7 @@ trong ứng dụng được build từ kho này.
 
 ## macOS, Windows, Linux và web
 
-MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 13 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
+MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 14 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
 
 | Kho mã | GitHub |
 |---|---|
@@ -98,7 +98,7 @@ hãy chọn bàn phím cần mở bằng nút bên cạnh trạng thái kết n�
 
 | Thuộc tính | |
 |---|---|
-| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
+| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
 | `theme` | `light` hoặc `dark`. Nếu không có, ứng dụng theo chế độ tối của trang — `data-theme` (như Hugo FixIt đặt), lớp `dark` hoặc `color-scheme` nội tuyến trên `<html>` hay `<body>` — và nếu không có thì theo hệ thống. |
 
 Ứng dụng vẽ trong shadow root, nên kiểu dáng của trang và của ứng dụng không lẫn vào nhau; phông chữ thì lấy theo

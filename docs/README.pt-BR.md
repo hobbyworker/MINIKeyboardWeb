@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <b>Português (Brasil)</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <b>Português (Brasil)</b> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Um componente web que grava, a partir do navegador e via WebHID, as configurações das teclas em pequenos teclados de
 macro USB da família 884x — sem instalar nada. Para cada tecla e cada ação de botão giratório (girar à esquerda,
@@ -34,8 +34,8 @@ não funciona no navegador: a interface de configuração dele só tem um endpoi
 um dispositivo HID para ela, e os navegadores não deixam as páginas web acessarem interfaces USB da classe HID. Para
 esse teclado, use um dos apps abaixo.
 
-O app está disponível em 13 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão,
-espanhol, francês, italiano, português (Brasil), polonês, indonésio e vietnamita — e segue o idioma da página em que
+O app está disponível em 14 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão,
+espanhol, francês, italiano, português (Brasil e Portugal), polonês, indonésio e vietnamita — e segue o idioma da página em que
 está. Em qualquer outro idioma, ele aparece em inglês.
 
 O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: ele não
@@ -44,7 +44,7 @@ as compilações deste repositório não o incluem.
 
 ## macOS, Windows, Linux e a web
 
-O MINIKeyboard tem quatro edições feitas com as mesmas regras — os mesmos comandos, os mesmos 13 idiomas. Os três apps aceitam os mesmos teclados, e a edição web, que roda no navegador, todos menos o `1189:8890`.
+O MINIKeyboard tem quatro edições feitas com as mesmas regras — os mesmos comandos, os mesmos 14 idiomas. Os três apps aceitam os mesmos teclados, e a edição web, que roda no navegador, todos menos o `1189:8890`.
 
 | Repositório | GitHub |
 |---|---|
@@ -95,12 +95,12 @@ botão ao lado do status da conexão escolhe qual abrir.
 
 ```html
 <script type="module" src="/path/to/minikeyboard.js"></script>
-<minikeyboard-app lang="pt"></minikeyboard-app>
+<minikeyboard-app lang="pt-br"></minikeyboard-app>
 ```
 
 | Atributo | |
 |---|---|
-| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ancestral, até o `<html>`. |
+| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ancestral, até o `<html>`. |
 | `theme` | `light` ou `dark`. Sem ele, o app segue o modo escuro da página — `data-theme` (como o Hugo FixIt define), uma classe `dark` ou um `color-scheme` inline em `<html>` ou `<body>` — e, se não houver, o sistema. |
 
 O app desenha em um shadow root, então os estilos da página e os do app não se misturam; ele usa a fonte da página.

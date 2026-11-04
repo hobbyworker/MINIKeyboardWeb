@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Un composant web qui écrit, depuis le navigateur et via WebHID, les réglages des touches sur de petits claviers macro
 USB de la famille 884x – sans rien installer. Pour chaque action d’une touche ou d’un bouton rotatif (rotation à
@@ -35,8 +35,8 @@ navigateur : son interface de configuration n’a qu’un point de terminaison O
 pas un périphérique HID, et les navigateurs tiennent les pages web à l’écart des interfaces USB de classe HID. Pour ce
 clavier, utilisez l’une des apps ci-dessous.
 
-L’app est disponible en 13 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand,
-espagnol, français, italien, portugais (Brésil), polonais, indonésien et vietnamien – et suit la langue de la page dans
+L’app est disponible en 14 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand,
+espagnol, français, italien, portugais (Brésil et Portugal), polonais, indonésien et vietnamien – et suit la langue de la page dans
 laquelle elle se trouve. Dans les autres langues, elle s’affiche en anglais.
 
 Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre d’illustration :
@@ -46,7 +46,7 @@ dépôt.
 
 ## macOS, Windows, Linux et le web
 
-MINIKeyboard existe en quatre éditions construites sur les mêmes règles – les mêmes commandes, les mêmes 13 langues. Les trois apps prennent les mêmes claviers, et l’édition web, qui fonctionne dans le navigateur, tous sauf le `1189:8890`.
+MINIKeyboard existe en quatre éditions construites sur les mêmes règles – les mêmes commandes, les mêmes 14 langues. Les trois apps prennent les mêmes claviers, et l’édition web, qui fonctionne dans le navigateur, tous sauf le `1189:8890`.
 
 | Dépôt | GitHub |
 |---|---|
@@ -104,7 +104,7 @@ branchés, un bouton à côté de l’état de la connexion permet de choisir ce
 
 | Attribut | |
 |---|---|
-| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
+| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
 | `theme` | `light` ou `dark`. Sans lui, l’app suit le mode sombre de la page – `data-theme` (comme le pose Hugo FixIt), une classe `dark` ou un `color-scheme` en ligne sur `<html>` ou `<body>` – et sinon le système. |
 
 L’app dessine dans une shadow root, si bien que les styles de la page et ceux de l’app ne se mélangent pas ; elle

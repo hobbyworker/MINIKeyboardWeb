@@ -9,6 +9,7 @@ export const LANGUAGES = [
     "zh-Hant",
     "es",
     "pt-BR",
+    "pt-PT",
     "fr",
     "de",
     "it",
@@ -25,8 +26,9 @@ let current = $state<Language>("en");
 let requested: Language = "en";
 
 /**
- * One of the app's languages for a language code as pages and browsers write it — `ko`, `ko-KR`, `pt` (Brazilian, as
- * the blog has it), `zh-hans` or `zh-CN`, `zh-hant` or `zh-TW` — or English.
+ * One of the app's languages for a language code as pages and browsers write it — `ko`, `ko-KR`, `pt-br` or `pt-BR`,
+ * `pt` or `pt-PT` (Portugal's, as for any Portuguese outside Brazil), `zh-hans` or `zh-CN`, `zh-hant` or `zh-TW` — or
+ * English.
  */
 export function languageFor(code: string | null | undefined): Language {
     const lower = (code ?? "").trim().toLowerCase().replace("_", "-");
@@ -34,7 +36,9 @@ export function languageFor(code: string | null | undefined): Language {
     if (lower.startsWith("zh")) {
         return /hant|tw|hk|mo/.test(lower) ? "zh-Hant" : "zh-Hans";
     }
-    if (lower.startsWith("pt")) return "pt-BR";
+    if (lower === "pt" || lower.startsWith("pt-")) {
+        return lower.split("-").includes("br") ? "pt-BR" : "pt-PT";
+    }
     const base = lower.split("-")[0];
     return LANGUAGES.find((language) => language.toLowerCase() === base) ?? "en";
 }

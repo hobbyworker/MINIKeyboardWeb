@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Eine Web-Komponente, die aus dem Browser über WebHID Tastenbelegungen auf kleine USB-Makrotastaturen der
 884x-Familie schreibt – ohne etwas zu installieren. Für jede Aktion einer Taste oder eines Drehknopfs (nach links
@@ -35,8 +35,8 @@ nicht unterstützt: Ihre Konfigurationsschnittstelle hat nur einen OUT-Endpunkt,
 HID-Gerät daraus, und Browser halten Webseiten von USB-Schnittstellen der HID-Klasse fern. Verwende für sie eine der
 Apps unten.
 
-Die App gibt es in 13 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
-Spanisch, Französisch, Italienisch, Portugiesisch (Brasilien), Polnisch, Indonesisch und Vietnamesisch. Sie folgt der
+Die App gibt es in 14 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
+Spanisch, Französisch, Italienisch, Portugiesisch (Brasilien und Portugal), Polnisch, Indonesisch und Vietnamesisch. Sie folgt der
 Sprache der Seite, in der sie steckt; in allen anderen Sprachen erscheint sie auf Englisch.
 
 Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das Symbol ganz oben dient nur der Anschauung: Es
@@ -45,7 +45,7 @@ und Builds aus diesem Repository enthalten es nicht.
 
 ## macOS, Windows, Linux und das Web
 
-MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 13 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
+MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 14 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
 
 | Repository | GitHub |
 |---|---|
@@ -103,7 +103,7 @@ geöffnet wird.
 
 | Attribut | |
 |---|---|
-| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
+| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `id`, `vi` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
 | `theme` | `light` oder `dark`. Ohne das Attribut folgt die App dem dunklen Modus der Seite – `data-theme` (wie Hugo FixIt es setzt), einer Klasse `dark` oder einem Inline-`color-scheme` an `<html>` oder `<body>` – und sonst dem System. |
 
 Die App zeichnet in einem Shadow Root, daher vermischen sich die Stile der Seite und die der App nicht; die Schrift

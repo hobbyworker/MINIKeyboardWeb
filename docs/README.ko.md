@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 884x 계열의 작은 USB 매크로 키보드에 브라우저에서 WebHID 로 키 설정을 쓰는 웹 부품입니다. 설치할 것이 없습니다. 키와
 노브의 동작(왼쪽으로 회전 · 누르기 · 오른쪽으로 회전)마다 레이어 1–3 에 키 입력 · 멀티미디어 키 · 마우스 동작을 정하고,
@@ -30,8 +30,8 @@
 엔드포인트만 있어서 macOS 와 리눅스가 HID 장치로 만들지 않고, 브라우저는 웹 페이지가 HID 클래스의 USB 인터페이스에 닿지 못하게
 막습니다. 이 키보드는 아래의 앱으로 설정하세요.
 
-앱은 13개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어 · 프랑스어 · 이탈리아어 ·
-포르투갈어(브라질) · 폴란드어 · 인도네시아어 · 베트남어. 앱이 들어 있는 페이지의 언어를 따르고, 그 밖의 언어에서는 영어로
+앱은 14개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어 · 프랑스어 · 이탈리아어 ·
+포르투갈어(브라질 · 포르투갈) · 폴란드어 · 인도네시아어 · 베트남어. 앱이 들어 있는 페이지의 언어를 따르고, 그 밖의 언어에서는 영어로
 나옵니다.
 
 이 저장소의 소스는 MIT 라이선스입니다. 맨 위의 아이콘은 보여 주려고 둔 것으로 MIT 가 아니라 CC BY-SA 4.0 이고
@@ -39,7 +39,7 @@
 
 ## macOS · Windows · 리눅스 · 웹
 
-MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 13개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
+MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 14개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
 
 | 저장소 | GitHub |
 |---|---|
@@ -86,7 +86,7 @@ MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 �
 
 | 속성 | |
 |---|---|
-| `lang` | 페이지의 언어 — `en` · `ko` · `ja` · `zh-hans` · `zh-hant` · `es` · `pt` · `fr` · `de` · `it` · `pl` · `id` · `vi` (`ko-KR` · `zh-TW` 같은 지역 꼴도 됩니다). 그 밖에는 영어입니다. 없으면 페이지의 것 — 요소나 그 조상(`<html>` 까지)의 `lang` 을 따릅니다. |
+| `lang` | 페이지의 언어 — `en` · `ko` · `ja` · `zh-hans` · `zh-hant` · `es` · `pt-br` · `pt` · `fr` · `de` · `it` · `pl` · `id` · `vi` (`ko-KR` · `zh-TW` 같은 지역 꼴도 됩니다). 그 밖에는 영어입니다. 없으면 페이지의 것 — 요소나 그 조상(`<html>` 까지)의 `lang` 을 따릅니다. |
 | `theme` | `light` 또는 `dark`. 없으면 페이지의 다크 모드 — `<html>` 이나 `<body>` 의 `data-theme`(Hugo FixIt 처럼), `dark` 클래스, 인라인 `color-scheme` — 를, 그것도 없으면 시스템을 따릅니다. |
 
 앱은 shadow root 에 그리므로 페이지의 스타일과 앱의 스타일이 섞이지 않고, 글꼴은 페이지의 것을 물려받습니다. 앱에는 이름 ·
