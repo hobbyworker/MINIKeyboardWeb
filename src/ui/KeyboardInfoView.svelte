@@ -2,7 +2,7 @@
     // What is known about the keyboard plugged in. Nothing is guessed: what the keyboard or the browser doesn't say
     // shows as not provided.
     import type { KeyboardInfo } from "$presentation";
-    import { t } from "./l10n.svelte";
+    import { direction, language, t } from "./l10n.svelte";
     import { channelText, commandsText, interfaceRoleTitle } from "./names";
 
     let { info }: { info: KeyboardInfo } = $props();
@@ -12,7 +12,7 @@
     {#if value === null}
         <dd class="dim">{t("Not provided by the keyboard")}</dd>
     {:else}
-        <dd class="selectable">{value}</dd>
+        <dd class="selectable"><bdi>{value}</bdi></dd>
     {/if}
 {/snippet}
 
@@ -20,7 +20,7 @@
     <h3>{t("Keyboard Information")}</h3>
     <dl>
         <dt>USB ID</dt>
-        <dd class="selectable mono">{info.usbId}</dd>
+        <dd class="selectable mono"><bdi dir="ltr">{info.usbId}</bdi></dd>
         <dt>{t("Name")}</dt>
         {@render provided(info.name)}
         <dt>{t("Manufacturer")}</dt>
@@ -33,7 +33,7 @@
         <dt>{t("Firmware")}</dt>
         {#if info.firmware.kind === "reported"}
             <dd>
-                <span class="selectable">{info.firmware.type}</span>
+                <bdi class="selectable">{info.firmware.type}</bdi>
                 <span class="caption dim">{t("Keys: %lld · Knobs: %lld", info.firmware.keys, info.firmware.knobs)}</span
                 >
                 {#if !info.firmware.isTested}
@@ -41,17 +41,17 @@
                 {/if}
             </dd>
         {:else if info.firmware.kind === "release"}
-            <dd class="selectable">{info.firmware.version}</dd>
+            <dd class="selectable"><bdi>{info.firmware.version}</bdi></dd>
         {:else}
             {@render provided(null)}
         {/if}
         {#if info.usb !== null}
             <dt>USB</dt>
-            <dd class="selectable">{info.usb}</dd>
+            <dd class="selectable"><bdi>{info.usb}</bdi></dd>
         {/if}
         {#if info.power !== null}
             <dt>{t("Power")}</dt>
-            <dd class="selectable">{info.power}&nbsp;mA</dd>
+            <dd class="selectable"><bdi>{info.power}&nbsp;mA</bdi></dd>
         {/if}
         {#if info.interfaces.length > 0}
             <dt>{t("Interfaces")}</dt>
@@ -59,13 +59,16 @@
                 {#each info.interfaces as item (item.number)}
                     <span class="selectable"
                         >{item.number}&nbsp;&nbsp;{item.roles.map(interfaceRoleTitle).join(", ")}{item.isConfiguration
-                            ? "  ←"
+                            ? direction(language()) === "rtl"
+                                ? "  →"
+                                : "  ←"
                             : ""}</span
                     >
                 {/each}
             </dd>
         {/if}
         <dt>{t("Configuration Channel")}</dt>
+        <!-- Sentences in the interface's language, so its direction too; their values are isolated by t(). -->
         <dd class="selectable">{channelText(info.channel)}</dd>
         <dt>{t("Commands")}</dt>
         <dd class="selectable">{commandsText(info.commands)}</dd>

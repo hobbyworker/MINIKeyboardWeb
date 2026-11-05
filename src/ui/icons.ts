@@ -4,6 +4,8 @@ export interface IconShape {
     readonly d: string;
     /** Filled rather than stroked. */
     readonly fill?: boolean;
+    /** Points along the line of text — back, forward, open — so it turns round in right-to-left text. */
+    readonly mirror?: boolean;
 }
 
 const speaker = "M4 9h4l5-4v14l-5-4H4Z";
@@ -13,8 +15,8 @@ const circle = (x: number, y: number, r: number) =>
 export const ICONS = {
     menu: { d: "M4 6h16M4 12h16M4 18h16" },
     chevronDown: { d: "M6 9l6 6 6-6" },
-    chevronRight: { d: "M9 6l6 6-6 6" },
-    chevronLeft: { d: "M15 6l-6 6 6 6" },
+    chevronRight: { d: "M9 6l6 6-6 6", mirror: true },
+    chevronLeft: { d: "M15 6l-6 6 6 6", mirror: true },
     info: { d: `${circle(12, 12, 9.5)}M12 11v6M12 7.5v.01` },
     rotateRight: { d: "M20.5 12a8.5 8.5 0 1 1-2.5-6l2.5 2.5M20.5 3.5v5h-5" },
     rotateLeft: { d: "M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 3.5v5h5" },
@@ -26,14 +28,14 @@ export const ICONS = {
     copy: {
         d: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1ZM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1",
     },
-    undo: { d: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" },
+    undo: { d: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", mirror: true },
     check: { d: "M5 12.5l4.5 4.5L19.5 7" },
     close: { d: "M6 6l12 12M18 6L6 18" },
     plug: { d: "M9 2.5v4M15 2.5v4M6.5 6.5h11v4a5.5 5.5 0 0 1-11 0v-4ZM12 16v5.5" },
     arrowUp: { d: "M12 19V5M5.5 11.5L12 5l6.5 6.5" },
     arrowDown: { d: "M12 5v14M18.5 12.5L12 19l-6.5-6.5" },
-    arrowLeft: { d: "M19 12H5M11.5 5.5L5 12l6.5 6.5" },
-    arrowRight: { d: "M5 12h14M12.5 5.5L19 12l-6.5 6.5" },
+    arrowLeft: { d: "M19 12H5M11.5 5.5L5 12l6.5 6.5", mirror: true },
+    arrowRight: { d: "M5 12h14M12.5 5.5L19 12l-6.5 6.5", mirror: true },
     playPause: { d: "M4 5.5l8 6.5-8 6.5ZM16 5.5v13M20 5.5v13" },
     stop: { d: "M6 6h12v12H6Z" },
     skipBack: { d: "M19 5.5L10 12l9 6.5ZM6 5.5v13" },

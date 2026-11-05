@@ -19,8 +19,17 @@ export const LANGUAGES = [
     "id",
     "vi",
     "th",
+    "ar",
 ] as const;
 export type Language = (typeof LANGUAGES)[number];
+
+/** The languages written right to left — the app shows Arabic; Hebrew, Persian and Urdu would join it. */
+const RIGHT_TO_LEFT = new Set(["ar", "he", "fa", "ur"]);
+
+/** Which way `language` is written — the app sets it on its own outermost element, whatever the page's direction. */
+export function direction(language: Language): "ltr" | "rtl" {
+    return RIGHT_TO_LEFT.has(language.split("-")[0] ?? language) ? "rtl" : "ltr";
+}
 
 const tables = import.meta.glob<Record<string, string>>("./l10n/*.json", { import: "default" });
 
@@ -105,9 +114,14 @@ export async function setLanguage(code: string | null | undefined): Promise<void
  */
 export function t(message: string, ...values: (string | number)[]): string {
     const text = table[message] ?? message;
+    // In right-to-left text each value is isolated (UAX #9's FSI … PDI, as <bdi> does) — a USB ID, a key's name or a
+    // number keeps its own order whatever surrounds it. Made from their code points, which the compiler would warn of
+    // in a string literal.
+    const [open, close] =
+        direction(current) === "rtl" ? [String.fromCharCode(0x2068), String.fromCharCode(0x2069)] : ["", ""];
     let next = 0;
     return text.replace(/%(?:(\d+)\$)?(@|lld|d)/g, (_, position: string | undefined) => {
         const index = position ? Number(position) - 1 : next++;
-        return String(values[index] ?? "");
+        return `${open}${String(values[index] ?? "")}${close}`;
     });
 }

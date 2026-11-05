@@ -55,7 +55,7 @@
                     {#each page.presses as press (press.index)}
                         {@const name = t("Press %lld", press.index + 1)}
                         <span class="dim">{name}</span>
-                        <span class="stroke">{press.text}</span>
+                        <span class="stroke"><bdi dir="ltr">{press.text}</bdi></span>
                         {@render milliseconds(press.delay, page.range, name, (value) =>
                             editor.setDelay(press.index, value),
                         )}

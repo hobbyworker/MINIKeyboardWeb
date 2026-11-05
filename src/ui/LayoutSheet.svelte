@@ -53,14 +53,14 @@
                     aria-label={t("Keys: %lld · Knobs: %lld", choice.keys, choice.knobs)}
                     onclick={() => (layoutId = choice.id)}
                 >
-                    <span class="thumb"><ShapeThumb drawing={choice.drawing} padding={10} /></span>
+                    <span class="thumb" dir="ltr"><ShapeThumb drawing={choice.drawing} padding={10} /></span>
                     <span class="counts">{choice.keys} + {choice.knobs}</span>
                 </button>
             {/each}
         </div>
     {/if}
 
-    <div class="preview">
+    <div class="preview" dir="ltr">
         <ShapeThumb drawing={preview} padding={20} />
     </div>
 

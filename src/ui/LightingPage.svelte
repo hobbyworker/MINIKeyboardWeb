@@ -72,7 +72,7 @@
                     <div class="preview">
                         <span class="preview-swatch" style:background={css(page.selected.color)}></span>
                         <span class="preview-title">{controlTitle(page.selected.title)}</span>
-                        <span class="hex">{Rgb.hex(page.selected.color)}</span>
+                        <bdi class="hex" dir="ltr">{Rgb.hex(page.selected.color)}</bdi>
                     </div>
                 {/if}
             </div>

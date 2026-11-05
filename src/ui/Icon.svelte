@@ -9,6 +9,7 @@
 
 <svg
     class="icon"
+    class:mirror={"mirror" in shape && shape.mirror}
     width={size}
     height={size}
     viewBox="0 0 24 24"
@@ -26,5 +27,9 @@
         display: inline-block;
         flex: none;
         vertical-align: middle;
+    }
+
+    .mirror:dir(rtl) {
+        transform: scaleX(-1);
     }
 </style>

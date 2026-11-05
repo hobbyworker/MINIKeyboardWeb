@@ -9,7 +9,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <b>Polski</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <b>Polski</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Komponent webowy, który z poziomu przeglądarki, przez WebHID, zapisuje ustawienia klawiszy w małych klawiaturach
 makro USB z rodziny 884x — bez instalowania czegokolwiek. Dla każdego klawisza i każdej akcji pokrętła (obrót w lewo,
@@ -34,10 +34,10 @@ obsługiwana w przeglądarce: jej interfejs konfiguracyjny ma tylko punkt końco
 niego urządzenia HID, a przeglądarki nie dopuszczają stron internetowych do interfejsów USB klasy HID. Do tej
 klawiatury użyj jednej z aplikacji poniżej.
 
-Aplikacja jest dostępna w 17 językach — angielskim, koreańskim, japońskim, chińskim (uproszczonym i tradycyjnym),
+Aplikacja jest dostępna w 18 językach — angielskim, koreańskim, japońskim, chińskim (uproszczonym i tradycyjnym),
 niemieckim, hiszpańskim (Hiszpania i Ameryka Łacińska), francuskim, włoskim, portugalskim (Brazylia i Portugalia),
-polskim, rosyjskim, indonezyjskim, wietnamskim i tajskim — i używa języka strony, w której jest osadzona. W pozostałych
-językach wyświetla się po angielsku.
+polskim, rosyjskim, indonezyjskim, wietnamskim, tajskim i arabskim — i używa języka strony, w której jest osadzona. W
+pozostałych językach wyświetla się po angielsku.
 
 Kod źródłowy w tym repozytorium jest objęty licencją MIT. Ikona na górze jest pokazana wyłącznie poglądowo: nie
 obejmuje jej licencja MIT, lecz CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), i nie ma
@@ -45,7 +45,7 @@ jej w kompilacjach zbudowanych z tego repozytorium.
 
 ## macOS, Windows, Linux i przeglądarka
 
-MINIKeyboard ma cztery wydania zbudowane według tych samych zasad — te same polecenia, te same 17 języków. Trzy aplikacje obsługują te same klawiatury, a wydanie webowe, działające w przeglądarce, wszystkie oprócz `1189:8890`.
+MINIKeyboard ma cztery wydania zbudowane według tych samych zasad — te same polecenia, te same 18 języków. Trzy aplikacje obsługują te same klawiatury, a wydanie webowe, działające w przeglądarce, wszystkie oprócz `1189:8890`.
 
 | Repozytorium | GitHub |
 |---|---|
@@ -102,7 +102,7 @@ jest kilka dozwolonych klawiatur, przycisk obok stanu połączenia wybiera tę, 
 
 | Atrybut | |
 |---|---|
-| `lang` | Język strony — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th` (działają też formy z regionem, takie jak `ko-KR` czy `zh-TW`). Każda inna wartość oznacza angielski. Bez niego — język strony: `lang` elementu lub przodka, aż do `<html>`. |
+| `lang` | Język strony — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (działają też formy z regionem, takie jak `ko-KR` czy `zh-TW`). Każda inna wartość oznacza angielski. Bez niego — język strony: `lang` elementu lub przodka, aż do `<html>`. |
 
 Jasny lub ciemny wygląd podąża za ustawieniem urządzenia. Aby aplikacja podążała za trybem ciemnym strony, nadaj
 elementowi `color-scheme` — `minikeyboard-app { color-scheme: inherit; }` przejmuje ten ze strony, a

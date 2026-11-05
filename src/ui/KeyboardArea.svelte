@@ -76,6 +76,7 @@
         <div class="stage">
             <div
                 class="board"
+                dir="ltr"
                 class:dim={!ready}
                 style:width="min(100%, {view.maxWidth}px)"
                 style:aspect-ratio="{view.box.width} / {view.box.height}"
@@ -181,7 +182,9 @@
                     >
                         {#if control.face.kind === "key"}
                             <span class="number" aria-hidden="true">{control.face.number}</span>
-                            <span class="caption" aria-hidden="true"><span>{captionText(control.caption)}</span></span>
+                            <span class="caption" aria-hidden="true"
+                                ><span dir="auto">{captionText(control.caption)}</span></span
+                            >
                         {:else}
                             <Icon
                                 name={control.face.action === "press"
@@ -390,7 +393,7 @@
 
     .layout-buttons {
         position: absolute;
-        right: 10px;
+        inset-inline-end: 10px;
         bottom: 10px;
         display: flex;
         gap: 6px;

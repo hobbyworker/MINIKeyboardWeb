@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { languageFor } from "../../src/ui/l10n.svelte";
+import { afterEach, describe, expect, it } from "vitest";
+import { direction, languageFor, setLanguage, t } from "../../src/ui/l10n.svelte";
 
 describe("the app's language for a page's or browser's code", () => {
     it("is Brazilian Portuguese only for Brazil, Portugal's for any other Portuguese", () => {
@@ -38,8 +38,33 @@ describe("the app's language for a page's or browser's code", () => {
         expect(languageFor(" de ")).toBe("de");
         expect(languageFor("ru-RU")).toBe("ru");
         expect(languageFor("th")).toBe("th");
-        expect(languageFor("ar")).toBe("en");
+        expect(languageFor("he")).toBe("en");
         expect(languageFor("")).toBe("en");
         expect(languageFor(null)).toBe("en");
+    });
+});
+
+describe("right-to-left text", () => {
+    afterEach(async () => {
+        await setLanguage("en");
+    });
+
+    it("is Arabic for any Arabic page, region or not", () => {
+        expect(languageFor("ar")).toBe("ar");
+        expect(languageFor("ar-EG")).toBe("ar");
+        expect(languageFor("ar_SA")).toBe("ar");
+    });
+
+    it("runs right to left in Arabic and left to right in every other language", () => {
+        expect(direction("ar")).toBe("rtl");
+        for (const language of ["en", "ko", "es-419", "pt-BR", "zh-Hant", "th"] as const) {
+            expect(direction(language)).toBe("ltr");
+        }
+    });
+
+    it("isolates each value in right-to-left text, and only there", async () => {
+        expect(t("%@ · %@", "1189:8840", "x")).toBe("1189:8840 · x");
+        await setLanguage("ar");
+        expect(t("%@ · %@", "1189:8840", "x")).toBe("\u20681189:8840\u2069 · \u2068x\u2069");
     });
 });

@@ -64,7 +64,7 @@
     });
 </script>
 
-<div class="log">
+<div class="log" dir="ltr">
     <div class="bar">
         <span class="count">{t("Packets: %lld", lines.length)}</span>
         <button type="button" class="btn small" disabled={expandable.length === 0} onclick={toggleAll}
@@ -115,11 +115,12 @@
                                 size={14}
                             />
                         </span>
-                        <span class="body"
+                        <!-- The bytes left to right, like the whole log; a message is a sentence, written its language's way. -->
+                        <span class="body" dir={line.event !== null ? "auto" : "ltr"}
                             >{line.event !== null ? logEventMessage(line.event) : LogLine.summary(line)}</span
                         >
                         {#if LogLine.isShortened(line)}
-                            <span class="dim">… {t("%lld bytes", line.bytes.length)}</span>
+                            <span class="dim">… <bdi>{t("%lld bytes", line.bytes.length)}</bdi></span>
                         {/if}
                     </div>
                     {#if open}

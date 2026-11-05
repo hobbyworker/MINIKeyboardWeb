@@ -14,6 +14,13 @@
         const width = document.documentElement.clientWidth;
         const height = document.documentElement.clientHeight;
         const anchor = trigger.getBoundingClientRect();
+        // Measured along the line of text: from the left edge in left-to-right text, from the right edge in
+        // right-to-left text, where the same placing comes out mirrored.
+        const rtl = getComputedStyle(trigger).direction === "rtl";
+        const start = rtl ? "right" : "left";
+        const end = rtl ? "left" : "right";
+        const fromStart = (rect: DOMRect) => (rtl ? width - rect.right : rect.left);
+        const toEnd = (rect: DOMRect) => (rtl ? width - rect.left : rect.right);
         const style = panel.style;
         style.inset = "auto";
         style.maxWidth = `${width - 2 * MARGIN}px`;
@@ -21,14 +28,17 @@
             const menu = trigger.closest("[popover]")?.getBoundingClientRect() ?? anchor;
             style.width = "max-content";
             const size = Math.min(panel.offsetWidth > 0 ? panel.offsetWidth : BESIDE_WIDTH, width - 2 * MARGIN);
-            let left = menu.left - 4 - size;
-            if (left < MARGIN) {
-                left =
-                    menu.right + 4 + size <= width - MARGIN ? menu.right + 4 : Math.max(MARGIN, width - MARGIN - size);
+            // Before the menu, toward the start of the line; after it when there is no room there.
+            let offset = fromStart(menu) - 4 - size;
+            if (offset < MARGIN) {
+                offset =
+                    toEnd(menu) + 4 + size <= width - MARGIN
+                        ? toEnd(menu) + 4
+                        : Math.max(MARGIN, width - MARGIN - size);
             }
             let top = Math.max(MARGIN, anchor.top - 6);
             if (height - MARGIN - top < 360) top = Math.max(MARGIN, height - MARGIN - 360);
-            style.left = `${left}px`;
+            style[start] = `${offset}px`;
             style.width = `${size}px`;
             style.top = `${top}px`;
             style.maxHeight = `${height - MARGIN - top}px`;
@@ -43,8 +53,8 @@
             style.bottom = `${height - anchor.top + 4}px`;
             style.maxHeight = `${above - 4}px`;
         }
-        if (placement === "below-end") style.right = `${Math.max(MARGIN, width - anchor.right)}px`;
-        else style.left = `${Math.max(MARGIN, anchor.left)}px`;
+        if (placement === "below-end") style[end] = `${Math.max(MARGIN, width - toEnd(anchor))}px`;
+        else style[start] = `${Math.max(MARGIN, fromStart(anchor))}px`;
     }
 
     /** The items of the menu `panel`, leaving out those of the menus inside it. */

@@ -10,7 +10,7 @@
     import Icon from "./Icon.svelte";
     import Inspector from "./Inspector.svelte";
     import KeyboardArea from "./KeyboardArea.svelte";
-    import { language, t } from "./l10n.svelte";
+    import { direction, language, t } from "./l10n.svelte";
     import LayoutSheet from "./LayoutSheet.svelte";
     import { Live } from "./live.svelte";
     import { noticeMessage } from "./names";
@@ -114,7 +114,7 @@
     }
 </script>
 
-<div class="app">
+<div class="app" lang={language()} dir={direction(language())}>
     <Header
         {ed}
         {platform}

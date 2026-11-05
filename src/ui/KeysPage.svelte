@@ -142,6 +142,7 @@
     {#if arrangement === "qwerty"}
         <div
             class="board"
+            dir="ltr"
             style:--main-columns={quarters(MAIN_WIDTH)}
             style:--side-columns={quarters(BoardCap.ROW_WIDTH - SIDE_START)}
             style:--tracks="minmax(0, {quarters(MAIN_WIDTH)}fr) minmax(0, {quarters(SIDE_START - MAIN_WIDTH)}fr)
@@ -164,7 +165,7 @@
         </div>
         {#if more.length > 0}
             <Section title={t("More Keys")}>
-                <div class="wrap">
+                <div class="wrap" dir="ltr">
                     {#each more as key (key.usage)}
                         {@render keyButton(key, false, true)}
                     {/each}
@@ -173,7 +174,7 @@
         {/if}
     {:else}
         <Section title={t("Modifiers")}>
-            <div class="wrap">
+            <div class="wrap" dir="ltr">
                 {#each ModifierKey.ALL as modifier (modifier)}
                     {@render modifierButton(modifier, false)}
                 {/each}
@@ -181,7 +182,7 @@
         </Section>
         {#each groups as group (group.kind)}
             <Section title={keyGroupTitle(group.kind)}>
-                <div class="wrap">
+                <div class="wrap" dir="ltr">
                     {#each group.keys as key (key.usage)}
                         {@render keyButton(key, false, true)}
                     {/each}
@@ -189,7 +190,7 @@
             </Section>
         {/each}
         <Section title={t("Shift Symbols")}>
-            <div class="wrap">
+            <div class="wrap" dir="ltr">
                 {#each shiftSymbols as key (key.usage)}
                     <button
                         type="button"

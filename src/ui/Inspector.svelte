@@ -40,7 +40,8 @@
                 <p class="dim">{t("Nothing")}</p>
             {:else if selection.binding.kind === "presses"}
                 {#if selection.binding.strokes.length > 0}
-                    <ul class="chips">
+                    <!-- In the order they're typed, as on the key cap — left to right in every language. -->
+                    <ul class="chips" dir="ltr">
                         {#each selection.binding.strokes as stroke, index (index)}
                             <li class="chip">{stroke}</li>
                         {/each}
@@ -148,6 +149,7 @@
     .chips {
         display: flex;
         flex-wrap: wrap;
+        width: fit-content;
         gap: 4px;
         margin: 0;
         padding: 0;
