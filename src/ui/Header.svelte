@@ -1,14 +1,14 @@
 <script lang="ts">
     // The app's header: the keyboard's state — with several plugged in, which one is open — the layer, reading and
-    // saving, and the menu.
+    // saving, a build's own item, and the menu.
     import { SimulatorChoice, type EditorModel, type SimulatorGroup } from "$presentation";
     import Icon from "./Icon.svelte";
     import KeyboardInfoView from "./KeyboardInfoView.svelte";
-    import { t } from "./l10n.svelte";
+    import { language, t } from "./l10n.svelte";
     import type { Live } from "./live.svelte";
     import { commandsText, errorCode, simulatorKindTitle } from "./names";
     import Popover from "./Popover.svelte";
-    import type { Platform } from "./props";
+    import type { AppHeaderItem, Platform } from "./props";
     import { radioKeys } from "./keys";
 
     let {
@@ -20,6 +20,7 @@
         onallow,
         showsLog,
         ontogglelog,
+        item: Item = null,
     }: {
         ed: Live<EditorModel>;
         platform: Platform;
@@ -32,6 +33,8 @@
         /** Whether the device log is shown under the editor. */
         showsLog: boolean;
         ontogglelog: () => void;
+        /** A build's own item, before the main menu. */
+        item?: AppHeaderItem | null;
     } = $props();
 
     const editor = $derived(ed.model);
@@ -250,6 +253,9 @@
                 disabled={!ready || !unsaved}
                 onclick={() => void editor.save()}>{t("Save")}</button
             >
+            {#if Item}
+                <Item language={language()} />
+            {/if}
             <Popover label={t("Main Menu")} placement="below-end">
                 {#snippet trigger()}<Icon name="menu" size={18} />{/snippet}
                 {#snippet children(close)}

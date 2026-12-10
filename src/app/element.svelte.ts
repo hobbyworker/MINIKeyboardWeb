@@ -9,7 +9,8 @@
 //
 // Event: `minikeyboard`, bubbling out to the page, its detail what happened (EditorEvent — a connection, a read, a save,
 // a problem; kinds and outcomes, never the keys' settings). A build of its own can subclass the element and give
-// footer() — drawn at the bottom of the app, in its colours and language — then define it with defineMiniKeyboard.
+// headerItem() — drawn in the header, before the main menu — notice() — under the header — and footer() — at the bottom
+// of the app — each in the app's colours and language, then define it with defineMiniKeyboard.
 
 import { mount, unmount } from "svelte";
 import {
@@ -40,7 +41,7 @@ import {
 import { DeviceLogModel, EditorModel, setModifierStyle } from "$presentation";
 import App from "$ui/App.svelte";
 import { setLanguage } from "$ui/l10n.svelte";
-import type { AppFooter, Platform } from "$ui/props";
+import type { AppFooter, AppHeaderItem, AppNotice, Platform } from "$ui/props";
 import { pageLanguage } from "./page";
 
 export const TAG = "minikeyboard-app";
@@ -62,6 +63,16 @@ export class MiniKeyboardElement extends HTMLElement {
     static observedAttributes = ["lang"];
 
     #teardown: (() => void) | null = null;
+
+    /** What the app draws in its header, before the main menu; none here. A build of its own overrides it. */
+    protected headerItem(): AppHeaderItem | null {
+        return null;
+    }
+
+    /** What the app draws under its header when it has something to say; none here. A build of its own overrides it. */
+    protected notice(): AppNotice | null {
+        return null;
+    }
 
     /** What the app draws below itself; none here. A build of its own overrides it. */
     protected footer(): AppFooter | null {
@@ -109,6 +120,8 @@ export class MiniKeyboardElement extends HTMLElement {
             props: {
                 editor,
                 deviceLog,
+                headerItem: this.headerItem(),
+                notice: this.notice(),
                 footer: this.footer(),
                 platform: computer,
                 // A development build offers every simulated model; the published one, the kinds people have.

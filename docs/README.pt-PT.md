@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/pt/">Site</a> · <a href="https://hobbyworker.me/pt/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contacto</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>Português (Portugal)</b> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>Português (Portugal)</b> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Um componente web que escreve, a partir do navegador e através de WebHID, as definições das teclas em pequenos
 teclados de macros USB da família 884x — sem instalar nada. Para cada tecla e cada ação de botão rotativo (rodar para
@@ -36,9 +36,10 @@ não funciona no navegador: a interface de configuração dele só tem um endpoi
 criam um dispositivo HID para ela, e os navegadores não deixam as páginas web aceder a interfaces USB da classe HID.
 Para este teclado, utilize uma das apps abaixo.
 
-A app está disponível em 18 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão, espanhol
-(Espanha e América Latina), francês, italiano, português (Brasil e Portugal), polaco, russo, indonésio, vietnamita,
-tailandês e árabe — e segue o idioma da página em que está. Em qualquer outro idioma, aparece em inglês.
+A app está disponível em 22 idiomas — inglês, coreano, japonês, chinês (simplificado e tradicional), alemão, espanhol
+(Espanha e América Latina), francês, italiano, neerlandês, português (Brasil e Portugal), polaco, russo, sueco, turco,
+indonésio, vietnamita, tailandês, hindi e árabe — e segue o idioma da página em que está. Em qualquer outro idioma,
+aparece em inglês.
 
 O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: não está
 abrangido pela licença MIT, mas pela CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), e as
@@ -46,7 +47,7 @@ compilações deste repositório não o incluem.
 
 ## macOS, Windows, Linux e a web
 
-O MINIKeyboard tem quatro edições feitas com as mesmas regras — os mesmos comandos, os mesmos 18 idiomas. As três apps aceitam os mesmos teclados, e a edição web, que funciona no navegador, todos menos o `1189:8890`.
+O MINIKeyboard tem quatro edições feitas com as mesmas regras — os mesmos comandos, os mesmos 22 idiomas. As três apps aceitam os mesmos teclados, e a edição web, que funciona no navegador, todos menos o `1189:8890`.
 
 | Repositório | GitHub |
 |---|---|
@@ -101,7 +102,7 @@ botão ao lado do estado da ligação escolhe qual abrir.
 
 | Atributo | |
 |---|---|
-| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (as formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ascendente, até ao `<html>`. |
+| `lang` | O idioma da página — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `nl`, `pl`, `ru`, `sv`, `tr`, `id`, `vi`, `th`, `hi`, `ar` (as formas com região, como `ko-KR` ou `zh-TW`, também funcionam). Qualquer outro valor resulta em inglês. Sem ele, o da página: o `lang` do elemento ou de um ascendente, até ao `<html>`. |
 
 Claro ou escuro segue a definição do dispositivo. Para a app seguir o modo escuro da página, dê ao elemento um
 `color-scheme` — `minikeyboard-app { color-scheme: inherit; }` herda o da página, ou
@@ -113,9 +114,10 @@ página. Não tem nome, ícone nem ligações próprios — isso fica a cargo da
 ficheiro ao lado de `minikeyboard.js`, carregado com um caminho relativo a ele quando esse idioma é escolhido —
 publique toda a pasta `dist/` em conjunto.
 
-Uma compilação própria pode acrescentar algo à app: estenda `MiniKeyboardElement` de `src/app/index.ts`, devolva um
-componente Svelte em `footer()` — desenhado no fim da app, com as cores dela e no idioma que está a mostrar — e
-registe a subclasse com `defineMiniKeyboard()`.
+Uma compilação própria pode acrescentar algo à app: estenda `MiniKeyboardElement` de `src/app/index.ts`, devolva
+componentes Svelte em `headerItem()` (no cabeçalho, antes do menu principal), `notice()` (por baixo do cabeçalho) e
+`footer()` (no fim da app) — desenhados nesses sítios com as cores da app e no idioma que está a mostrar — e registe a
+subclasse com `defineMiniKeyboard()`. Uma parte que abre um popover pode usar o da app, `Popover`.
 
 A app também comunica à página o que acontece: um evento `minikeyboard` — que se propaga e sai do shadow root —
 sempre que se liga a um teclado, lê, guarda, recebe a resposta ao pedido de permissão ou encontra um problema.

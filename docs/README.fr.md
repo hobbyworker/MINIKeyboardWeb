@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/fr/">Site web</a> · <a href="https://hobbyworker.me/fr/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contact</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <b>Français</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <b>Français</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Un composant web qui écrit, depuis le navigateur et via WebHID, les réglages des touches sur de petits claviers macro
 USB de la famille 884x – sans rien installer. Pour chaque action d’une touche ou d’un bouton rotatif (rotation à
@@ -37,10 +37,10 @@ navigateur : son interface de configuration n’a qu’un point de terminaison O
 pas un périphérique HID, et les navigateurs tiennent les pages web à l’écart des interfaces USB de classe HID. Pour ce
 clavier, utilisez l’une des apps ci-dessous.
 
-L’app est disponible en 18 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand, espagnol
-(Espagne et Amérique latine), français, italien, portugais (Brésil et Portugal), polonais, russe, indonésien,
-vietnamien, thaï et arabe – et suit la langue de la page dans laquelle elle se trouve. Dans les autres langues, elle
-s’affiche en anglais.
+L’app est disponible en 22 langues – anglais, coréen, japonais, chinois (simplifié et traditionnel), allemand, espagnol
+(Espagne et Amérique latine), français, italien, néerlandais, portugais (Brésil et Portugal), polonais, russe, suédois,
+turc, indonésien, vietnamien, thaï, hindi et arabe – et suit la langue de la page dans laquelle elle se trouve. Dans les
+autres langues, elle s’affiche en anglais.
 
 Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre d’illustration :
 elle n’est pas couverte par la licence MIT mais par la licence CC BY-SA 4.0
@@ -49,7 +49,7 @@ dépôt.
 
 ## macOS, Windows, Linux et le web
 
-MINIKeyboard existe en quatre éditions construites sur les mêmes règles – les mêmes commandes, les mêmes 18 langues. Les trois apps prennent les mêmes claviers, et l’édition web, qui fonctionne dans le navigateur, tous sauf le `1189:8890`.
+MINIKeyboard existe en quatre éditions construites sur les mêmes règles – les mêmes commandes, les mêmes 22 langues. Les trois apps prennent les mêmes claviers, et l’édition web, qui fonctionne dans le navigateur, tous sauf le `1189:8890`.
 
 | Dépôt | GitHub |
 |---|---|
@@ -107,7 +107,7 @@ branchés, un bouton à côté de l’état de la connexion permet de choisir ce
 
 | Attribut | |
 |---|---|
-| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
+| `lang` | La langue de la page – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `nl`, `pl`, `ru`, `sv`, `tr`, `id`, `vi`, `th`, `hi`, `ar` (les formes avec région comme `ko-KR` ou `zh-TW` fonctionnent aussi). Toute autre valeur donne l’anglais. Sans lui, celle de la page : le `lang` de l’élément ou d’un ancêtre, jusqu’à `<html>`. |
 
 Le mode clair ou sombre suit le réglage de l’appareil. Pour que l’app suive le mode sombre de la page, donnez à
 l’élément un `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` reprend celui de la page, ou
@@ -119,9 +119,10 @@ reprend la police de la page. Elle n’a ni nom, ni icône, ni liens à elle –
 de chaque langue se trouvent dans un fichier à côté de `minikeyboard.js`, chargé relativement à celui-ci quand cette
 langue est choisie – servez tout le dossier `dist/` ensemble.
 
-Une version à soi peut compléter l’app : dériver `MiniKeyboardElement` de `src/app/index.ts`, renvoyer un composant
-Svelte depuis `footer()` – dessiné tout en bas de l’app, dans ses couleurs et la langue qu’elle affiche – et
-enregistrer la sous-classe avec `defineMiniKeyboard()`.
+Une version à soi peut compléter l’app : dériver `MiniKeyboardElement` de `src/app/index.ts`, renvoyer des composants
+Svelte depuis `headerItem()` (dans l’en-tête, avant le menu principal), `notice()` (sous l’en-tête) et `footer()` (tout
+en bas de l’app) – dessinés à cet endroit dans les couleurs de l’app et la langue qu’elle affiche – et enregistrer la
+sous-classe avec `defineMiniKeyboard()`. Un élément qui ouvre un popover peut utiliser celui de l’app, `Popover`.
 
 L’app indique aussi à la page ce qui se passe : un événement `minikeyboard` – qui remonte et sort du shadow root – à
 chaque connexion, lecture, enregistrement, réponse à la demande d’accès et problème. `detail.action` vaut `connect`,

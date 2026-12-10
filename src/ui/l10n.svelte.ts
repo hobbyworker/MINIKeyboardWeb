@@ -14,11 +14,15 @@ export const LANGUAGES = [
     "fr",
     "de",
     "it",
+    "nl",
     "pl",
     "ru",
+    "sv",
+    "tr",
     "id",
     "vi",
     "th",
+    "hi",
     "ar",
 ] as const;
 export type Language = (typeof LANGUAGES)[number];

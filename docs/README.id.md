@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/id/">Situs web</a> · <a href="https://hobbyworker.me/id/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontak</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Komponen web untuk menulis pengaturan tombol ke papan ketik makro USB berukuran kecil dari keluarga 884x langsung dari
 browser, melalui WebHID — tanpa perlu memasang apa pun. Untuk setiap tombol dan setiap tindakan kenop (putar ke kiri,
@@ -37,10 +37,10 @@ browser. Saluran konfigurasinya hanya punya satu endpoint OUT, jadi macOS dan Li
 dan browser mencegah halaman web menjangkau antarmuka USB kelas HID. Atur papan ketik ini dengan salah satu aplikasi
 di bawah.
 
-Aplikasi ini tersedia dalam 18 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol
-(Spanyol dan Amerika Latin), Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Rusia, Indonesia, Vietnam, Thai,
-dan Arab. Aplikasi mengikuti bahasa halaman tempatnya berada; untuk bahasa lainnya, aplikasi tampil dalam bahasa
-Inggris.
+Aplikasi ini tersedia dalam 22 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol
+(Spanyol dan Amerika Latin), Prancis, Italia, Belanda, Portugis (Brasil dan Portugal), Polandia, Rusia, Swedia, Turki,
+Indonesia, Vietnam, Thai, Hindi, dan Arab. Aplikasi mengikuti bahasa halaman tempatnya berada; untuk bahasa lainnya,
+aplikasi tampil dalam bahasa Inggris.
 
 Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu tidak
 dicakup lisensi MIT, melainkan berlisensi CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
@@ -48,7 +48,7 @@ dan tidak disertakan dalam aplikasi yang dibangun dari repositori ini.
 
 ## macOS, Windows, Linux, dan web
 
-MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 18 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
+MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 22 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
 
 | Repositori | GitHub |
 |---|---|
@@ -104,7 +104,7 @@ ketik yang diizinkan tercolok, pilih papan ketik yang akan dibuka dengan tombol 
 
 | Atribut | |
 |---|---|
-| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
+| `lang` | Bahasa halaman — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `nl`, `pl`, `ru`, `sv`, `tr`, `id`, `vi`, `th`, `hi`, `ar` (bentuk dengan wilayah seperti `ko-KR` atau `zh-TW` juga bisa). Selain itu, bahasa Inggris. Tanpa atribut ini, bahasa halaman: `lang` milik elemen atau leluhurnya, sampai `<html>`. |
 
 Terang atau gelap mengikuti pengaturan perangkat. Agar aplikasi mengikuti mode gelap halaman, berikan `color-scheme`
 pada elemen — `minikeyboard-app { color-scheme: inherit; }` mengambil milik halaman, atau
@@ -117,8 +117,10 @@ file di samping `minikeyboard.js` dan dimuat relatif terhadapnya saat bahasa itu
 `dist/` bersama-sama.
 
 Build sendiri bisa menambahkan sesuatu ke aplikasi: turunkan `MiniKeyboardElement` dari `src/app/index.ts`, kembalikan
-komponen Svelte dari `footer()` — digambar di bagian paling bawah aplikasi, dengan warna dan bahasa yang sedang
-ditampilkannya — lalu daftarkan subkelasnya dengan `defineMiniKeyboard()`.
+komponen Svelte dari `headerItem()` (di baris kepala, sebelum menu utama), `notice()` (di bawah baris kepala), dan
+`footer()` (di bagian paling bawah aplikasi) — masing-masing digambar di tempat itu dengan warna aplikasi dan bahasa
+yang sedang ditampilkannya — lalu daftarkan subkelasnya dengan `defineMiniKeyboard()`. Bagian yang membuka popover bisa
+memakai milik aplikasi, `Popover`.
 
 Aplikasi juga memberi tahu halaman apa yang terjadi: event `minikeyboard` — yang menggelembung (bubble) dan keluar
 dari shadow root — pada setiap koneksi, pembacaan, penyimpanan, jawaban atas permintaan izin, dan masalah.

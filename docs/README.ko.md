@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/ko/">웹사이트</a> · <a href="https://hobbyworker.me/ko/projects/minikeyboard/">블로그</a> · <a href="mailto:support@hobbyworker.me">문의</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 884x 계열의 작은 USB 매크로 키보드에 브라우저에서 WebHID 로 키 설정을 쓰는 웹 부품입니다. 설치할 것이 없습니다. 키와
 노브의 동작(왼쪽으로 회전 · 누르기 · 오른쪽으로 회전)마다 레이어 1–3 에 키 입력 · 멀티미디어 키 · 마우스 동작을 정하고,
@@ -32,8 +32,9 @@
 엔드포인트만 있어서 macOS 와 리눅스가 HID 장치로 만들지 않고, 브라우저는 웹 페이지가 HID 클래스의 USB 인터페이스에 닿지 못하게
 막습니다. 이 키보드는 아래의 앱으로 설정하세요.
 
-앱은 18개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어(스페인 · 중남미) ·
-프랑스어 · 이탈리아어 · 포르투갈어(브라질 · 포르투갈) · 폴란드어 · 러시아어 · 인도네시아어 · 베트남어 · 태국어 · 아랍어.
+앱은 22개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어(스페인 · 중남미) ·
+프랑스어 · 이탈리아어 · 네덜란드어 · 포르투갈어(브라질 · 포르투갈) · 폴란드어 · 러시아어 · 스웨덴어 · 튀르키예어 ·
+인도네시아어 · 베트남어 · 태국어 · 힌디어 · 아랍어.
 앱이 들어 있는 페이지의 언어를 따르고, 그 밖의 언어에서는 영어로 나옵니다.
 
 이 저장소의 소스는 MIT 라이선스입니다. 맨 위의 아이콘은 보여 주려고 둔 것으로 MIT 가 아니라 CC BY-SA 4.0 이고
@@ -41,7 +42,7 @@
 
 ## macOS · Windows · 리눅스 · 웹
 
-MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 18개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
+MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 22개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
 
 | 저장소 | GitHub |
 |---|---|
@@ -88,7 +89,7 @@ MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 �
 
 | 속성 | |
 |---|---|
-| `lang` | 페이지의 언어 — `en` · `ko` · `ja` · `zh-hans` · `zh-hant` · `es` · `es-419` · `pt-br` · `pt` · `fr` · `de` · `it` · `pl` · `ru` · `id` · `vi` · `th` · `ar` (`ko-KR` · `zh-TW` 같은 지역 꼴도 됩니다). 그 밖에는 영어입니다. 없으면 페이지의 것 — 요소나 그 조상(`<html>` 까지)의 `lang` 을 따릅니다. |
+| `lang` | 페이지의 언어 — `en` · `ko` · `ja` · `zh-hans` · `zh-hant` · `es` · `es-419` · `pt-br` · `pt` · `fr` · `de` · `it` · `nl` · `pl` · `ru` · `sv` · `tr` · `id` · `vi` · `th` · `hi` · `ar` (`ko-KR` · `zh-TW` 같은 지역 꼴도 됩니다). 그 밖에는 영어입니다. 없으면 페이지의 것 — 요소나 그 조상(`<html>` 까지)의 `lang` 을 따릅니다. |
 
 밝게 · 어둡게는 기기 설정을 따릅니다. 페이지의 다크 모드를 따르게 하려면 요소에 `color-scheme` 을 주세요 —
 `minikeyboard-app { color-scheme: inherit; }` 은 페이지의 것을 물려받고, 페이지가 어두울 때
@@ -99,8 +100,9 @@ MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 �
 아이콘 · 링크가 없습니다 — 그것은 페이지의 몫입니다. 언어마다의 문구는 `minikeyboard.js` 옆의 파일이고, 그 언어를 고를 때
 `minikeyboard.js` 를 기준으로 불러옵니다 — `dist/` 폴더를 통째로 함께 올리세요.
 
-자기 빌드에서 앱에 덧붙일 수도 있습니다. `src/app/index.ts` 의 `MiniKeyboardElement` 를 상속해 `footer()` 에서 Svelte 컴포넌트를 돌려주면 앱의 맨 아래에 앱의
-색과 지금 언어로 그려지고, 그 클래스는 `defineMiniKeyboard()` 로 등록합니다.
+자기 빌드에서 앱에 덧붙일 수도 있습니다. `src/app/index.ts` 의 `MiniKeyboardElement` 를 상속해 `headerItem()`(머리 줄의 메인 메뉴 앞) · `notice()`(머리 줄
+아래) · `footer()`(앱의 맨 아래)에서 Svelte 컴포넌트를 돌려주면 그 자리에 앱의 색과 지금 언어로 그려지고, 그 클래스는 `defineMiniKeyboard()` 로 등록합니다. 팝오버를 여는
+부품은 앱의 것(`Popover`)을 쓸 수 있습니다.
 
 앱은 일어난 일을 페이지에 알립니다. 연결 · 읽기 · 저장 · 장치 허용의 답 · 문제가 있을 때마다 `minikeyboard` 이벤트를 보내고(버블링하며 shadow root
 밖까지 나옵니다), `detail.action` 은 `connect` · `read` · `save` · `access` · `problem` 가운데 하나입니다. 키보드의 종류와

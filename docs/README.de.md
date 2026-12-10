@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/de/">Website</a> · <a href="https://hobbyworker.me/de/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontakt</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Eine Web-Komponente, die aus dem Browser über WebHID Tastenbelegungen auf kleine USB-Makrotastaturen der
 884x-Familie schreibt – ohne etwas zu installieren. Für jede Aktion einer Taste oder eines Drehknopfs (nach links
@@ -37,10 +37,10 @@ nicht unterstützt: Ihre Konfigurationsschnittstelle hat nur einen OUT-Endpunkt,
 HID-Gerät daraus, und Browser halten Webseiten von USB-Schnittstellen der HID-Klasse fern. Verwende für sie eine der
 Apps unten.
 
-Die App gibt es in 18 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
-Spanisch (Spanien und Lateinamerika), Französisch, Italienisch, Portugiesisch (Brasilien und Portugal), Polnisch,
-Russisch, Indonesisch, Vietnamesisch, Thailändisch und Arabisch. Sie folgt der Sprache der Seite, in der sie steckt; in
-allen anderen Sprachen erscheint sie auf Englisch.
+Die App gibt es in 22 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
+Spanisch (Spanien und Lateinamerika), Französisch, Italienisch, Niederländisch, Portugiesisch (Brasilien und Portugal),
+Polnisch, Russisch, Schwedisch, Türkisch, Indonesisch, Vietnamesisch, Thailändisch, Hindi und Arabisch. Sie folgt der
+Sprache der Seite, in der sie steckt; in allen anderen Sprachen erscheint sie auf Englisch.
 
 Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das Symbol ganz oben dient nur der Anschauung: Es
 fällt nicht unter die MIT-Lizenz, sondern unter CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
@@ -48,7 +48,7 @@ und Builds aus diesem Repository enthalten es nicht.
 
 ## macOS, Windows, Linux und das Web
 
-MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 18 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
+MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 22 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
 
 | Repository | GitHub |
 |---|---|
@@ -106,7 +106,7 @@ geöffnet wird.
 
 | Attribut | |
 |---|---|
-| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
+| `lang` | Die Sprache der Seite – `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `nl`, `pl`, `ru`, `sv`, `tr`, `id`, `vi`, `th`, `hi`, `ar` (Formen mit Region wie `ko-KR` oder `zh-TW` funktionieren auch). Alles andere ist Englisch. Ohne das Attribut gilt die der Seite: das `lang` des Elements oder eines Vorfahren bis hinauf zu `<html>`. |
 
 Hell oder dunkel folgt der Einstellung des Geräts. Soll die App dem Dunkelmodus der Seite folgen, gib dem Element ein
 `color-scheme` – `minikeyboard-app { color-scheme: inherit; }` übernimmt das der Seite, oder
@@ -118,9 +118,11 @@ Die App zeichnet in einem Shadow Root, daher vermischen sich die Stile der Seite
 Texte jeder Sprache liegen in einer Datei neben `minikeyboard.js` und werden relativ dazu geladen, wenn diese Sprache
 gewählt wird – stelle den ganzen Ordner `dist/` zusammen bereit.
 
-Ein eigener Build kann die App ergänzen: `MiniKeyboardElement` aus `src/app/index.ts` ableiten, aus `footer()` eine
-Svelte-Komponente zurückgeben – sie wird ganz unten in der App gezeichnet, in deren Farben und der gerade angezeigten
-Sprache – und die Unterklasse mit `defineMiniKeyboard()` registrieren.
+Ein eigener Build kann die App ergänzen: `MiniKeyboardElement` aus `src/app/index.ts` ableiten, aus `headerItem()` (in
+der Kopfzeile, vor dem Hauptmenü), `notice()` (unter der Kopfzeile) und `footer()` (ganz unten in der App)
+Svelte-Komponenten zurückgeben – sie werden dort in den Farben der App und der gerade angezeigten Sprache gezeichnet –
+und die Unterklasse mit `defineMiniKeyboard()` registrieren. Ein Bestandteil, der ein Popover öffnet, kann das der App
+verwenden: `Popover`.
 
 Die App teilt der Seite außerdem mit, was geschieht: bei jeder Verbindung, jedem Lesen und Speichern, jeder Antwort
 auf die Zugriffsanfrage und jedem Problem ein `minikeyboard`-Ereignis – es steigt auf und verlässt den Shadow Root.

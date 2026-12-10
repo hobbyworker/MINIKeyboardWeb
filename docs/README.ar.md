@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/ar/">الموقع</a> · <a href="https://hobbyworker.me/ar/projects/minikeyboard/">المدونة</a> · <a href="mailto:support@hobbyworker.me">التواصل</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>العربية</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>العربية</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 مكوّن ويب يكتب إعدادات المفاتيح على لوحات مفاتيح الماكرو الصغيرة بمنفذ USB من عائلة 884x، من المتصفح عبر WebHID — دون
 الحاجة إلى تثبيت أي شيء. ولكل مفتاح ولكل إجراء من إجراءات المقبض (التدوير إلى اليسار، والضغط، والتدوير إلى اليمين) يضبط
@@ -34,9 +34,10 @@ macOS وWindows وLinux المبنية على القواعد نفسها، ويس
 المتصفح: فواجهة التكوين فيها لا تحتوي إلا على نقطة نهاية OUT، لذا لا يُنشئ لها macOS ولا Linux جهاز HID، كما تمنع
 المتصفحات صفحات الويب من الوصول إلى واجهات USB من فئة HID. استخدم لها أحد التطبيقات المذكورة أدناه.
 
-يتوفر التطبيق بـ 18 لغة — الإنجليزية، والكورية، واليابانية، والصينية (المبسطة والتقليدية)، والألمانية، والإسبانية
-(إسبانيا وأمريكا اللاتينية)، والفرنسية، والإيطالية، والبرتغالية (البرازيل والبرتغال)، والبولندية، والروسية،
-والإندونيسية، والفيتنامية، والتايلاندية، والعربية — ويتبع لغة الصفحة التي يوجد فيها. ويظهر بالإنجليزية في اللغات الأخرى.
+يتوفر التطبيق بـ 22 لغة — الإنجليزية، والكورية، واليابانية، والصينية (المبسطة والتقليدية)، والألمانية، والإسبانية
+(إسبانيا وأمريكا اللاتينية)، والفرنسية، والإيطالية، والهولندية، والبرتغالية (البرازيل والبرتغال)، والبولندية، والروسية،
+والسويدية، والتركية، والإندونيسية، والفيتنامية، والتايلاندية، والهندية، والعربية — ويتبع لغة الصفحة التي يوجد فيها.
+ويظهر بالإنجليزية في اللغات الأخرى.
 
 الشيفرة المصدرية في هذا المستودع مرخّصة بترخيص MIT. والأيقونة المعروضة في الأعلى للاطلاع: لا يشملها ترخيص MIT بل ترخيص
 CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt))، ولا تتضمنها البنيات التي تُنشأ من هذا
@@ -44,7 +45,7 @@ CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt))، و�
 
 ## على macOS وWindows وLinux والويب
 
-يتوفر MINIKeyboard في أربع نسخ مبنية على القواعد نفسها — الأوامر نفسها، واللغات الـ 18 نفسها. وتدعم التطبيقات الثلاثة لوحات المفاتيح نفسها، أما نسخة الويب، التي تعمل في المتصفح، فتدعمها جميعًا ما عدا `1189:8890`.
+يتوفر MINIKeyboard في أربع نسخ مبنية على القواعد نفسها — الأوامر نفسها، واللغات الـ 22 نفسها. وتدعم التطبيقات الثلاثة لوحات المفاتيح نفسها، أما نسخة الويب، التي تعمل في المتصفح، فتدعمها جميعًا ما عدا `1189:8890`.
 
 | المستودع | GitHub |
 |---|---|
@@ -97,7 +98,7 @@ CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt))، و�
 
 | السمة | |
 |---|---|
-| `lang` | لغة الصفحة — `en`، `ko`، `ja`، `zh-hans`، `zh-hant`، `es`، `es-419`، `pt-br`، `pt`، `fr`، `de`، `it`، `pl`، `ru`، `id`، `vi`، `th`، `ar` (وتصلح أيضًا الصيغ التي تتضمن المنطقة، مثل `ko-KR` أو `zh-TW`). وأي قيمة أخرى تعني الإنجليزية. وإن لم تُحدَّد، تُستخدم لغة الصفحة: سمة `lang` للعنصر أو لأحد أسلافه، وصولًا إلى `<html>`. |
+| `lang` | لغة الصفحة — `en`، `ko`، `ja`، `zh-hans`، `zh-hant`، `es`، `es-419`، `pt-br`، `pt`، `fr`، `de`، `it`، `nl`، `pl`، `ru`، `sv`، `tr`، `id`، `vi`، `th`، `hi`، `ar` (وتصلح أيضًا الصيغ التي تتضمن المنطقة، مثل `ko-KR` أو `zh-TW`). وأي قيمة أخرى تعني الإنجليزية. وإن لم تُحدَّد، تُستخدم لغة الصفحة: سمة `lang` للعنصر أو لأحد أسلافه، وصولًا إلى `<html>`. |
 
 يتبع المظهر الفاتح أو الداكن إعداد الجهاز. ولكي يتبع التطبيق الوضع الداكن للصفحة، امنح العنصر `color-scheme`: إذ يأخذ
 `minikeyboard-app { color-scheme: inherit; }` ما تستخدمه الصفحة، أو استخدم `minikeyboard-app { color-scheme: dark; }` ما
@@ -107,9 +108,10 @@ CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt))، و�
 ولا روابط خاصة به — فتلك من شأن الصفحة. ونصوص كل لغة في ملف بجوار `minikeyboard.js`، يُحمَّل نسبةً إليه عند اختيار تلك
 اللغة — لذا انشر المجلد `dist/` بأكمله معًا.
 
-ويمكن لبنية خاصة أن تضيف إلى التطبيق: أنشئ فئة فرعية من `MiniKeyboardElement` الموجودة في `src/app/index.ts`، وأعِد مكوّن
-Svelte من `footer()` — فيُرسم أسفل التطبيق، بألوانه وباللغة التي يعرضها — ثم سجّل الفئة الفرعية باستخدام
-`defineMiniKeyboard()`.
+ويمكن لبنية خاصة أن تضيف إلى التطبيق: أنشئ فئة فرعية من `MiniKeyboardElement` الموجودة في `src/app/index.ts`، وأعِد
+مكوّنات Svelte من `headerItem()` (في الشريط العلوي، قبل القائمة الرئيسية) و`notice()` (تحت الشريط العلوي) و`footer()`
+(أسفل التطبيق) — فيُرسم كلٌّ منها في مكانه، بألوان التطبيق وباللغة التي يعرضها — ثم سجّل الفئة الفرعية باستخدام
+`defineMiniKeyboard()`. ويمكن للجزء الذي يفتح نافذة منبثقة أن يستخدم نافذة التطبيق نفسه، `Popover`.
 
 ويُعلم التطبيق الصفحة أيضًا بما يحدث: فهو يُطلق حدث `minikeyboard` — الذي ينتشر صعودًا ويخرج من shadow root — عند كل اتصال،
 وقراءة، وحفظ، ورد على طلب الإذن، ومشكلة. وقيمة `detail.action` هي `connect` أو `read` أو `save` أو `access` أو

@@ -39,6 +39,17 @@ describe("the app's language for a page's or browser's code", () => {
         expect(languageFor("ru-RU")).toBe("ru");
         expect(languageFor("th")).toBe("th");
         expect(languageFor("he")).toBe("en");
+    });
+
+    it("takes the blog's newer languages by the codes its pages carry", () => {
+        expect(languageFor("nl")).toBe("nl");
+        expect(languageFor("nl-BE")).toBe("nl");
+        expect(languageFor("sv")).toBe("sv");
+        expect(languageFor("sv-SE")).toBe("sv");
+        expect(languageFor("tr")).toBe("tr");
+        expect(languageFor("tr-TR")).toBe("tr");
+        expect(languageFor("hi")).toBe("hi");
+        expect(languageFor("hi-IN")).toBe("hi");
         expect(languageFor("")).toBe("en");
         expect(languageFor(null)).toBe("en");
     });
@@ -57,7 +68,7 @@ describe("right-to-left text", () => {
 
     it("runs right to left in Arabic and left to right in every other language", () => {
         expect(direction("ar")).toBe("rtl");
-        for (const language of ["en", "ko", "es-419", "pt-BR", "zh-Hant", "th"] as const) {
+        for (const language of ["en", "ko", "es-419", "pt-BR", "zh-Hant", "th", "tr", "hi"] as const) {
             expect(direction(language)).toBe("ltr");
         }
     });

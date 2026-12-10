@@ -15,17 +15,23 @@
     import { Live } from "./live.svelte";
     import { noticeMessage } from "./names";
     import PermissionGuide from "./PermissionGuide.svelte";
-    import type { AppFooter, Platform } from "./props";
+    import type { AppFooter, AppHeaderItem, AppNotice, Platform } from "./props";
 
     let {
         editor,
         deviceLog,
+        headerItem = null,
+        notice: BuildNotice = null,
         footer: Footer = null,
         platform,
         allSimulators,
     }: {
         editor: EditorModel;
         deviceLog: DeviceLogModel;
+        /** A build's own item in the header, before the main menu (none in this one). */
+        headerItem?: AppHeaderItem | null;
+        /** A build's own line under the header, when it has something to say (none in this one). */
+        notice?: AppNotice | null;
         /** A build's own content below the app (none in this one). */
         footer?: AppFooter | null;
         platform: Platform;
@@ -124,6 +130,7 @@
         onallow={() => (showsAllow = true)}
         {showsLog}
         ontogglelog={() => setShowsLog(!showsLog)}
+        item={headerItem}
     />
 
     {#if simulated}
@@ -140,6 +147,10 @@
                 onclick={() => editor.selectSimulator(null)}>{t("Back to the Keyboard on USB")}</button
             >
         </div>
+    {/if}
+
+    {#if BuildNotice}
+        <BuildNotice language={language()} />
     {/if}
 
     {#if status.kind === "searching" && canConnect}

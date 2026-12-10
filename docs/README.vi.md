@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/vi/">Trang web</a> · <a href="https://hobbyworker.me/vi/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Liên hệ</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Thành phần web dùng để ghi thiết lập phím vào những bàn phím macro USB cỡ nhỏ thuộc dòng 884x ngay từ trình duyệt, qua
 WebHID — không cần cài đặt gì. Với từng phím và từng thao tác của núm xoay (xoay sang trái, nhấn, xoay sang phải), bạn
@@ -35,10 +35,10 @@ trình duyệt. Kênh cấu hình của nó chỉ có một endpoint OUT, nên m
 duyệt thì không cho trang web chạm tới giao diện USB thuộc lớp HID. Hãy cấu hình bàn phím này bằng một trong các ứng
 dụng bên dưới.
 
-Ứng dụng có 18 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
-Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Nga,
-tiếng Indonesia, tiếng Việt, tiếng Thái và tiếng Ả Rập. Ứng dụng theo ngôn ngữ của trang chứa nó; với các ngôn ngữ khác,
-ứng dụng hiển thị bằng tiếng Anh.
+Ứng dụng có 22 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
+Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Hà Lan, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba
+Lan, tiếng Nga, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ, tiếng Indonesia, tiếng Việt, tiếng Thái, tiếng Hindi và tiếng Ả Rập.
+Ứng dụng theo ngôn ngữ của trang chứa nó; với các ngôn ngữ khác, ứng dụng hiển thị bằng tiếng Anh.
 
 Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm vi
 giấy phép MIT mà được cấp phép CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), và không có
@@ -46,7 +46,7 @@ trong ứng dụng được build từ kho này.
 
 ## macOS, Windows, Linux và web
 
-MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 18 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
+MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 22 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
 
 | Kho mã | GitHub |
 |---|---|
@@ -101,7 +101,7 @@ hãy chọn bàn phím cần mở bằng nút bên cạnh trạng thái kết n�
 
 | Thuộc tính | |
 |---|---|
-| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `pl`, `ru`, `id`, `vi`, `th`, `ar` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
+| `lang` | Ngôn ngữ của trang — `en`, `ko`, `ja`, `zh-hans`, `zh-hant`, `es`, `es-419`, `pt-br`, `pt`, `fr`, `de`, `it`, `nl`, `pl`, `ru`, `sv`, `tr`, `id`, `vi`, `th`, `hi`, `ar` (dạng có vùng như `ko-KR` hay `zh-TW` cũng được). Giá trị khác là tiếng Anh. Nếu không có, theo ngôn ngữ của trang: `lang` của phần tử hoặc phần tử tổ tiên, lên tới `<html>`. |
 
 Sáng hay tối theo cài đặt của thiết bị. Để ứng dụng theo chế độ tối của trang, hãy đặt `color-scheme` cho phần tử —
 `minikeyboard-app { color-scheme: inherit; }` lấy theo trang, hoặc `minikeyboard-app { color-scheme: dark; }` khi
@@ -112,9 +112,10 @@ trang. Ứng dụng không có tên, biểu tượng hay liên kết riêng — 
 một tệp nằm cạnh `minikeyboard.js`, được tải theo đường dẫn tương đối với tệp đó khi ngôn ngữ ấy được chọn — hãy đưa cả
 thư mục `dist/` lên cùng nhau.
 
-Bản dựng riêng có thể thêm vào ứng dụng: kế thừa `MiniKeyboardElement` từ `src/app/index.ts`, trả về một component
-Svelte từ `footer()` — được vẽ ở cuối ứng dụng, theo màu của nó và ngôn ngữ đang hiển thị — rồi đăng ký lớp con bằng
-`defineMiniKeyboard()`.
+Bản dựng riêng có thể thêm vào ứng dụng: kế thừa `MiniKeyboardElement` từ `src/app/index.ts`, trả về các component
+Svelte từ `headerItem()` (trong thanh đầu, trước menu chính), `notice()` (dưới thanh đầu) và `footer()` (ở cuối ứng
+dụng) — chúng được vẽ ở những chỗ đó, theo màu của ứng dụng và ngôn ngữ đang hiển thị — rồi đăng ký lớp con bằng
+`defineMiniKeyboard()`. Phần nào mở popover có thể dùng popover của ứng dụng, `Popover`.
 
 Ứng dụng cũng báo cho trang biết những gì xảy ra: một sự kiện `minikeyboard` — lan lên (bubble) và ra khỏi shadow root
 — mỗi lần kết nối, đọc, lưu, trả lời yêu cầu quyền truy cập và gặp sự cố. `detail.action` là `connect`, `read`,

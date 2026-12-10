@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/zh-hans/">网站</a> · <a href="https://hobbyworker.me/zh-hans/projects/minikeyboard/">博客</a> · <a href="mailto:support@hobbyworker.me">联系</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 这是一个通过 WebHID 在浏览器中向 884x 系列小型 USB 宏键盘写入按键设置的 Web 组件，无需安装任何东西。对于每个按键和旋钮的动作（向左旋转、按下、向右旋转），可以在第 1–3 层设置按键输入、多媒体键或鼠标动作，还可以设置键盘的灯光。它是按同样规则打造的 macOS、Windows 和 Linux 应用的浏览器版，使用相同的命令。
 
@@ -27,13 +27,13 @@
 
 厂商的 Windows 设置工具“MINI KeyBoard”所支持的 `1189:8890` 无法在浏览器中使用。它的设置接口只有一个 OUT 端点，因此 macOS 和 Linux 不会把它创建为 HID 设备，而浏览器也不允许网页访问 HID 类的 USB 接口。请用下方的应用设置这款键盘。
 
-应用提供 18 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、印度尼西亚语、越南语、泰语和阿拉伯语。应用跟随所在页面的语言，其他语言则显示为英语。
+应用提供 22 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、荷兰语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、瑞典语、土耳其语、印度尼西亚语、越南语、泰语、印地语和阿拉伯语。应用跟随所在页面的语言，其他语言则显示为英语。
 
 本仓库的源代码采用 MIT 许可证。顶部的图标仅供展示，它不采用 MIT 许可证，而是采用 CC BY-SA 4.0 许可证（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)），用本仓库构建的应用中也不包含它。
 
 ## macOS、Windows、Linux 和网页
 
-MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 18 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
+MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 22 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
 
 | 仓库 | GitHub |
 |---|---|
@@ -73,13 +73,13 @@ MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相�
 
 | 属性 | |
 |---|---|
-| `lang` | 页面的语言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`es-419`、`pt-br`、`pt`、`fr`、`de`、`it`、`pl`、`ru`、`id`、`vi`、`th`、`ar`（`ko-KR`、`zh-TW` 这样带地区的形式也可以）。其他值一律为英语。不指定时跟随页面：元素或其祖先（直到 `<html>`）的 `lang`。 |
+| `lang` | 页面的语言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`es-419`、`pt-br`、`pt`、`fr`、`de`、`it`、`nl`、`pl`、`ru`、`sv`、`tr`、`id`、`vi`、`th`、`hi`、`ar`（`ko-KR`、`zh-TW` 这样带地区的形式也可以）。其他值一律为英语。不指定时跟随页面：元素或其祖先（直到 `<html>`）的 `lang`。 |
 
 浅色或深色跟随设备的设置。若要跟随页面的深色模式，请为元素指定 `color-scheme`：`minikeyboard-app { color-scheme: inherit; }` 会继承页面的设置，也可以在页面为深色时指定 `minikeyboard-app { color-scheme: dark; }`。应用不会读取各网站自己的深色模式标记。
 
 应用在 shadow root 中绘制，因此页面的样式和应用的样式不会混在一起；字体沿用页面的字体。应用没有自己的名称、图标或链接——这些由页面负责。各语言的文字是 `minikeyboard.js` 旁边的文件，选择该语言时以 `minikeyboard.js` 为基准按相对路径加载——请把整个 `dist/` 文件夹一起部署。
 
-自己的构建可以给应用添加内容：继承 `src/app/index.ts` 中的 `MiniKeyboardElement`，在 `footer()` 中返回一个 Svelte 组件——它会以应用的颜色和当前显示的语言绘制在应用的最下方——然后用 `defineMiniKeyboard()` 注册这个子类。
+自己的构建可以给应用添加内容：继承 `src/app/index.ts` 中的 `MiniKeyboardElement`，在 `headerItem()`（标题栏中、主菜单之前）、`notice()`（标题栏下方）和 `footer()`（应用的最下方）中返回 Svelte 组件——它们会以应用的颜色和当前显示的语言绘制在相应位置——然后用 `defineMiniKeyboard()` 注册这个子类。打开弹出框的部件可以使用应用自带的 `Popover`。
 
 应用还会把发生的事告诉页面：每次连接、读取、保存、授权请求得到答复以及出现问题时，都会发出一个 `minikeyboard` 事件（会冒泡，并能传出 shadow root），`detail.action` 为 `connect`、`read`、`save`、`access` 或 `problem`。它只包含键盘的类型和结果，不包含按键被设置成了什么。应用本身不会向任何地方发送任何内容。
 

@@ -53,8 +53,11 @@
             style.bottom = `${height - anchor.top + 4}px`;
             style.maxHeight = `${above - 4}px`;
         }
-        if (placement === "below-end") style[end] = `${Math.max(MARGIN, width - toEnd(anchor))}px`;
-        else style[start] = `${Math.max(MARGIN, fromStart(anchor))}px`;
+        // Lined up with the button, unless that takes it past the window's other side: a popover wider than the room left
+        // moves along. Its width is known once shown (0 before).
+        const along = Math.max(MARGIN, width - MARGIN - Math.min(panel.offsetWidth, width - 2 * MARGIN));
+        if (placement === "below-end") style[end] = `${Math.min(Math.max(MARGIN, width - toEnd(anchor)), along)}px`;
+        else style[start] = `${Math.min(Math.max(MARGIN, fromStart(anchor)), along)}px`;
     }
 
     /** The items of the menu `panel`, leaving out those of the menus inside it. */
@@ -200,6 +203,16 @@
 
     function close() {
         if (panel) outermost(panel).hidePopover();
+    }
+
+    /**
+     * Opens it as its button does — for a build whose popover is opened from elsewhere too (a note's button, say). The
+     * button is scrolled into view first: the popover is placed by it.
+     */
+    export function show(): void {
+        if (!button || !panel || disabled || panel.matches(":popover-open")) return;
+        button.scrollIntoView({ block: "nearest", inline: "nearest" });
+        panel.showPopover();
     }
 
     function keydown(event: KeyboardEvent) {

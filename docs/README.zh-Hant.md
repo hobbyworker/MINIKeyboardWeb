@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/zh-hant/">網站</a> · <a href="https://hobbyworker.me/zh-hant/projects/minikeyboard/">部落格</a> · <a href="mailto:support@hobbyworker.me">聯絡</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b></p>
 
 這是一個透過 WebHID 在瀏覽器中將按鍵設定寫入 884x 系列小型 USB 巨集鍵盤的 Web 元件，不需要安裝任何東西。可以為每個按鍵和旋鈕的動作（向左旋轉、按下、向右旋轉）在第 1–3 層設定按鍵輸入、多媒體鍵或滑鼠動作，也可以設定鍵盤的燈光。它是依相同規則打造的 macOS、Windows 和 Linux App 的瀏覽器版，使用相同的指令。
 
@@ -27,13 +27,13 @@
 
 廠商的 Windows 設定工具「MINI KeyBoard」所支援的 `1189:8890` 無法在瀏覽器中使用。它的設定介面只有一個 OUT 端點，因此 macOS 和 Linux 不會將它建立為 HID 裝置，而瀏覽器也不允許網頁存取 HID 類別的 USB 介面。請用下方的 App 設定這款鍵盤。
 
-App 提供 18 種語言：英文、韓文、日文、中文（簡體、繁體）、德文、西班牙文（西班牙、拉丁美洲）、法文、義大利文、葡萄牙文（巴西、葡萄牙）、波蘭文、俄文、印尼文、越南文、泰文和阿拉伯文。App 會依照所在頁面的語言顯示，其他語言則顯示英文。
+App 提供 22 種語言：英文、韓文、日文、中文（簡體、繁體）、德文、西班牙文（西班牙、拉丁美洲）、法文、義大利文、荷蘭文、葡萄牙文（巴西、葡萄牙）、波蘭文、俄文、瑞典文、土耳其文、印尼文、越南文、泰文、印地文和阿拉伯文。App 會依照所在頁面的語言顯示，其他語言則顯示英文。
 
 本儲存庫的原始碼採用 MIT 授權條款。最上方的圖像僅供展示，它不採用 MIT 授權條款，而是採用 CC BY-SA 4.0 授權條款（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)），以本儲存庫建置的 App 也不包含它。
 
 ## macOS、Windows、Linux 和網頁
 
-MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相同的 18 種語言。三個 App 支援相同的鍵盤；在瀏覽器中執行的網頁版支援其中除 `1189:8890` 以外的鍵盤。
+MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相同的 22 種語言。三個 App 支援相同的鍵盤；在瀏覽器中執行的網頁版支援其中除 `1189:8890` 以外的鍵盤。
 
 | 儲存庫 | GitHub |
 |---|---|
@@ -73,13 +73,13 @@ MINIKeyboard 有四個依相同規則製作的版本——相同的指令、相�
 
 | 屬性 | |
 |---|---|
-| `lang` | 頁面的語言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`es-419`、`pt-br`、`pt`、`fr`、`de`、`it`、`pl`、`ru`、`id`、`vi`、`th`、`ar`（`ko-KR`、`zh-TW` 這類帶地區的形式也可以）。其他值一律為英文。未指定時跟隨頁面：元素或其祖先（直到 `<html>`）的 `lang`。 |
+| `lang` | 頁面的語言：`en`、`ko`、`ja`、`zh-hans`、`zh-hant`、`es`、`es-419`、`pt-br`、`pt`、`fr`、`de`、`it`、`nl`、`pl`、`ru`、`sv`、`tr`、`id`、`vi`、`th`、`hi`、`ar`（`ko-KR`、`zh-TW` 這類帶地區的形式也可以）。其他值一律為英文。未指定時跟隨頁面：元素或其祖先（直到 `<html>`）的 `lang`。 |
 
 淺色或深色會依照裝置的設定。若要依照頁面的深色模式，請為元素指定 `color-scheme`：`minikeyboard-app { color-scheme: inherit; }` 會沿用頁面的設定，也可以在頁面為深色時指定 `minikeyboard-app { color-scheme: dark; }`。App 不會讀取各網站自己的深色模式標記。
 
 App 在 shadow root 中繪製，因此頁面的樣式和 App 的樣式不會混在一起；字型沿用頁面的字型。App 沒有自己的名稱、圖像或連結——這些由頁面負責。各語言的文字是 `minikeyboard.js` 旁邊的檔案，選擇該語言時以 `minikeyboard.js` 為基準依相對路徑載入——請將整個 `dist/` 資料夾一起部署。
 
-自己的建置可以為 App 加上內容：繼承 `src/app/index.ts` 中的 `MiniKeyboardElement`，在 `footer()` 中回傳一個 Svelte 元件——它會以 App 的顏色和目前顯示的語言繪製在 App 的最下方——然後用 `defineMiniKeyboard()` 註冊這個子類別。
+自己的建置可以為 App 加上內容：繼承 `src/app/index.ts` 中的 `MiniKeyboardElement`，在 `headerItem()`（標題列中、主選單之前）、`notice()`（標題列下方）和 `footer()`（App 的最下方）中回傳 Svelte 元件——它們會以 App 的顏色和目前顯示的語言繪製在相應位置——然後用 `defineMiniKeyboard()` 註冊這個子類別。開啟彈出視窗的元件可以使用 App 自帶的 `Popover`。
 
 App 也會把發生的事告訴頁面：每次連線、讀取、儲存、授權請求得到回覆以及發生問題時，都會發出一個 `minikeyboard` 事件（會冒泡，並能傳出 shadow root），`detail.action` 為 `connect`、`read`、`save`、`access` 或 `problem`。它只包含鍵盤的類型和結果，不包含按鍵被設定成了什麼。App 本身不會向任何地方傳送任何內容。
 
