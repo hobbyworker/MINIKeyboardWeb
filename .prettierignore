@@ -3,6 +3,9 @@ dist/
 package-lock.json
 src/ui/l10n/*.json
 
+# The layer check is the guide's copy (tools/sync replaces it), kept as it comes.
+scripts/check-layers.mjs
+
 # The READMEs keep their tables unpadded, as the other editions do.
 README.md
 docs/
