@@ -78,17 +78,28 @@ versione ha il tag `web/v<versione>`.
    del produttore – e come è posizionata davanti a te. L’app ricorda entrambe le cose per quell’ID USB in questo
    browser. In seguito le cambi con **Forma…** e **Ruota**; una tastiera che ha indicato la propria forma si può solo
    ruotare.
-3. Scegli un livello, poi il tasto o l’azione della manopola sulla tastiera.
+3. Scegli un livello, poi il tasto o l’azione della manopola sulla tastiera. Trascina un tasto o un’azione di una
+   manopola su un altro per scambiarli. Trascina da uno spazio vuoto per selezionarne diversi, poi trascinane uno per
+   spostarli tutti.
 4. Assegna un’azione:
    - **Tasti** – tieni premuti i modificatori, poi fai clic sui tasti; ogni clic aggiunge una pressione.
      **Solo modificatori** trasforma il tasto in un tasto modificatore. **QWERTY** dispone i tasti come su una
      tastiera completa, **ABC** per gruppi; si può fare clic solo sui tasti che la tastiera accetta.
+   - **Digita sulla tastiera**, accanto a **QWERTY** e **ABC** – premi i tasti sulla tua tastiera invece di farci clic.
+     I modificatori tenuti premuti vengono inclusi e, se premi solo modificatori, il tasto diventa un tasto
+     modificatore. Finché è attivo, le abbreviazioni vanno al tasto, non all’app. Le abbreviazioni che il browser o il
+     sistema tiene per sé, come Ctrl+W o ⌘W, non arrivano: fai clic su quei tasti sullo schermo.
    - **Multimedia**, **Mouse** – sostituiscono ciò che faceva il tasto.
    - **LED** – l’illuminazione del livello; con il firmware più recente, seleziona uno dei tasti 1–16 per assegnargli
      un colore.
    - **Ritardo** – con i firmware che memorizzano le attese.
 5. **Salva** scrive ciò che è cambiato, poi lo rilegge per verificare che la tastiera l’abbia accettato. **Leggi**
-   recupera le impostazioni attuali dalla tastiera.
+   recupera le impostazioni attuali dalla tastiera. Il browser chiede conferma prima di lasciare la pagina se ci sono
+   modifiche non salvate o se **Digita sulla tastiera** è attivo.
+
+In **Informazioni sulla tastiera** (ⓘ), **Comunicazione** stabilisce come l’app parla alla tastiera. **Automatico**
+segue il tipo indicato e interroga in entrambi i modi un tipo non ancora provato; **Precedente** e **Standard** ne
+fissano uno. Se i tasti non vengono letti o salvati correttamente, prova un’altra opzione.
 
 Il menu (☰) contiene **Registro dispositivo**, che mostra sotto il disegno della tastiera ogni report scritto e ogni
 risposta, e **Simulatore**, che permette di provare l’app senza la tastiera in questione – l’app si comporta come se ne
@@ -165,7 +176,7 @@ Zero avvisi è il requisito. Gli avvisi si correggono, non si disattivano.
 - Le tastiere che non indicano il proprio tipo non possono riferire le loro impostazioni, quindi si vede solo ciò che
   è stato impostato nell’app.
 - Una tastiera alla volta.
-- Lo spostamento del mouse e il trascinamento non sono disponibili.
+- Un tasto non può spostare il mouse né trascinare.
 
 ## Licenza
 

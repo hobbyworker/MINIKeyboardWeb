@@ -71,16 +71,25 @@ This repository holds the source only — there are no releases or hosted page h
 2. A keyboard that doesn't say its shape asks for its layout the first time — one of the vendor app's layouts — and
    how it sits in front of you. The app remembers both for that USB ID in this browser. **Shape…** and **Rotate**
    change them later; a keyboard that said its shape only turns.
-3. Pick a layer, then the key or knob action on the keyboard.
+3. Pick a layer, then the key or knob action on the keyboard. Drag a key or knob action onto another to swap the two.
+   Drag from an empty spot to choose several, then drag one of them to move them all.
 4. Give it an action:
    - **Keys** — hold modifiers, then click keys; each click adds a press. **Modifiers Only** turns the key into a
      modifier key. **QWERTY** lays the keys out as on a full-size keyboard, **ABC** in groups; only the keys the
      keyboard takes can be clicked.
+   - **Type on Keyboard**, beside **QWERTY** and **ABC** — press keys on your own keyboard instead of clicking them.
+     Modifiers held go along, and modifiers pressed alone make it a modifier key. While it is on, shortcuts go to the
+     key, not to the app. Shortcuts the browser or the system keeps for itself, such as Ctrl+W or ⌘W, don't come:
+     click those on the screen.
    - **Multimedia**, **Mouse** — replace what the key did.
    - **LED** — the layer's lights; on newer firmware, select one of keys 1–16 to give it a colour.
    - **Delay** — on firmware that keeps waits.
 5. **Save** writes what changed, then reads it back to check the keyboard took it. **Read** asks the keyboard what it
-   holds.
+   holds. The browser asks before you leave the page with changes not saved, or with **Type on Keyboard** on.
+
+In **Keyboard Information** (ⓘ), **Communication** sets how the app talks to the keyboard. **Automatic** goes by the
+type the keyboard reports, and asks a type not tried yet in both ways; **Legacy** and **Standard** fix one of them. If
+keys don't read or save right, try another.
 
 The menu (☰) has **Device Log**, which shows every report written and every answer under the keyboard, and
 **Simulator**, which tries the app without the keyboard in question — the app acts as if one were plugged in, through
@@ -154,7 +163,7 @@ Zero warnings is the bar. Warnings are fixed, not switched off.
   commands are the apps', byte for byte, and tests pin them — but none has been tried yet.
 - Keyboards that don't say what they are can't report their settings, so the app shows only what was set in it.
 - One keyboard at a time.
-- Mouse movement and dragging are not offered.
+- A key can't be set to move the mouse or to drag.
 
 ## License
 

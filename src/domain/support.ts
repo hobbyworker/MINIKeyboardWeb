@@ -83,6 +83,11 @@ export type SimulatedKind =
 export interface SimulatedModel {
     readonly usb: UsbIdentity;
     readonly kind: SimulatedKind;
+    /**
+     * The format its firmware answers, when it isn't the one its type says — a legacy firmware that answers type 77.
+     * Left out, the type's.
+     */
+    readonly firmware?: RecordFormat;
 }
 
 export const SimulatedModel = {
@@ -90,7 +95,14 @@ export const SimulatedModel = {
         const usb = formatUsbIdentity(model.usb);
         if (model.kind.kind === "unidentified") return `${usb}-unidentified`;
         const identity = model.kind.identity;
-        return `${usb}-${identity.keyCount}-${identity.knobCount}-${identity.kind}`;
+        const firmware = model.firmware === undefined ? "" : `-${model.firmware}`;
+        return `${usb}-${identity.keyCount}-${identity.knobCount}-${identity.kind}${firmware}`;
+    },
+
+    /** The format the simulated keyboard reads and writes in — `null` for one that doesn't answer identification. */
+    recordFormat(model: SimulatedModel): RecordFormat | null {
+        if (model.kind.kind === "unidentified") return null;
+        return model.firmware ?? KeyboardIdentity.recordFormat(model.kind.identity);
     },
 
     /** Every layout a keyboard can be identified as on each format, then a keyboard that doesn't answer. */
@@ -102,6 +114,13 @@ export const SimulatedModel = {
                 if (model !== null) models.push(model);
             }
         }
+        // A keyboard whose type isn't the format its firmware takes: a 1189:8840 of three keys and a knob that
+        // answers type 77 and reads only in the legacy records.
+        models.push({
+            usb: UsbIdentity.of(0x1189, 0x8840),
+            kind: { kind: "identified", identity: KeyboardIdentity.of(3, 1, 77) },
+            firmware: "legacy",
+        });
         models.push({ usb: UsbIdentity.of(0x1189, 0x8840), kind: { kind: "unidentified" } });
         return models;
     },

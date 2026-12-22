@@ -77,16 +77,28 @@ la etiqueta `web/v<versión>`.
 2. Si un teclado no indica su forma, la primera vez eliges su disposición —una de las de la app del fabricante— y
    cómo está colocado delante de ti. La app recuerda ambas cosas para ese ID USB en este navegador. Más adelante
    puedes cambiarlas con **Forma…** y **Girar**. Un teclado que indica su forma solo se puede girar.
-3. Elige una capa y, en el dibujo del teclado, una tecla o una acción de un botón giratorio.
+3. Elige una capa y, en el dibujo del teclado, una tecla o una acción de un botón giratorio. Arrastra una tecla o una
+   acción de un botón giratorio sobre otra para intercambiarlas. Arrastra desde un espacio vacío para seleccionar
+   varias y, después, arrastra una de ellas para moverlas todas.
 4. Asígnale una acción:
    - **Teclas** — mantén presionadas las teclas de modificación y haz clic en las teclas; cada clic agrega una
      pulsación. **Solo modificadores** convierte la tecla en una tecla de modificación. **QWERTY** coloca las teclas
      como en un teclado completo y **ABC**, por grupos. Solo puedes hacer clic en las teclas que admite el teclado.
+   - **Escribir con el teclado**, junto a **QWERTY** y **ABC** — presiona las teclas en tu propio teclado en lugar de
+     hacer clic en ellas. Se incluyen los modificadores que mantengas presionados y, si presionas solo modificadores,
+     la tecla se convierte en una tecla de modificación. Mientras esté activado, los atajos van a la tecla, no a la
+     app. Los atajos que se reservan el navegador o el sistema, como Ctrl+W o ⌘W, no llegan: haz clic en esas teclas
+     en la pantalla.
    - **Multimedia**, **Mouse** — sustituyen lo que hacía la tecla.
    - **LED** — la iluminación de la capa. En el firmware nuevo, elige una de las teclas 1–16 para darle un color.
    - **Demora** — en el firmware que guarda las demoras.
 5. **Guardar** escribe lo que ha cambiado y después lo vuelve a leer para comprobar que el teclado lo ha recibido.
-   **Leer** trae la configuración actual del teclado.
+   **Leer** trae la configuración actual del teclado. El navegador pregunta antes de salir de la página si hay
+   cambios sin guardar o si **Escribir con el teclado** está activado.
+
+En **Información del teclado** (ⓘ), **Comunicación** define cómo habla la app con el teclado. **Automático** sigue el
+tipo indicado y pregunta de las dos maneras a un tipo que aún no se ha probado; **Antiguo** y **Estándar** fijan una
+de ellas. Si las teclas no se leen o no se guardan bien, prueba otra opción.
 
 El menú (☰) tiene **Registro del dispositivo**, que muestra debajo del dibujo del teclado todos los informes escritos
 y todas las respuestas, y **Simulador**, que permite probar la app sin el teclado en cuestión: la app actúa como si
@@ -163,7 +175,7 @@ El objetivo es cero advertencias. Las advertencias se corrigen, no se desactivan
 - Los teclados que no indican su tipo no pueden informar de su configuración, así que la app solo muestra lo que se
   ha definido en ella.
 - Un teclado cada vez.
-- No hay acciones para mover el mouse ni para arrastrar.
+- Una tecla no puede mover el mouse ni arrastrar.
 
 ## Licencia
 

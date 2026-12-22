@@ -78,6 +78,15 @@ export const KeyboardIdentity = {
         return identity.kind >= 10 ? "standard" : "legacy";
     },
 
+    /** The format the rule doesn't pick — the one a type the app hasn't been tried on is asked in next. */
+    otherRecordFormat(identity: KeyboardIdentity): RecordFormat {
+        return identity.kind >= 10 ? "legacy" : "standard";
+    },
+
+    same(a: KeyboardIdentity, b: KeyboardIdentity): boolean {
+        return a.keyCount === b.keyCount && a.knobCount === b.knobCount && a.kind === b.kind;
+    },
+
     /**
      * Whether the type is one the app's rules come from or were tried with: 0 and 1, which pick one of the
      * cross-platform app's two layouts of four keys and a knob; 10, its standard firmware; and 11, a 514C:8850 tried
@@ -88,9 +97,33 @@ export const KeyboardIdentity = {
     },
 };
 
+/**
+ * How the format of a keyboard that answers identification was settled.
+ *
+ * - `byType`: by the type it answered, a type the app knows.
+ * - `chosen`: the user chose it for this keyboard.
+ * - `answered`: a type the app hasn't been tried on — the keyboard answered a read in it.
+ * - `unanswered`: a type the app hasn't been tried on that answered no read: the type's format, a guess.
+ */
+export type FormatSettlement = "byType" | "chosen" | "answered" | "unanswered";
+
 /** What the app learned about a keyboard once it was connected. */
 export interface KeyboardIdentification {
     readonly format: RecordFormat;
     /** What the keyboard said about itself; `null` on a keyboard that did not answer. */
     readonly identity: KeyboardIdentity | null;
+    /** How {@link format} was settled — by type when left out. */
+    readonly settlement?: FormatSettlement;
 }
+
+export const KeyboardIdentification = {
+    settlement(identification: KeyboardIdentification): FormatSettlement {
+        return identification.settlement ?? "byType";
+    },
+
+    /** Whether the format may not be the keyboard's: the user's choice, or a guess no read confirmed. */
+    formatMayBeWrong(identification: KeyboardIdentification): boolean {
+        const settlement = KeyboardIdentification.settlement(identification);
+        return settlement === "chosen" || settlement === "unanswered";
+    },
+};

@@ -2,14 +2,17 @@ import { sameAction } from "../actions";
 import type { KeyboardCapabilities } from "../capabilities";
 import { ChangeSet, type KeyboardConfiguration } from "../configuration";
 import { AttachedKeyboards, KeyboardDeviceError, type ConnectionState } from "../connection";
-import { KeyboardIdentity, type KeyboardIdentification } from "../keyboards";
+import { KeyboardIdentity, type KeyboardIdentification, type RecordFormat, type UsbIdentity } from "../keyboards";
+import { KeyboardModel, RecordFormatChoice } from "../options";
 import { controlKey, sameControl, type ControlId, type KeyboardLayout } from "../layout";
 import { sameLighting } from "../lighting";
 import {
     once,
+    ReadAnswer,
     type DeviceLogRepository,
     type KeyboardConnectionRepository,
     type KeyboardDeviceRepository,
+    type KeyboardOptionsRepository,
     type KeyboardSourceRepository,
     type LayerRead,
     type Updates,
@@ -85,18 +88,29 @@ export class RequestKeyboardAccessUseCase {
 /**
  * Settles the commands a newly connected keyboard takes: it is asked who it is, up to `attempts` times, and one that
  * never answers is written in the `FE` form.
+ *
+ * One that answers is talked to in the format the user chose for it ({@link KeyboardOptions.recordFormat}), or by its
+ * type. A type the app hasn't been tried on may not mean what the rule says — a legacy firmware that answers 77 — so
+ * the keyboard is asked for a read in the type's format and, when it doesn't answer, in the other; it is talked to in
+ * the one it answers. When it answers neither, the type's format stands.
  */
 export class IdentifyKeyboardUseCase {
     private readonly repository: KeyboardDeviceRepository;
+    private readonly options: KeyboardOptionsRepository | null;
     private readonly attempts: number;
 
-    constructor(repository: KeyboardDeviceRepository, attempts = 3) {
+    constructor(repository: KeyboardDeviceRepository, options: KeyboardOptionsRepository | null = null, attempts = 3) {
         this.repository = repository;
+        this.options = options;
         this.attempts = Math.max(1, attempts);
     }
 
-    /** Rejects with a {@link KeyboardDeviceError} when asking fails for a reason other than an answer too short. */
-    async execute(): Promise<KeyboardIdentification> {
+    /**
+     * `options`, when given, says what the user chose in place of the options this was made with — a simulated
+     * keyboard's, kept apart from a real one's. Rejects with a {@link KeyboardDeviceError} when asking fails for a
+     * reason other than an answer too short.
+     */
+    async execute(usb: UsbIdentity, options?: KeyboardOptionsRepository): Promise<KeyboardIdentification> {
         for (let attempt = 0; attempt < this.attempts; attempt++) {
             let identity: KeyboardIdentity | null;
             try {
@@ -105,9 +119,46 @@ export class IdentifyKeyboardUseCase {
                 if (error instanceof KeyboardDeviceError && error.reason.kind === "invalidReply") continue;
                 throw error;
             }
-            if (identity !== null) return { format: KeyboardIdentity.recordFormat(identity), identity };
+            if (identity !== null) return this.settleFormat(identity, usb, options ?? this.options);
         }
         return { format: "unidentified", identity: null };
+    }
+
+    private async settleFormat(
+        identity: KeyboardIdentity,
+        usb: UsbIdentity,
+        options: KeyboardOptionsRepository | null,
+    ): Promise<KeyboardIdentification> {
+        const choice = options?.options(KeyboardModel.of(usb, identity)).recordFormat ?? "automatic";
+        const chosen = RecordFormatChoice.format(choice);
+        if (chosen !== null) return { format: chosen, identity, settlement: "chosen" };
+        const byType = KeyboardIdentity.recordFormat(identity);
+        if (KeyboardIdentity.isKnownType(identity)) return { format: byType, identity };
+        // The 514C:8850 answers part of the legacy read too, though it takes standard records: a part doesn't settle the
+        // format until the other one has been asked.
+        let best = { format: byType, records: 0 };
+        for (const format of [byType, KeyboardIdentity.otherRecordFormat(identity)]) {
+            const { records, isWhole } = await this.answer(format);
+            if (isWhole) return { format, identity, settlement: "answered" };
+            if (records > best.records) best = { format, records };
+        }
+        return { format: best.format, identity, settlement: best.records > 0 ? "answered" : "unanswered" };
+    }
+
+    /**
+     * A keyboard that answers nothing, or nothing readable, doesn't take the format; one that can't be written to
+     * can't be identified either.
+     */
+    private async answer(format: RecordFormat): Promise<ReadAnswer> {
+        try {
+            return await this.repository.readAnswer(format);
+        } catch (error) {
+            if (error instanceof KeyboardDeviceError) {
+                const kind = error.reason.kind;
+                if (kind === "noReply" || kind === "invalidReply") return ReadAnswer.NOTHING;
+            }
+            throw error;
+        }
     }
 }
 

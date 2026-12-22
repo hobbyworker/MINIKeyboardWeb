@@ -25,9 +25,11 @@ export {
     formatUsbIdentity,
     isSupportedKeyboard,
     sameUsbIdentity,
-    type KeyboardIdentification,
+    KeyboardIdentification,
+    type FormatSettlement,
     type RecordFormat,
 } from "./keyboards";
+export { KeyboardModel, KeyboardOptions, RecordFormatChoice } from "./options";
 export {
     ControlId,
     KeyboardLayout,
@@ -41,9 +43,11 @@ export {
 export { KeyColor, LayerLighting, LightColor, LightingSupport, sameLighting } from "./lighting";
 export {
     once,
+    ReadAnswer,
     type DeviceLogRepository,
     type KeyboardConnectionRepository,
     type KeyboardDeviceRepository,
+    type KeyboardOptionsRepository,
     type KeyboardSourceRepository,
     type LayerActions,
     type LayerRead,
@@ -81,11 +85,14 @@ export {
     AppendStrokeUseCase,
     ClearUseCase,
     EditOutcome,
+    RearrangeUseCase,
     RemoveLastStrokeUseCase,
     SetActionUseCase,
     SetKeyDelayUseCase,
     SetLightingUseCase,
     SetPressDelayUseCase,
+    type ControlMove,
     type EditTarget,
 } from "./usecases/editing";
+export { KeyboardOptionsUseCase } from "./usecases/options";
 export { ChooseLayoutUseCase, ResolveLayoutUseCase } from "./usecases/layout";

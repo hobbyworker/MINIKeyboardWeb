@@ -86,15 +86,22 @@ export class SimulatedKeyboard implements ReportChannel, ChannelProvider {
             return;
         }
         const identity = this.model.kind.identity;
-        const format = KeyboardIdentity.recordFormat(identity);
+        // The format its firmware takes — not always its type's. A standard firmware answers as many records as a read's
+        // first number, whatever the second — the 514C:8850 does — and so part of a legacy read; a legacy one only its
+        // own read.
+        const format = this.model.firmware ?? KeyboardIdentity.recordFormat(identity);
+        const ownRead = k884x.readRecords(0, format);
         if (byte(0) === 0xfb) {
             this.reply(Uint8Array.of(0xfb, identity.keyCount, identity.knobCount, identity.kind));
         } else if (byte(0) === 0xfa && byte(1) === 0xb0) {
             const lighting = this.lighting.get(byte(2)) ?? initialLighting();
             this.reply(Uint8Array.of(0xb0, ...lighting));
-        } else if (byte(0) === 0xfa) {
+        } else if (byte(0) === 0xfa && ownRead !== null) {
             const layer = byte(3);
-            for (let id = 1; id <= k884x.readReplyCount(format); id++) {
+            const whole = k884x.readReplyCount(format);
+            const isOwnRead = byte(1) === ownRead[1] && byte(2) === ownRead[2];
+            const count = isOwnRead ? whole : format === "standard" ? Math.min(byte(1), whole) : 0;
+            for (let id = 1; id <= count; id++) {
                 this.reply(this.record(layer, id) ?? initialRecord(id, layer));
             }
         } else if (byte(0) === 0xfd && byte(1) !== 0xfe) {

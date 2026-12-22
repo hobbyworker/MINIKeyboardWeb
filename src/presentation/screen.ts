@@ -9,8 +9,11 @@ import {
     formatUsbIdentity,
     sameControl,
     sameUsbIdentity,
+    type ControlId,
     type InclusiveRange,
+    type RecordFormatChoice,
 } from "$domain";
+import { spanned } from "./arrange";
 import {
     ControlRef,
     LedColor,
@@ -81,9 +84,9 @@ export function status(state: EditorState): ConnectionStatus {
     }
 }
 
-export function keyboardInfo(state: EditorState): KeyboardInfo | null {
+export function keyboardInfo(state: EditorState, choice: RecordFormatChoice): KeyboardInfo | null {
     const keyboard = state.keyboard();
-    return keyboard === null ? null : keyboardInfoOf(keyboard, state.identification);
+    return keyboard === null ? null : keyboardInfoOf(keyboard, state.identification, choice);
 }
 
 /** The keyboards plugged in, to choose which is open — only when there is more than one. */
@@ -106,11 +109,26 @@ export function keyboardChoices(state: EditorState): KeyboardChoice[] {
 
 // The keyboard
 
+/** The keyboard as drawn: its layout, turned. */
+export function drawnGeometry(state: EditorState): LayoutGeometry | null {
+    const resolved = state.resolvedLayout;
+    return resolved === null ? null : (LayoutGeometry.of(resolved.layout)?.rotated(resolved.rotation) ?? null);
+}
+
 export function drawing(state: EditorState): KeyboardDrawing | null {
     const resolved = state.resolvedLayout;
-    if (resolved === null) return null;
-    const geometry = LayoutGeometry.of(resolved.layout)?.rotated(resolved.rotation) ?? null;
-    if (geometry === null) return null;
+    const geometry = drawnGeometry(state);
+    if (resolved === null || geometry === null) return null;
+    const drag = state.drag;
+    const dragged = drag?.kind === "moving" ? drag.controls : [];
+    const targets =
+        drag?.kind === "moving" && drag.moves !== null
+            ? drag.moves
+                  .filter((move) => dragged.some((control) => sameControl(control, move.source)))
+                  .map((move) => move.control)
+            : [];
+    const among = (controls: readonly ControlId[], control: ControlId) =>
+        controls.some((other) => sameControl(other, control));
     const controls = resolved.layout.controls.flatMap((control): ControlDrawing[] => {
         const rect = geometry.rect(control);
         if (rect === null) return [];
@@ -127,10 +145,21 @@ export function drawing(state: EditorState): KeyboardDrawing | null {
                 isSelected: state.selection !== null && sameControl(state.selection, control),
                 isChanged: state.configuration.isChanged(control, state.layer),
                 ledColor: keyColor === null ? null : rgbOf(keyColor),
+                isGrouped: among(state.group, control),
+                isDragged: among(dragged, control),
+                isDropTarget: among(targets, control),
             },
         ];
     });
-    return { frame: geometry.frame, bounds: geometry.bounds(), controls };
+    return {
+        frame: geometry.frame,
+        bounds: geometry.bounds(),
+        controls,
+        marquee: drag?.kind === "marquee" ? spanned(drag.start, drag.current) : null,
+        dragOffset:
+            drag?.kind === "moving" ? { x: drag.current.x - drag.start.x, y: drag.current.y - drag.start.y } : null,
+        groupCount: state.group.length,
+    };
 }
 
 // Selection

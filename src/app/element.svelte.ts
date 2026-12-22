@@ -17,6 +17,7 @@ import {
     ChooseLayoutUseCase,
     DeviceLogUseCase,
     IdentifyKeyboardUseCase,
+    KeyboardOptionsUseCase,
     KeyboardSource,
     KeyboardSourceUseCase,
     ObserveAttachedKeyboardsUseCase,
@@ -33,6 +34,7 @@ import {
     DeviceLogStore,
     KeyboardDevice,
     KeyboardSourceSwitch,
+    StorageKeyboardOptions,
     StorageLayoutProfiles,
     WebHidConnection,
     browserHidSystem,
@@ -92,10 +94,11 @@ export class MiniKeyboardElement extends HTMLElement {
         );
         const device = new KeyboardDevice(source, log);
         const profiles = new StorageLayoutProfiles(storage);
+        const options = new StorageKeyboardOptions(storage);
         const editor = new EditorModel({
             observeConnection: new ObserveConnectionUseCase(source),
             retryConnection: new RetryConnectionUseCase(source),
-            identifyKeyboard: new IdentifyKeyboardUseCase(device),
+            identifyKeyboard: new IdentifyKeyboardUseCase(device, options),
             resolveLayout: new ResolveLayoutUseCase(profiles),
             chooseLayout: new ChooseLayoutUseCase(profiles),
             readKeyboard: new ReadKeyboardUseCase(device),
@@ -106,6 +109,7 @@ export class MiniKeyboardElement extends HTMLElement {
                 select: new SelectKeyboardUseCase(source),
             },
             requestAccess: new RequestKeyboardAccessUseCase(source),
+            keyboardOptions: new KeyboardOptionsUseCase(options),
         });
         const deviceLog = new DeviceLogModel(new DeviceLogUseCase(log));
         const stopEvents = editor.onEvent((detail) =>

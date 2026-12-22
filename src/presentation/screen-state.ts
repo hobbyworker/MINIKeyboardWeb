@@ -1,13 +1,14 @@
 // What each part of the window draws, in the presentation's own types.
 
 import {
+    KeyboardIdentification,
     KeyboardIdentity,
     SimulatedModel,
     formatUsbIdentity,
     type ConnectedKeyboard,
     type DeviceDetails,
     type DeviceInterface,
-    type KeyboardIdentification,
+    type RecordFormatChoice,
 } from "$domain";
 import type {
     ActionCaption,
@@ -22,6 +23,7 @@ import type {
 } from "./choices";
 import type { LayoutGeometry } from "./drawing/geometry";
 import type { LayoutRect } from "./drawing/rect";
+import type { CommunicationChoice } from "./state";
 import { FULL_KEYBOARD_WIDTH } from "./tables/full-keyboard";
 import { KeyUsage } from "./tables/key-usages";
 
@@ -30,6 +32,18 @@ export interface KeyboardDrawing {
     readonly frame: LayoutRect;
     readonly bounds: LayoutRect;
     readonly controls: readonly ControlDrawing[];
+    /** The rectangle being dragged to choose controls, drawn over everything. */
+    readonly marquee: LayoutRect | null;
+    /** How far the controls being dragged have moved, while they are. */
+    readonly dragOffset: LayoutPoint | null;
+    /** How many controls are chosen together — none or one when there is no group. */
+    readonly groupCount: number;
+}
+
+/** A point in a drawing's space. */
+export interface LayoutPoint {
+    readonly x: number;
+    readonly y: number;
 }
 
 export type ControlFace =
@@ -44,6 +58,12 @@ export interface ControlDrawing {
     readonly isChanged: boolean;
     /** The key's colour, on the LED page of a keyboard that lights each key. */
     readonly ledColor: Rgb | null;
+    /** One of the controls chosen together. */
+    readonly isGrouped: boolean;
+    /** Being dragged. */
+    readonly isDragged: boolean;
+    /** Where something being dragged would land if let go now. */
+    readonly isDropTarget: boolean;
 }
 
 /** A keyboard's shape drawn small, for choosing one: keys, and each knob as one body. */
@@ -264,6 +284,19 @@ export interface KeyboardInfo {
     readonly interfaces: readonly InfoInterface[];
     readonly channel: InfoChannel;
     readonly commands: InfoCommands;
+    /** How the app talks to a keyboard that answers identification; `null` for one that doesn't, or isn't identified. */
+    readonly communication: CommunicationState | null;
+}
+
+/**
+ * How the app talks to a keyboard: what the user picked, what is in use and how that was settled — `byType` by the
+ * type it reports, `chosen` as picked, `answered` the keyboard answered a read in it, `unanswered` it answered neither,
+ * so this is the type's, a guess.
+ */
+export interface CommunicationState {
+    readonly choice: CommunicationChoice;
+    readonly inUse: "standard" | "legacy";
+    readonly settlement: "byType" | "chosen" | "answered" | "unanswered";
 }
 
 export type Firmware =
@@ -309,9 +342,13 @@ export type InfoCommands = "standard" | "legacy" | "unidentified" | "unknown";
 
 export type InterfaceRole = "keyboard" | "mouse" | "media" | "configuration" | "other";
 
+/**
+ * `choice` is what the user picked for the keyboard — needed only for one that answers identification.
+ */
 export function keyboardInfoOf(
     keyboard: ConnectedKeyboard,
     identification: KeyboardIdentification | null,
+    choice: RecordFormatChoice = "automatic",
 ): KeyboardInfo {
     const details = keyboard.details;
     const identity = identification?.identity ?? null;
@@ -352,6 +389,22 @@ export function keyboardInfoOf(
             reportLength: keyboard.reportLength,
         },
         commands: identification?.format ?? "unknown",
+        communication: communicationOf(identification, choice),
+    };
+}
+
+function communicationOf(
+    identification: KeyboardIdentification | null,
+    choice: RecordFormatChoice,
+): CommunicationState | null {
+    if (identification === null || identification.identity === null || identification.format === "unidentified") {
+        return null;
+    }
+    const picked: CommunicationChoice = choice;
+    return {
+        choice: picked,
+        inUse: identification.format,
+        settlement: KeyboardIdentification.settlement(identification),
     };
 }
 

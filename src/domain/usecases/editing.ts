@@ -1,7 +1,7 @@
-import { KeyAction, KeyMacro, KeyStroke } from "../actions";
+import { KeyAction, KeyMacro, KeyStroke, sameAction } from "../actions";
 import type { KeyboardCapabilities } from "../capabilities";
 import type { KeyboardConfiguration } from "../configuration";
-import type { ControlId, KeyboardLayout } from "../layout";
+import { controlKey, sameControl, type ControlId, type KeyboardLayout } from "../layout";
 import { KeyColor, type LayerLighting, type LightColor } from "../lighting";
 import { InclusiveRange } from "../range";
 
@@ -220,6 +220,42 @@ export class SetLightingUseCase {
      */
     static colorIndex(control: ControlId, keys: number): number | null {
         return control.kind === "key" && control.number >= 1 && control.number <= keys ? control.number - 1 : null;
+    }
+}
+
+/** One move of a rearrangement: `control` takes the action `source` had. */
+export interface ControlMove {
+    readonly control: ControlId;
+    readonly source: ControlId;
+}
+
+/**
+ * Moves actions between controls of the shown layer, as dragging them does: each control takes the action of another,
+ * every control taking one and giving one — two keys swapped, or keys moved together with those they cover filling the
+ * places they left. What the app doesn't know of a control moves as nothing, unless neither control is known. A
+ * control that ends up with the action it had is not changed.
+ */
+export class RearrangeUseCase {
+    execute(moves: readonly ControlMove[], configuration: KeyboardConfiguration, layer: number): EditOutcome {
+        const controls = new Set(moves.map((move) => controlKey(move.control)));
+        const sources = new Set(moves.map((move) => controlKey(move.source)));
+        const permutes =
+            moves.length > 0 &&
+            controls.size === moves.length &&
+            sources.size === moves.length &&
+            [...sources].every((source) => controls.has(source));
+        if (!permutes) return EditOutcome.UNSUPPORTED;
+        const before = new Map(
+            moves.map((move) => [controlKey(move.control), configuration.action(move.control, layer)]),
+        );
+        for (const { control, source } of moves) {
+            if (sameControl(control, source)) continue;
+            const current = before.get(controlKey(control)) ?? null;
+            const moved = before.get(controlKey(source)) ?? (current === null ? null : KeyAction.UNASSIGNED);
+            if (moved === null || (current !== null && sameAction(moved, current))) continue;
+            configuration.set(moved, control, layer);
+        }
+        return EditOutcome.APPLIED;
     }
 }
 

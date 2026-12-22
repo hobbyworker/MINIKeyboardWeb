@@ -8,6 +8,7 @@ import {
     type KeyboardLayout,
     type LayerLighting,
     type LayerRead,
+    type ReadAnswer,
     type RecordFormat,
 } from "$domain";
 import { ReportFraming, sleep, type ChannelProvider, type ReportChannel } from "./channel";
@@ -31,9 +32,10 @@ export interface DeviceTiming {
 
 /**
  * The cross-platform app waits 10 ms for the identification answer; here a slow keyboard gets 600 ms, and every other
- * answer a second.
+ * answer two seconds — the vendor tools wait for read answers without a limit. A keyboard that answers waits no
+ * longer; only one that doesn't answer does.
  */
-const DEFAULT_TIMING: DeviceTiming = { identifyTimeout: 600, replyTimeout: 1000, pause: sleep };
+const DEFAULT_TIMING: DeviceTiming = { identifyTimeout: 600, replyTimeout: 2000, pause: sleep };
 
 /** Talks to whichever keyboard the channel provider has open, in the commands it takes. */
 export class KeyboardDevice implements KeyboardDeviceRepository {
@@ -86,6 +88,22 @@ export class KeyboardDevice implements KeyboardDeviceRepository {
             return recordId !== null && recordId <= count && !actions.has(controlKey(control));
         });
         return { actions, unread };
+    }
+
+    /** Every answer is waited for, as a read waits, so none is left to be taken for the next request's. */
+    async readAnswer(format: RecordFormat): Promise<ReadAnswer> {
+        const request = k884x.readRecords(0, format);
+        if (request === null) throw KeyboardDeviceError.unsupported();
+        const channel = this.channel();
+        channel.discardPendingReplies();
+        await this.send(request, channel);
+        const count = k884x.readReplyCount(format);
+        for (let received = 0; received < count; received++) {
+            if ((await this.reply(channel, this.timing.replyTimeout)) === null) {
+                return { records: received, isWhole: false };
+            }
+        }
+        return { records: count, isWhole: true };
     }
 
     async readLighting(layer: number): Promise<LayerLighting> {

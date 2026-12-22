@@ -79,17 +79,28 @@ bekommt das Tag `web/v<Version>`.
    aus der App des Herstellers – und wie sie vor dir liegt. Die App merkt sich beides für diese USB-ID in diesem
    Browser. Später änderst du das mit **Form…** und **Drehen**; eine Tastatur, die ihre Form angegeben hat, lässt sich
    nur drehen.
-3. Wähle eine Ebene und dann auf der Tastatur die Taste oder die Drehknopf-Aktion.
+3. Wähle eine Ebene und dann auf der Tastatur die Taste oder die Drehknopf-Aktion. Zieh eine Taste oder
+   Drehknopf-Aktion auf eine andere, um die beiden zu tauschen. Zieh von einer leeren Stelle aus, um mehrere
+   auszuwählen, und dann eine davon, um alle zu verschieben.
 4. Gib ihr eine Aktion:
    - **Tasten** – Halte Sondertasten gedrückt, dann klicke auf Tasten; jeder Klick fügt einen Tastendruck hinzu.
      **Nur Sondertasten** macht die Taste zur Sondertaste. **QWERTY** ordnet die Tasten wie auf einer Tastatur in
      voller Größe an, **ABC** in Gruppen; anklicken lassen sich nur Tasten, die die Tastatur annimmt.
+   - **Auf Tastatur tippen**, neben **QWERTY** und **ABC** – drücke die Tasten auf deiner eigenen Tastatur, statt sie
+     anzuklicken. Gehaltene Sondertasten kommen mit, und Sondertasten allein machen die Taste zur Sondertaste. Solange
+     es aktiv ist, gehen Kurzbefehle an die Taste, nicht an die App. Kurzbefehle, die der Browser oder das System für
+     sich behält, etwa Ctrl+W oder ⌘W, kommen nicht an: Klicke diese auf dem Bildschirm an.
    - **Multimedia**, **Maus** – ersetzen, was die Taste vorher tat.
    - **LED** – die Beleuchtung der Ebene; bei neuerer Firmware wählst du eine der Tasten 1–16 aus, um ihr eine Farbe
      zu geben.
    - **Verzögerung** – bei Firmware, die Wartezeiten speichert.
 5. **Sichern** schreibt, was sich geändert hat, und liest es danach zurück, um zu prüfen, ob die Tastatur es
-   übernommen hat. **Lesen** holt die aktuellen Einstellungen von der Tastatur.
+   übernommen hat. **Lesen** holt die aktuellen Einstellungen von der Tastatur. Der Browser fragt nach, bevor du die
+   Seite verlässt, wenn Änderungen nicht gesichert sind oder **Auf Tastatur tippen** aktiv ist.
+
+Unter **Tastaturinformationen** (ⓘ) legt **Kommunikation** fest, wie die App mit der Tastatur spricht. **Automatisch**
+richtet sich nach dem gemeldeten Typ und fragt einen noch nicht getesteten Typ auf beide Arten ab; **Älter** und
+**Standard** legen eine davon fest. Werden Tasten nicht richtig gelesen oder gesichert, probiere eine andere.
 
 Im Menü (☰) findest du **Geräteprotokoll**, das jeden geschriebenen Report und jede Antwort unter der
 Tastaturabbildung zeigt, und **Simulator**, mit dem du die App ohne die betreffende Tastatur ausprobieren kannst – die
@@ -168,7 +179,7 @@ Null Warnungen ist der Maßstab. Warnungen werden behoben, nicht abgeschaltet.
 - Tastaturen, die ihren Typ nicht angeben, können ihre Einstellungen nicht melden; die App zeigt daher nur, was in ihr
   festgelegt wurde.
 - Immer nur eine Tastatur.
-- Mausbewegungen und Ziehen werden nicht angeboten.
+- Eine Taste kann weder die Maus bewegen noch etwas ziehen.
 
 ## Lizenz
 

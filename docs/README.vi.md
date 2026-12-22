@@ -76,16 +76,25 @@ Kho này chỉ chứa mã nguồn — ở đây không có Releases hay trang đ
 2. Với bàn phím không cho biết hình dạng, lần đầu bạn chọn bố cục — một trong các bố cục của ứng dụng nhà sản xuất —
    cùng hướng đặt bàn phím trước mặt bạn. Ứng dụng ghi nhớ theo từng USB ID trong trình duyệt này. Sau này bạn có thể
    đổi bằng **Hình dạng…** và **Xoay**. Bàn phím đã cho biết hình dạng thì chỉ xoay được.
-3. Chọn lớp, rồi chọn phím hoặc thao tác núm xoay trên hình bàn phím.
+3. Chọn lớp, rồi chọn phím hoặc thao tác núm xoay trên hình bàn phím. Kéo một phím hoặc thao tác núm xoay lên một phím
+   hoặc thao tác khác để hoán đổi. Kéo từ chỗ trống để chọn nhiều mục, rồi kéo một trong số đó để di chuyển tất cả.
 4. Gán tác vụ.
    - **Phím** — giữ phím bổ trợ, rồi nhấp vào phím. Mỗi lần nhấp thêm một lần nhấn. **Chỉ phím bổ trợ** biến phím đó
      thành phím bổ trợ. **QWERTY** xếp phím như bàn phím đầy đủ, còn **ABC** xếp theo nhóm. Chỉ nhấp được những phím mà
      bàn phím nhận.
+   - **Gõ trên bàn phím**, cạnh **QWERTY** và **ABC** — nhấn phím trên bàn phím của bạn thay vì nhấp vào phím. Các phím
+     bổ trợ đang giữ cũng được thêm vào, còn nếu chỉ nhấn phím bổ trợ thì phím đó trở thành phím bổ trợ. Khi đang bật,
+     phím tắt đi vào phím chứ không đến ứng dụng. Phím tắt mà trình duyệt hoặc hệ thống giữ cho riêng mình, như Ctrl+W
+     hay ⌘W, không đến được: hãy nhấp các phím đó trên màn hình.
    - **Đa phương tiện**, **Chuột** — thay thế tác vụ trước đó của phím.
    - **LED** — đèn của lớp. Với chương trình cơ sở mới, chọn một trong các phím 1–16 để đặt màu cho phím đó.
    - **Độ trễ** — trên chương trình cơ sở có ghi nhớ độ trễ.
 5. **Lưu** ghi những gì đã thay đổi, rồi đọc lại để kiểm tra bàn phím đã nhận đúng. **Đọc** lấy thiết lập hiện tại từ
-   bàn phím.
+   bàn phím. Trình duyệt sẽ hỏi trước khi bạn rời trang nếu có thay đổi chưa lưu hoặc **Gõ trên bàn phím** đang bật.
+
+Trong **Thông tin bàn phím** (ⓘ), **Giao tiếp** quyết định cách ứng dụng giao tiếp với bàn phím. **Tự động** theo loại
+mà bàn phím báo và hỏi bằng cả hai cách với loại chưa được kiểm thử; **Cũ** và **Chuẩn** cố định một cách. Nếu phím
+không được đọc hoặc lưu đúng, hãy thử tùy chọn khác.
 
 Trong menu (☰), **Nhật ký thiết bị** hiển thị mọi báo cáo đã ghi và mọi phản hồi nhận được ở bên dưới hình bàn phím,
 còn **Trình mô phỏng** cho phép dùng thử ứng dụng mà không cần bàn phím đó — ứng dụng hoạt động như thể có bàn phím
@@ -160,7 +169,7 @@ Tiêu chuẩn là không có cảnh báo nào. Cảnh báo được sửa chứ 
   trên thiết bị thật.
 - Các bàn phím không cho biết loại không báo lại thiết lập hiện tại, nên chỉ thấy được những gì đã đặt trong ứng dụng.
 - Mỗi lần chỉ một bàn phím.
-- Không hỗ trợ di chuyển chuột và kéo thả.
+- Không thể gán di chuyển chuột hay kéo chuột cho phím.
 
 ## Giấy phép
 

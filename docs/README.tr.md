@@ -75,16 +75,27 @@ sayfanın yerleştirdiği `<minikeyboard-app>` adlı özel bir öğedir ([Yerle�
 2. Şeklini bildirmeyen bir klavye için ilk seferde düzeni (üreticinin uygulamasındaki düzenlerden biri) ve klavyenin
    önünüzde nasıl durduğunu seçmeniz istenir. Uygulama ikisini de bu tarayıcıda o USB kimliği için hatırlar. Bunları daha
    sonra **Şekil…** ve **Döndür** ile değiştirebilirsiniz; şeklini bildiren bir klavye yalnızca döndürülebilir.
-3. Bir katman seçin, ardından klavye üzerinde tuşu ya da döner düğme eylemini seçin.
+3. Bir katman seçin, ardından klavye üzerinde tuşu ya da döner düğme eylemini seçin. Bir tuşu ya da döner düğme eylemini
+   başka birinin üzerine sürükleyerek ikisinin yerini değiştirin. Birden fazlasını seçmek için boş bir yerden sürükleyin,
+   ardından birini sürükleyerek hepsini taşıyın.
 4. Ona bir eylem atayın:
    - **Tuşlar** — niteleme tuşlarını basılı tutun, ardından tuşlara tıklayın; her tıklama bir tuş vuruşu ekler.
      **Yalnızca Niteleme Tuşları**, tuşu bir niteleme tuşuna dönüştürür. **QWERTY**, tuşları tam boyutlu bir klavyedeki
      gibi, **ABC** ise gruplar hâlinde dizer; yalnızca klavyenin kabul ettiği tuşlara tıklanabilir.
+   - **Klavyeyle Yaz**, **QWERTY** ve **ABC** yanında — tuşlara tıklamak yerine kendi klavyenizde basın. Basılı tuttuğunuz
+     niteleme tuşları da eklenir; yalnızca niteleme tuşlarına basmak, tuşu bir niteleme tuşuna dönüştürür. Açıkken
+     kısayollar uygulamaya değil, tuşa gider. Tarayıcının ya da sistemin kendine ayırdığı kısayollar (örneğin Ctrl+W ya da
+     ⌘W) gelmez: o tuşlara ekranda tıklayın.
    - **Çoklu Ortam**, **Fare** — tuşun önceki işlevinin yerini alır.
    - **LED** — katmanın ışıkları; yeni firmware’de bir renk vermek için 1–16 numaralı tuşlardan birini seçin.
    - **Gecikme** — beklemeleri saklayan firmware’de.
 5. **Kaydet** değişenleri yazar, ardından klavyenin bunları aldığını doğrulamak için geri okur. **Oku**, klavyeden
-   üzerindeki ayarları alır.
+   üzerindeki ayarları alır. Kaydedilmemiş değişiklikler varsa ya da **Klavyeyle Yaz** açıksa tarayıcı, sayfadan
+   ayrılmadan önce sorar.
+
+**Klavye Bilgileri** (ⓘ) içindeki **İletişim**, uygulamanın klavyeyle nasıl iletişim kuracağını belirler. **Otomatik**,
+bildirilen türe uyar ve henüz denenmemiş bir türe iki yolla da sorar; **Eski** ve **Standart** bunlardan birini sabitler.
+Tuşlar doğru okunmuyor ya da kaydedilmiyorsa başka bir seçeneği deneyin.
 
 Menüde (☰) **Aygıt Günlüğü** ve **Simülatör** bulunur. **Aygıt Günlüğü**, yazılan her raporu ve gelen her yanıtı klavyenin
 altında gösterir; **Simülatör** ise ilgili klavye elinizde olmadan uygulamayı denemenizi sağlar: uygulama, bir klavye
@@ -161,7 +172,7 @@ Sıfır uyarı esastır. Uyarılar kapatılmaz, düzeltilir.
   denenmedi.
 - Türünü bildirmeyen klavyeler ayarlarını bildiremez; bu yüzden uygulama yalnızca kendisinde ayarlananları gösterir.
 - Aynı anda tek bir klavye.
-- Fare hareketi ve sürükleme sunulmaz.
+- Bir tuşa fareyi hareket ettirme ya da sürükleme atanamaz.
 
 ## Lisans
 

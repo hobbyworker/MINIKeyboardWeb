@@ -10,6 +10,7 @@ import type { AttachedKeyboards, ConnectionState } from "./connection";
 import type { KeyboardIdentity, RecordFormat, UsbIdentity } from "./keyboards";
 import type { ControlId, KeyboardLayout } from "./layout";
 import type { LayerLighting } from "./lighting";
+import type { KeyboardModel, KeyboardOptions } from "./options";
 import type { DeviceLogEntry, KeyboardSource, LayoutProfile } from "./support";
 
 /** Values that keep coming: the current one, then changes. */
@@ -73,6 +74,18 @@ export interface LayerRead {
     readonly unread: readonly ControlId[];
 }
 
+/** How far a keyboard answered a read in one format. */
+export interface ReadAnswer {
+    /** The records that came. */
+    readonly records: number;
+    /** Whether they were all that were asked for. */
+    readonly isWhole: boolean;
+}
+
+const NOTHING: ReadAnswer = { records: 0, isWhole: false };
+
+export const ReadAnswer = { NOTHING };
+
 /** Talking to the open keyboard. */
 export interface KeyboardDeviceRepository {
     /** Asks a keyboard who it is (`FB FB FB`) once. `null` when no answer comes in time. */
@@ -83,6 +96,12 @@ export interface KeyboardDeviceRepository {
      * stop after at least one came, what came; when none comes, it rejects (no reply).
      */
     readActions(layer: number, format: RecordFormat, layout: KeyboardLayout): Promise<LayerRead>;
+
+    /**
+     * Asks for the first layer's records in `format` and waits for the answers as a read does, keeping none: how far
+     * the keyboard answered. A legacy firmware may answer only its own read, a standard one part of the legacy read.
+     */
+    readAnswer(format: RecordFormat): Promise<ReadAnswer>;
 
     /** One layer's lights — the standard format only. */
     readLighting(layer: number): Promise<LayerLighting>;
@@ -104,6 +123,13 @@ export interface KeyboardDeviceRepository {
 export interface LayoutProfileRepository {
     profile(keyboard: UsbIdentity): LayoutProfile | null;
     save(profile: LayoutProfile, keyboard: UsbIdentity): void;
+}
+
+/** Each keyboard's options. */
+export interface KeyboardOptionsRepository {
+    /** What is kept for `model`, and for anything not kept what it starts with. */
+    options(model: KeyboardModel): KeyboardOptions;
+    save(options: KeyboardOptions, model: KeyboardModel): void;
 }
 
 /** The reports exchanged with the keyboard, for the device log. */

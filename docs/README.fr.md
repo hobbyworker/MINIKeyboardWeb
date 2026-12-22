@@ -80,18 +80,29 @@ personnalisé, `<minikeyboard-app>`, qu’une page intègre (voir [Intégration]
    dispositions de l’app du fabricant – et son orientation devant vous. L’app retient les deux pour cet ID USB dans ce
    navigateur. **Forme…** et **Faire pivoter** permettent de les modifier par la suite ; un clavier qui a indiqué sa
    forme peut seulement pivoter.
-3. Choisissez une couche, puis la touche ou l’action du bouton rotatif sur le clavier.
+3. Choisissez une couche, puis la touche ou l’action du bouton rotatif sur le clavier. Faites glisser une touche ou une
+   action de bouton rotatif sur une autre pour les échanger. Faites glisser depuis un espace vide pour en sélectionner
+   plusieurs, puis faites glisser l’une d’elles pour les déplacer toutes.
 4. Attribuez-lui une action :
    - **Touches** – maintenez des touches de modification, puis cliquez sur des touches ; chaque clic ajoute une
      frappe. **Modificateurs seuls** fait de la touche une touche de modification. **QWERTY** dispose les touches
      comme sur un clavier complet, **ABC** par groupes ; seules les touches que le clavier accepte peuvent être
      cliquées.
+   - **Taper au clavier**, à côté de **QWERTY** et **ABC** – tapez les touches sur votre propre clavier au lieu de
+     cliquer dessus. Les modificateurs maintenus sont pris en compte, et des modificateurs seuls en font une touche de
+     modification. Tant que l’option est activée, les raccourcis vont à la touche, pas à l’app. Les raccourcis que le
+     navigateur ou le système se réserve, comme Ctrl+W ou ⌘W, n’arrivent pas : cliquez sur ces touches à l’écran.
    - **Multimédia**, **Souris** – remplacent ce que faisait la touche.
    - **LED** – l’éclairage de la couche ; avec un programme interne récent, sélectionnez l’une des touches 1–16 pour
      lui donner une couleur.
    - **Délai** – avec un programme interne qui conserve les attentes.
 5. **Enregistrer** écrit ce qui a changé, puis le relit pour vérifier que le clavier l’a bien pris en compte. **Lire**
-   récupère les réglages actuels du clavier.
+   récupère les réglages actuels du clavier. Le navigateur demande confirmation avant de quitter la page si des
+   modifications ne sont pas enregistrées ou si **Taper au clavier** est activé.
+
+Dans **Informations sur le clavier** (ⓘ), **Communication** définit la façon dont l’app parle au clavier.
+**Automatique** suit le type indiqué et interroge des deux façons un type pas encore testé ; **Ancien** et **Standard**
+en imposent une. Si des touches sont mal lues ou mal enregistrées, essayez une autre option.
 
 Le menu (☰) contient **Journal de l’appareil**, qui affiche sous le dessin du clavier chaque rapport écrit et chaque
 réponse, et **Simulateur**, qui permet d’essayer l’app sans le clavier concerné – l’app se comporte comme si un clavier
@@ -168,7 +179,7 @@ Zéro avertissement : c’est la règle. Les avertissements sont corrigés, pas 
 - Les claviers qui n’indiquent pas leur type ne peuvent pas communiquer leurs réglages ; seuls ceux définis dans l’app
   sont donc affichés.
 - Un seul clavier à la fois.
-- Le déplacement de la souris et le glissement ne sont pas proposés.
+- Une touche ne peut ni déplacer la souris ni faire glisser.
 
 ## Licence
 

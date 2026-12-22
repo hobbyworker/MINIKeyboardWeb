@@ -78,17 +78,29 @@ każda wersja ma tag `web/v<wersja>`.
    aplikacji producenta — oraz to, jak leży przed tobą. Aplikacja zapamiętuje oba ustawienia dla danego ID USB w tej
    przeglądarce. Później zmienisz je poleceniami **Kształt…** i **Obróć**. Klawiaturę, która podała swój kształt,
    można tylko obracać.
-3. Wybierz warstwę, a potem na rysunku klawiatury klawisz lub akcję pokrętła.
+3. Wybierz warstwę, a potem na rysunku klawiatury klawisz lub akcję pokrętła. Przeciągnij klawisz lub akcję pokrętła
+   na inną, aby zamienić je miejscami. Przeciągnij z pustego miejsca, aby wybrać kilka, a potem przeciągnij jedną z
+   nich, aby przenieść wszystkie.
 4. Przypisz akcję:
    - **Klawisze** — przytrzymaj modyfikatory i klikaj klawisze; każde kliknięcie dodaje jedno naciśnięcie.
      **Tylko modyfikatory** zmienia klawisz w klawisz modyfikujący. **QWERTY** rozmieszcza klawisze jak na
      pełnowymiarowej klawiaturze, a **ABC** — w grupach. Kliknąć można tylko klawisze, które klawiatura obsługuje.
+   - **Pisz na klawiaturze**, obok **QWERTY** i **ABC** — naciskaj klawisze na własnej klawiaturze, zamiast je klikać.
+     Przytrzymane modyfikatory też są dodawane, a same modyfikatory zmieniają klawisz w klawisz modyfikujący. Gdy ta
+     funkcja jest włączona, skróty trafiają do klawisza, a nie do aplikacji. Skróty, które przeglądarka lub system
+     zachowuje dla siebie, na przykład Ctrl+W czy ⌘W, nie docierają: kliknij je na ekranie.
    - **Multimedia**, **Mysz** — zastępują to, co robił klawisz.
    - **LED** — podświetlenie warstwy; w nowszym oprogramowaniu sprzętowym wybierz jeden z klawiszy 1–16, aby nadać mu
      kolor.
    - **Opóźnienie** — w oprogramowaniu sprzętowym, które zapamiętuje opóźnienia.
 5. **Zachowaj** zapisuje zmiany, a potem odczytuje je ponownie, aby sprawdzić, czy klawiatura je przyjęła.
-   **Odczytaj** pobiera bieżące ustawienia z klawiatury.
+   **Odczytaj** pobiera bieżące ustawienia z klawiatury. Przeglądarka pyta przed opuszczeniem strony, jeśli są
+   niezachowane zmiany albo funkcja **Pisz na klawiaturze** jest włączona.
+
+W oknie **Informacje o klawiaturze** (ⓘ) **Komunikacja** określa, jak aplikacja porozumiewa się z klawiaturą.
+**Automatycznie** kieruje się podanym typem, a klawiaturę typu jeszcze nieprzetestowanego pyta na oba sposoby;
+**Starszy** i **Standardowy** ustalają jeden z nich. Jeśli klawisze nie są poprawnie odczytywane lub zapisywane,
+wypróbuj inną opcję.
 
 W menu (☰) są **Dziennik urządzenia**, który pod rysunkiem klawiatury pokazuje wszystkie zapisane raporty i wszystkie
 odpowiedzi, oraz **Symulator**, który pozwala wypróbować aplikację bez danej klawiatury — aplikacja zachowuje się tak,
@@ -164,7 +176,7 @@ Zero ostrzeżeń to standard. Ostrzeżenia się poprawia, a nie wyłącza.
 - Klawiatury, które nie podają swojego typu, nie przekazują swoich bieżących ustawień, więc aplikacja pokazuje tylko
   to, co w niej ustawiono.
 - Jedna klawiatura naraz.
-- Nie ma akcji ruchu myszy ani przeciągania.
+- Klawisz nie może przesuwać myszy ani przeciągać.
 
 ## Licencja
 

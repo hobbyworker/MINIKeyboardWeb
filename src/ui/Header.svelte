@@ -46,12 +46,13 @@
     const readsBack = $derived(ed.read((e) => e.readsBack()));
     const canRead = $derived(ed.read((e) => e.canRead()));
     const unsaved = $derived(ed.read((e) => e.hasUnsavedChanges()));
-    const hasSelection = $derived(ed.read((e) => e.selectedControl() !== null));
+    const hasSelection = $derived(ed.read((e) => e.selectedControl() !== null || e.groupCount() > 1));
     const hasLayout = $derived(ed.read((e) => e.hasLayout()));
     const keyboardChoices = $derived(ed.read((e) => e.keyboardChoices()));
     /** Not while the keyboard is identified, read or saved. */
     const canSwitch = $derived(ed.read((e) => e.canSwitchKeyboard()));
     const keyboardInfo = $derived(ed.read((e) => e.keyboardInfo()));
+    const canChangeCommunication = $derived(ed.read((e) => e.canChangeCommunication()));
     const canSelectSource = $derived(ed.read((e) => e.canSelectSource()));
     const activeSimulator = $derived(ed.read((e) => e.activeSimulatorId()));
     const simulatorChoices = $derived(
@@ -201,7 +202,11 @@
             <Popover label={t("Keyboard Information")} kind="dialog" placement="below-start">
                 {#snippet trigger()}<Icon name="info" />{/snippet}
                 {#snippet children()}
-                    {#if keyboardInfo}<KeyboardInfoView info={keyboardInfo} />{/if}
+                    {#if keyboardInfo}<KeyboardInfoView
+                            info={keyboardInfo}
+                            {canChangeCommunication}
+                            onchoosecommunication={(choice) => editor.setCommunication(choice)}
+                        />{/if}
                 {/snippet}
             </Popover>
         {/if}

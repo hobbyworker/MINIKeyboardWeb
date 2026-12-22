@@ -75,18 +75,30 @@ element, `<minikeyboard-app>`, som en sida bäddar in (se [Inbäddning](#inbädd
 2. För ett tangentbord som inte anger sin form frågar appen första gången efter layouten – en av layouterna i
    tillverkarens app – och hur tangentbordet ligger framför dig. Appen kommer ihåg båda för det USB-ID:t i den här
    webbläsaren. **Form…** och **Rotera** ändrar dem senare; ett tangentbord som har angett sin form kan bara roteras.
-3. Välj ett lager och sedan tangenten eller vredets åtgärd på tangentbordet.
+3. Välj ett lager och sedan tangenten eller vredets åtgärd på tangentbordet. Dra en tangent eller en vredåtgärd till
+   en annan för att byta plats på dem. Dra från en tom plats för att markera flera och dra sedan en av dem för att
+   flytta alla.
 4. Ge den en åtgärd:
    - **Tangenter** – håll ned specialtangenter och klicka sedan på tangenter; varje klick lägger till en
      tangenttryckning. **Endast specialtangenter** gör tangenten till en specialtangent. **QWERTY** visar tangenterna
      som på ett tangentbord i full storlek, **ABC** i grupper; bara de tangenter som tangentbordet tar emot går att
      klicka på.
+   - **Skriv på tangentbordet**, bredvid **QWERTY** och **ABC** – tryck på tangenterna på ditt eget tangentbord i
+     stället för att klicka på dem. Specialtangenter som du håller ned följer med, och enbart specialtangenter gör
+     tangenten till en specialtangent. Medan det är på går kortkommandon till tangenten, inte till appen.
+     Kortkommandon som webbläsaren eller systemet behåller för egen del, till exempel Ctrl+W eller ⌘W, kommer inte
+     fram: klicka på de tangenterna på skärmen.
    - **Multimedia**, **Mus** – ersätter det som tangenten gjorde tidigare.
    - **LED** – lagrets belysning; med nyare fast programvara markerar du en av tangenterna 1–16 för att ge den en
      färg.
    - **Fördröjning** – med fast programvara som sparar fördröjningar.
 5. **Spara** skriver det som har ändrats och läser sedan tillbaka det för att kontrollera att tangentbordet tog emot
-   det. **Läs** hämtar det som är lagrat i tangentbordet.
+   det. **Läs** hämtar det som är lagrat i tangentbordet. Webbläsaren frågar innan du lämnar sidan om det finns
+   ändringar som inte har sparats eller om **Skriv på tangentbordet** är på.
+
+I **Tangentbordsinformation** (ⓘ) bestämmer **Kommunikation** hur appen talar med tangentbordet. **Automatiskt**
+följer den angivna typen och frågar en typ som inte har testats på båda sätten; **Äldre** och **Standard** låser ett
+av dem. Prova ett annat alternativ om tangenter inte läses eller sparas rätt.
 
 Menyn (☰) innehåller **Enhetslogg**, som visar varje rapport som skrivs och varje svar under tangentbordet, och
 **Simulator**, som låter dig prova appen utan tangentbordet i fråga – appen beter sig som om ett vore anslutet, med
@@ -161,7 +173,7 @@ Noll varningar är ribban. Varningar åtgärdas, de stängs inte av.
 - Tangentbord som inte anger vilken typ de är kan inte rapportera sina inställningar, så appen visar bara det som har
   ställts in i den.
 - Ett tangentbord i taget.
-- Musrörelser och dragning erbjuds inte.
+- En tangent kan varken flytta musen eller dra.
 
 ## Licens
 

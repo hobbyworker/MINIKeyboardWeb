@@ -11,12 +11,21 @@ export const EditorTab = {
 /** A transfer with the keyboard under way. */
 export type Activity = "identifying" | "reading" | "saving";
 
+/** How the app talks to a keyboard that answers identification, as the user picks it — automatic by its type. */
+export type CommunicationChoice = "automatic" | "legacy" | "standard";
+
+export const CommunicationChoice = {
+    ALL: ["automatic", "legacy", "standard"] as readonly CommunicationChoice[],
+};
+
 /** A switch to another keyboard that waits for the user to let the changes not saved go. */
 export type PendingSwitch =
     /** To another of the keyboards plugged in, by its choice's ID. */
     | { readonly kind: "keyboard"; readonly id: string }
     /** To a simulated keyboard by its choice's ID, or with `null` to the keyboard on USB. */
-    | { readonly kind: "simulator"; readonly id: string | null };
+    | { readonly kind: "simulator"; readonly id: string | null }
+    /** To talking to the keyboard another way, which reads it again. */
+    | { readonly kind: "communication"; readonly choice: CommunicationChoice };
 
 /** A message that comes and goes. */
 export type Notice =
@@ -34,6 +43,8 @@ export type Notice =
     /** The keyboard answered with a type the app's rules weren't tried with. */
     | { readonly kind: "untestedFirmware"; readonly type: number }
     | { readonly kind: "readFailed" }
+    /** Reading failed in a format that may not be the keyboard's: where to change it. */
+    | { readonly kind: "readFailedTryOtherFormat" }
     /** `code` is the failed write's. */
     | { readonly kind: "writeFailed"; readonly code: number }
     | { readonly kind: "keyboardGone" }
@@ -41,7 +52,11 @@ export type Notice =
     | { readonly kind: "selectControlFirst" }
     | { readonly kind: "modifiersOnlyAlone" }
     | { readonly kind: "needsColorKey"; readonly keys: number }
-    | { readonly kind: "unsupported" };
+    | { readonly kind: "unsupported" }
+    /** Controls dragged together would land where there is no control. */
+    | { readonly kind: "cannotMoveThere" }
+    /** A key typed on the computer's keyboard that the keyboard isn't given. */
+    | { readonly kind: "keyNotTaken" };
 
 export const Notice = {
     isError(notice: Notice): boolean {
@@ -50,7 +65,7 @@ export const Notice = {
 
     /** How long it stays, in milliseconds — a type not tried yet longer than errors, as it asks for a report. */
     lifetime(notice: Notice): number {
-        if (notice.kind === "untestedFirmware") return 10000;
+        if (notice.kind === "untestedFirmware" || notice.kind === "readFailedTryOtherFormat") return 10000;
         if (Notice.isError(notice)) return 6000;
         if (notice.kind === "saved" && notice.simulated) return 4000;
         return 2500;

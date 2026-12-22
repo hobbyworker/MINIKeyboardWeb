@@ -54,6 +54,17 @@
     /** A switch to another keyboard that would drop changes not saved, waiting for the user to say. */
     const pendingSwitch = $derived(ed.read((e) => e.pendingSwitch()));
 
+    // Leaving the page — closing the tab, reloading, going elsewhere — asks first while there are changes not saved or
+    // keys are being typed: the browser keeps ⌘W · Ctrl+W for itself even then. The question is the browser's own, in
+    // its words. Not once the keyboard is unplugged: the changes can't be saved any more.
+    const asksBeforeLeaving = $derived(ed.read((e) => e.hasLayout() && (e.hasUnsavedChanges() || e.isTypingKeys())));
+    $effect(() => {
+        if (!asksBeforeLeaving) return;
+        const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+        window.addEventListener("beforeunload", ask);
+        return () => window.removeEventListener("beforeunload", ask);
+    });
+
     // The device log is part of the page while it is on — a page can't keep a window of its own open beside it — and
     // stays on next time, in this browser.
     const SHOWS_LOG_KEY = "minikeyboard.showsDeviceLog";
@@ -234,17 +245,25 @@
 
     <Dialog
         open={pendingSwitch !== null}
-        title={t("Switch Keyboards?")}
+        title={pendingSwitch?.kind === "communication" ? t("Read the Keyboard Again?") : t("Switch Keyboards?")}
         width={440}
         onclose={() => editor.cancelSwitch()}
     >
-        <p class="dialog-text">{t("Changes you haven’t saved will be lost.")}</p>
+        <p class="dialog-text">
+            {pendingSwitch?.kind === "communication"
+                ? t(
+                      "Changing how the app talks to the keyboard reads it again. Changes you haven’t saved will be lost.",
+                  )
+                : t("Changes you haven’t saved will be lost.")}
+        </p>
         {#snippet footer()}
             <span class="grow"></span>
             <!-- A modal dialog focuses this as it opens: the choice that keeps the changes. -->
             <!-- svelte-ignore a11y_autofocus -->
             <button type="button" class="btn" autofocus onclick={() => editor.cancelSwitch()}>{t("Cancel")}</button>
-            <button type="button" class="btn destructive" onclick={() => editor.confirmSwitch()}>{t("Switch")}</button>
+            <button type="button" class="btn destructive" onclick={() => editor.confirmSwitch()}
+                >{pendingSwitch?.kind === "communication" ? t("Read Again") : t("Switch")}</button
+            >
         {/snippet}
     </Dialog>
 </div>

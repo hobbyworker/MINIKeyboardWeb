@@ -19,6 +19,7 @@ export {
     type BindingState,
     type BoardFace,
     type ChannelPath,
+    type CommunicationState,
     type ConnectionStatus,
     type ControlDrawing,
     type ControlFace,
@@ -36,6 +37,7 @@ export {
     type KeyboardDrawing,
     type KeyboardInfo,
     type LayoutChoice,
+    type LayoutPoint,
     type LayoutSheetMode,
     type LayoutSheetState,
     type LightingPage,
@@ -47,6 +49,7 @@ export {
 } from "./screen-state";
 export {
     ActionText,
+    CommunicationChoice,
     EditorTab,
     Notice,
     modifierNames,
@@ -56,3 +59,4 @@ export {
     type PendingSwitch,
 } from "./state";
 export { KeyUsage } from "./tables/key-usages";
+export type { HeldFlags } from "./tables/typed-keys";

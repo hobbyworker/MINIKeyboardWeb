@@ -1,11 +1,20 @@
 <script lang="ts">
     // What is known about the keyboard plugged in. Nothing is guessed: what the keyboard or the browser doesn't say
-    // shows as not provided.
-    import type { KeyboardInfo } from "$presentation";
+    // shows as not provided. How the app talks to a keyboard that answers can be changed here, which reads it again.
+    import { CommunicationChoice, type KeyboardInfo } from "$presentation";
     import { direction, language, t } from "./l10n.svelte";
-    import { channelText, commandsText, interfaceRoleTitle } from "./names";
+    import { channelText, commandsText, communicationStatus, communicationTitle, interfaceRoleTitle } from "./names";
 
-    let { info }: { info: KeyboardInfo } = $props();
+    let {
+        info,
+        canChangeCommunication = false,
+        onchoosecommunication = () => {},
+    }: {
+        info: KeyboardInfo;
+        /** Whether the communication can be changed now — not while the keyboard is busy. */
+        canChangeCommunication?: boolean;
+        onchoosecommunication?: (choice: CommunicationChoice) => void;
+    } = $props();
 </script>
 
 {#snippet provided(value: string | null)}
@@ -72,6 +81,34 @@
         <dd class="selectable">{channelText(info.channel)}</dd>
         <dt>{t("Commands")}</dt>
         <dd class="selectable">{commandsText(info.commands)}</dd>
+        {#if info.communication !== null}
+            {@const communication = info.communication}
+            <dt>{t("Communication")}</dt>
+            <dd>
+                <!-- A list, not three buttons side by side: the titles don't fit the popover's width in every language. -->
+                <select
+                    aria-label={t("Communication")}
+                    value={communication.choice}
+                    disabled={!canChangeCommunication}
+                    onchange={(event) => {
+                        const target = CommunicationChoice.ALL.find((choice) => choice === event.currentTarget.value);
+                        // The list shows what is in use: a change waits for the keyboard to be read again, and may be
+                        // given up when the changes not saved are kept.
+                        event.currentTarget.value = communication.choice;
+                        if (target) onchoosecommunication(target);
+                    }}
+                >
+                    {#each CommunicationChoice.ALL as choice (choice)}
+                        <option value={choice}>{communicationTitle(choice)}</option>
+                    {/each}
+                </select>
+                <span
+                    class="caption"
+                    class:dim={communication.settlement !== "unanswered"}
+                    class:warning={communication.settlement === "unanswered"}>{communicationStatus(communication)}</span
+                >
+            </dd>
+        {/if}
     </dl>
 </div>
 
@@ -118,6 +155,28 @@
 
     .warning {
         color: var(--mk-warning-text);
+    }
+
+    select {
+        align-self: flex-start;
+        max-width: 100%;
+        padding: 4px 8px;
+        border: 1px solid var(--mk-line-strong);
+        border-radius: 8px;
+        background: var(--mk-field);
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    select:focus-visible {
+        outline: 2px solid var(--mk-accent);
+        outline-offset: 1px;
+    }
+
+    select:disabled {
+        opacity: 0.5;
+        cursor: default;
     }
 
     .mono {

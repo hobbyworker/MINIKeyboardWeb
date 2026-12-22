@@ -2,7 +2,18 @@
     // The connected keyboard as the view model draws it, turned the way it sits. The body and the caps are drawn; over
     // each cap lies a button — for clicking, focus, its tooltip and its name for assistive tools. A key shows its number
     // and what it does; a knob's actions show which way they turn.
-    import { ActionCaption, ControlRef, type ControlDrawing, type EditorModel, type Rgb } from "$presentation";
+    //
+    // Dragging over it with the mouse: a key dragged onto another trades with it; from an empty place, a rectangle
+    // chooses the keys it touches, which then move together. What is dragged stays faint in place, and a copy follows
+    // the pointer.
+    import {
+        ActionCaption,
+        ControlRef,
+        type ControlDrawing,
+        type EditorModel,
+        type LayoutPoint,
+        type Rgb,
+    } from "$presentation";
     import Icon from "./Icon.svelte";
     import { t } from "./l10n.svelte";
     import type { Live } from "./live.svelte";
@@ -15,6 +26,8 @@
     /** The tallest the drawing grows, in pixels; and the most a unit of the drawing becomes. */
     const MAX_HEIGHT = 380;
     const MAX_SCALE = 1.15;
+    /** How far the pointer goes, in pixels, before a press becomes a drag. */
+    const DRAG_DISTANCE = 4;
 
     const id = $props.id();
     const editor = $derived(ed.model);
@@ -54,15 +67,80 @@
         return ActionCaption.isAssigned(control.caption) ? `${title}: ${captionText(control.caption)}` : title;
     }
 
-    /** The outline: the accent when selected; on a knob, green when it does something. */
+    /** The outline: the accent when selected or chosen with others; on a knob, green when it does something. */
     function outline(control: ControlDrawing): { color: string; width: number } {
-        if (control.isSelected) return { color: "var(--mk-canvas-selection)", width: 3 };
+        if (control.isSelected || control.isGrouped) return { color: "var(--mk-canvas-selection)", width: 3 };
         if (control.face.kind === "knob") {
             return ActionCaption.isAssigned(control.caption)
                 ? { color: "rgb(51 209 122 / 0.75)", width: 1.5 }
                 : { color: "rgb(255 255 255 / 0.15)", width: 1.5 };
         }
         return { color: "rgb(255 255 255 / 0.15)", width: 1 };
+    }
+
+    let board: HTMLDivElement | undefined = $state();
+    /** A press that may become a drag: where it went down, and whether it has moved far enough to be one. */
+    let press: { pointer: number; x: number; y: number; dragging: boolean } | null = null;
+    /** A drag just ended: the click that follows it isn't one. */
+    let swallowClick = false;
+
+    /** Where `event` is, in the drawing's space. */
+    function pointAt(event: { clientX: number; clientY: number }): LayoutPoint | null {
+        if (board === undefined || view === null) return null;
+        const bounds = board.getBoundingClientRect();
+        if (bounds.width === 0 || bounds.height === 0) return null;
+        return {
+            x: view.box.x + ((event.clientX - bounds.left) / bounds.width) * view.box.width,
+            y: view.box.y + ((event.clientY - bounds.top) / bounds.height) * view.box.height,
+        };
+    }
+
+    function pointerDown(event: PointerEvent): void {
+        swallowClick = false;
+        if (!ready || event.button !== 0 || !event.isPrimary) return;
+        press = { pointer: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    }
+
+    function pointerMove(event: PointerEvent): void {
+        if (press === null || event.pointerId !== press.pointer) return;
+        // Let go where the board couldn't see it — past its edge, or in another window.
+        if ((event.buttons & 1) === 0) {
+            pointerCancel();
+            return;
+        }
+        if (!press.dragging) {
+            if (Math.hypot(event.clientX - press.x, event.clientY - press.y) < DRAG_DISTANCE) return;
+            const start = pointAt({ clientX: press.x, clientY: press.y });
+            if (start === null) return;
+            press.dragging = true;
+            board?.setPointerCapture(event.pointerId);
+            editor.dragBegan(start);
+        }
+        const point = pointAt(event);
+        if (point !== null) editor.dragMoved(point);
+    }
+
+    function pointerUp(event: PointerEvent): void {
+        if (press === null || event.pointerId !== press.pointer) return;
+        const dragging = press.dragging;
+        press = null;
+        if (!dragging) return;
+        swallowClick = true;
+        const point = pointAt(event);
+        if (point === null) editor.dragCancelled();
+        else editor.dragEnded(point);
+    }
+
+    function pointerCancel(): void {
+        if (press?.dragging) editor.dragCancelled();
+        press = null;
+    }
+
+    function click(event: MouseEvent): void {
+        if (!swallowClick) return;
+        swallowClick = false;
+        event.preventDefault();
+        event.stopPropagation();
     }
 
     function fill(control: ControlDrawing, index: number): string {
@@ -74,10 +152,20 @@
 <section class="area" aria-label={t("Keyboard")}>
     {#if drawing !== null && view !== null}
         <div class="stage">
+            <!-- Dragging is for the mouse; each control's button is what the keyboard and assistive tools reach. -->
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div
+                bind:this={board}
                 class="board"
                 dir="ltr"
                 class:dim={!ready}
+                class:arranging={ready}
+                onpointerdown={pointerDown}
+                onpointermove={pointerMove}
+                onpointerup={pointerUp}
+                onpointercancel={pointerCancel}
+                onlostpointercapture={pointerCancel}
+                onclickcapture={click}
                 style:width="min(100%, {view.maxWidth}px)"
                 style:aspect-ratio="{view.box.width} / {view.box.height}"
                 style:--font="clamp(9px, {view.font}cqw, 15px)"
@@ -138,26 +226,49 @@
                     {/if}
                     {#each drawing.controls as control, index (ControlRef.id(control.control))}
                         {@const line = outline(control)}
+                        <g opacity={control.isDragged ? 0.35 : 1}>
+                            {#if control.face.kind === "key"}
+                                <rect
+                                    x={control.rect.x}
+                                    y={control.rect.y}
+                                    width={control.rect.width}
+                                    height={control.rect.height}
+                                    rx="12"
+                                    fill={fill(control, index)}
+                                    stroke={line.color}
+                                    stroke-width={line.width}
+                                    vector-effect="non-scaling-stroke"
+                                />
+                            {:else}
+                                <circle
+                                    cx={control.rect.x + control.rect.width / 2}
+                                    cy={control.rect.y + control.rect.height / 2}
+                                    r={Math.min(control.rect.width, control.rect.height) / 2}
+                                    fill={fill(control, index)}
+                                    stroke={line.color}
+                                    stroke-width={line.width}
+                                    vector-effect="non-scaling-stroke"
+                                />
+                            {/if}
+                        </g>
+                    {/each}
+                    {#each drawing.controls.filter((control) => control.isDropTarget) as control (ControlRef.id(control.control))}
                         {#if control.face.kind === "key"}
                             <rect
+                                class="target"
                                 x={control.rect.x}
                                 y={control.rect.y}
                                 width={control.rect.width}
                                 height={control.rect.height}
                                 rx="12"
-                                fill={fill(control, index)}
-                                stroke={line.color}
-                                stroke-width={line.width}
                                 vector-effect="non-scaling-stroke"
                             />
                         {:else}
                             <circle
+                                class="target"
                                 cx={control.rect.x + control.rect.width / 2}
                                 cy={control.rect.y + control.rect.height / 2}
                                 r={Math.min(control.rect.width, control.rect.height) / 2}
-                                fill={fill(control, index)}
-                                stroke={line.color}
-                                stroke-width={line.width}
                                 vector-effect="non-scaling-stroke"
                             />
                         {/if}
@@ -176,8 +287,9 @@
                         style:height={percent(control.rect.height, view.box.height)}
                         title={label}
                         aria-label={label}
-                        aria-pressed={control.isSelected}
+                        aria-pressed={control.isSelected || control.isGrouped}
                         disabled={!ready}
+                        class:faint={control.isDragged}
                         onclick={() => editor.select(control.control)}
                     >
                         {#if control.face.kind === "key"}
@@ -199,6 +311,44 @@
                         {/if}
                     </button>
                 {/each}
+                {#if drawing.dragOffset !== null}
+                    {@const offset = drawing.dragOffset}
+                    {#each drawing.controls.filter((control) => control.isDragged) as control (ControlRef.id(control.control))}
+                        <div
+                            class="control ghost"
+                            class:knob={control.face.kind === "knob"}
+                            aria-hidden="true"
+                            style:left={percent(control.rect.x + offset.x - view.box.x, view.box.width)}
+                            style:top={percent(control.rect.y + offset.y - view.box.y, view.box.height)}
+                            style:width={percent(control.rect.width, view.box.width)}
+                            style:height={percent(control.rect.height, view.box.height)}
+                        >
+                            {#if control.face.kind === "key"}
+                                <span class="number">{control.face.number}</span>
+                                <span class="caption"><span dir="auto">{captionText(control.caption)}</span></span>
+                            {:else}
+                                <Icon
+                                    name={control.face.action === "press"
+                                        ? "press"
+                                        : control.face.action === "rotateLeft" ||
+                                            control.face.action === "pressRotateLeft"
+                                          ? "rotateLeft"
+                                          : "rotateRight"}
+                                />
+                            {/if}
+                        </div>
+                    {/each}
+                {/if}
+                {#if drawing.marquee !== null}
+                    <div
+                        class="marquee"
+                        aria-hidden="true"
+                        style:left={percent(drawing.marquee.x - view.box.x, view.box.width)}
+                        style:top={percent(drawing.marquee.y - view.box.y, view.box.height)}
+                        style:width={percent(drawing.marquee.width, view.box.width)}
+                        style:height={percent(drawing.marquee.height, view.box.height)}
+                    ></div>
+                {/if}
                 {#if simulated}
                     <span
                         class="badge"
@@ -256,6 +406,12 @@
 
     .board.dim {
         opacity: 0.45;
+    }
+
+    /* The pointer drags here rather than scrolling the page or choosing text. */
+    .board.arranging {
+        touch-action: none;
+        user-select: none;
     }
 
     .drawing {
@@ -345,6 +501,38 @@
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;
         line-clamp: 3;
+    }
+
+    .control.faint {
+        opacity: 0.35;
+    }
+
+    .ghost {
+        z-index: 1;
+        background: linear-gradient(#757575, #616161);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+        opacity: 0.85;
+        pointer-events: none;
+    }
+
+    .ghost.knob {
+        background: linear-gradient(#808080, #6b6b6b);
+    }
+
+    .target {
+        fill: none;
+        stroke: var(--mk-canvas-selection);
+        stroke-width: 3;
+        stroke-dasharray: 6 4;
+    }
+
+    .marquee {
+        position: absolute;
+        z-index: 2;
+        box-sizing: border-box;
+        border: 1px solid var(--mk-canvas-selection);
+        background: color-mix(in srgb, var(--mk-canvas-selection) 15%, transparent);
+        pointer-events: none;
     }
 
     .changed {

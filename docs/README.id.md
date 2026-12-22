@@ -79,16 +79,27 @@ setiap versi diberi tag `web/v<versi>`.
    letak aplikasi produsen — serta arah posisinya di depan Anda. Aplikasi mengingatnya untuk setiap ID USB di browser
    ini. Nanti Anda bisa mengubahnya dengan **Bentuk…** dan **Putar**. Papan ketik yang sudah memberi tahu bentuknya
    hanya bisa diputar.
-3. Pilih lapisan, lalu pilih tombol atau tindakan kenop pada gambar papan ketik.
+3. Pilih lapisan, lalu pilih tombol atau tindakan kenop pada gambar papan ketik. Seret tombol atau tindakan kenop ke
+   yang lain untuk menukar keduanya. Seret dari tempat kosong untuk memilih beberapa, lalu seret salah satunya untuk
+   memindahkan semuanya.
 4. Berikan tindakannya.
    - **Tombol** — tahan tombol pengubah, lalu klik tombol. Setiap klik menambahkan satu tekanan. **Hanya pengubah**
      menjadikan tombol itu sebagai tombol pengubah. **QWERTY** menata tombol seperti pada papan ketik ukuran penuh,
      sedangkan **ABC** menatanya per kelompok. Hanya tombol yang diterima papan ketik yang bisa diklik.
+   - **Ketik di Papan Ketik**, di samping **QWERTY** dan **ABC** — tekan tombol di papan ketik Anda sendiri, alih-alih
+     mengekliknya. Pengubah yang ditahan ikut masuk, dan pengubah saja menjadikan tombol itu sebagai tombol pengubah.
+     Selama aktif, pintasan masuk ke tombol, bukan ke aplikasi. Pintasan yang dipakai browser atau sistem sendiri,
+     seperti Ctrl+W atau ⌘W, tidak masuk: klik tombolnya di layar.
    - **Multimedia**, **Tetikus** — menggantikan tindakan tombol sebelumnya.
    - **LED** — pencahayaan lapisan. Pada firmware baru, pilih salah satu tombol 1–16 untuk memberinya warna.
    - **Tunda** — pada firmware yang menyimpan tunda.
 5. **Simpan** menulis perubahan, lalu membacanya kembali untuk memeriksa bahwa papan ketik sudah menerimanya. **Baca**
-   mengambil pengaturan saat ini dari papan ketik.
+   mengambil pengaturan saat ini dari papan ketik. Browser bertanya sebelum Anda meninggalkan halaman jika ada
+   perubahan yang belum disimpan atau **Ketik di Papan Ketik** sedang aktif.
+
+Di **Informasi papan ketik** (ⓘ), **Komunikasi** menentukan cara aplikasi berkomunikasi dengan papan ketik.
+**Otomatis** mengikuti jenis yang dilaporkan dan menanyai jenis yang belum diuji dengan kedua cara; **Lama** dan
+**Standar** menetapkan salah satunya. Jika tombol tidak terbaca atau tersimpan dengan benar, coba pilihan lain.
 
 Menu (☰) berisi **Log Perangkat**, yang menampilkan semua laporan yang ditulis dan semua jawaban yang diterima di bawah
 gambar papan ketik, serta **Simulator**, untuk mencoba aplikasi tanpa papan ketik tersebut — aplikasi bekerja
@@ -166,7 +177,7 @@ Standarnya adalah nol peringatan. Peringatan diperbaiki, bukan dimatikan.
 - Papan ketik yang tidak memberi tahu jenisnya tidak melaporkan pengaturan saat ini, jadi yang terlihat hanya apa yang
   diatur di aplikasi.
 - Hanya satu papan ketik dalam satu waktu.
-- Gerakan dan seret tetikus tidak tersedia.
+- Tombol tidak bisa diatur untuk menggerakkan tetikus atau menyeret.
 
 ## Lisensi
 

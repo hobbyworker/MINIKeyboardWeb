@@ -13,14 +13,23 @@
     const held = $derived(ed.read((e) => e.heldModifierText()));
     const ready = $derived(ed.read((e) => e.isReady()));
     const hasSelection = $derived(ed.read((e) => e.selectedControl() !== null));
+    const groupCount = $derived(ed.read((e) => e.groupCount()));
     const unsaved = $derived(ed.read((e) => e.hasUnsavedChanges()));
     // They clear what keys and knobs do, not their lights, so the lighting page goes without them.
     const clears = $derived(ed.read((e) => e.tab() !== "lighting"));
 </script>
 
 <section class="inspector" aria-label={selection ? controlTitle(selection.title) : t("Select a key or knob.")}>
-    {#if selection === null}
+    {#if selection === null && groupCount > 1}
+        <div class="selected">
+            <h3>{t("%lld keys and knobs chosen", groupCount)}</h3>
+            <p class="dim">{t("Drag one of them to move them all. Click a key to work on it alone.")}</p>
+        </div>
+    {:else if selection === null}
         <p class="dim">{t("Select a key or knob.")}</p>
+        <p class="caption dim">
+            {t("Drag a key onto another to swap them. Drag from an empty spot to choose several.")}
+        </p>
     {:else}
         <div class="selected">
             <div>
@@ -85,8 +94,11 @@
     <div class="spacer"></div>
     {#if clears}
         <div class="buttons">
-            <button type="button" class="btn" disabled={!ready || !hasSelection} onclick={() => editor.clearSelected()}
-                >{t("Clear")}</button
+            <button
+                type="button"
+                class="btn"
+                disabled={!ready || (!hasSelection && groupCount < 2)}
+                onclick={() => editor.clearSelected()}>{t("Clear")}</button
             >
             <button type="button" class="btn" disabled={!ready} onclick={() => editor.clearLayer()}
                 >{t("Clear Layer")}</button

@@ -9,24 +9,31 @@ import {
     KeyboardCapabilities,
     KeyboardConfiguration,
     KeyboardDeviceError,
+    KeyboardIdentification,
     KeyboardIdentity,
     KeyboardLayout,
+    KeyboardModel,
+    KeyboardOptions,
     KeyColor,
     KeyMacro,
     KeyStroke,
     MediaKey,
     Modifiers,
     ReadKeyboardUseCase,
+    RearrangeUseCase,
     RemoveLastStrokeUseCase,
     SaveKeyboardUseCase,
     SetActionUseCase,
     SetKeyDelayUseCase,
     SetLightingUseCase,
     SetPressDelayUseCase,
+    UsbIdentity,
     controlKey,
+    ReadAnswer,
     type EditTarget,
     type KeyboardDeviceErrorReason,
     type KeyboardDeviceRepository,
+    type KeyboardOptionsRepository,
     type LayerActions,
     type LayerLighting,
     type LayerRead,
@@ -35,6 +42,20 @@ import {
 } from "$domain";
 
 const KEY1 = ControlId.key(1);
+const USB = UsbIdentity.of(0x1189, 0x8840);
+
+/** Each keyboard's options, in memory. */
+class FakeOptions implements KeyboardOptionsRepository {
+    readonly kept = new Map<string, KeyboardOptions>();
+
+    options(model: KeyboardModel): KeyboardOptions {
+        return this.kept.get(KeyboardModel.storageKey(model)) ?? KeyboardOptions.DEFAULTS;
+    }
+
+    save(options: KeyboardOptions, model: KeyboardModel): void {
+        this.kept.set(KeyboardModel.storageKey(model), options);
+    }
+}
 
 function target(format: RecordFormat, control: ControlId | null, layer: number): EditTarget {
     return { capabilities: new KeyboardCapabilities(format), layer, control };
@@ -240,6 +261,12 @@ class FakeDevice implements KeyboardDeviceRepository {
     /** What reading a layer's lights brings in place of what was written, or the error it fails with — by layer. */
     readonly lightingAnswers = new Map<number, LayerLighting | KeyboardDeviceError>();
     asked = 0;
+    /** The formats the keyboard answers a read in, or the error asking fails with. */
+    readsIn: RecordFormat[] | KeyboardDeviceError = ["standard", "legacy"];
+    /** The records that come where only part of a read is answered. */
+    readsPartly: Partial<Record<RecordFormat, number>> = {};
+    /** The formats it was asked to read in, in order. */
+    readonly probed: RecordFormat[] = [];
     /** What was read, in order: "actions 0", "lighting 2". */
     readonly reads: string[] = [];
     readonly writes: KeyboardConfiguration[] = [];
@@ -255,6 +282,14 @@ class FakeDevice implements KeyboardDeviceRepository {
         const next = this.identities.shift() ?? null;
         if (next instanceof KeyboardDeviceError) throw next;
         return next;
+    }
+
+    async readAnswer(format: RecordFormat): Promise<ReadAnswer> {
+        this.probed.push(format);
+        if (this.readsIn instanceof KeyboardDeviceError) throw this.readsIn;
+        const records = this.readsPartly[format];
+        if (records !== undefined) return { records, isWhole: false };
+        return this.readsIn.includes(format) ? { records: 24, isWhole: true } : ReadAnswer.NOTHING;
     }
 
     async readActions(layer: number): Promise<LayerRead> {
@@ -294,19 +329,80 @@ class FakeDevice implements KeyboardDeviceRepository {
     }
 }
 
+describe("rearranging", () => {
+    const KEY2 = ControlId.key(2);
+    const KEY3 = ControlId.key(3);
+    const A = KeyAction.keys(KeyMacro.of([KeyStroke.of(Modifiers.NONE, 0x04)]));
+    const B = KeyAction.keys(KeyMacro.of([KeyStroke.of(Modifiers.NONE, 0x05)]));
+
+    it("two controls trade actions", () => {
+        const configuration = new KeyboardConfiguration(1);
+        configuration.applyRead(
+            new Map([
+                [controlKey(KEY1), A],
+                [controlKey(KEY2), B],
+            ]),
+            0,
+        );
+        const outcome = new RearrangeUseCase().execute(
+            [
+                { control: KEY2, source: KEY1 },
+                { control: KEY1, source: KEY2 },
+            ],
+            configuration,
+            0,
+        );
+        expect(outcome).toEqual(EditOutcome.APPLIED);
+        expect(configuration.action(KEY1, 0)).toEqual(B);
+        expect(configuration.action(KEY2, 0)).toEqual(A);
+        expect(configuration.isChanged(KEY1, 0)).toBe(true);
+    });
+
+    it("a control moved from one not known leaves it empty, and nothing moves between two not known", () => {
+        const configuration = new KeyboardConfiguration(1);
+        configuration.applyRead(new Map([[controlKey(KEY1), A]]), 0);
+        new RearrangeUseCase().execute(
+            [
+                { control: KEY1, source: KEY2 },
+                { control: KEY2, source: KEY3 },
+                { control: KEY3, source: KEY1 },
+            ],
+            configuration,
+            0,
+        );
+        expect(configuration.action(KEY1, 0)).toEqual(KeyAction.UNASSIGNED);
+        expect(configuration.action(KEY2, 0)).toBeNull();
+        expect(configuration.action(KEY3, 0)).toEqual(A);
+    });
+
+    it("moves that aren't a trade among the same controls aren't made", () => {
+        const configuration = new KeyboardConfiguration(1);
+        configuration.applyRead(
+            new Map([
+                [controlKey(KEY1), A],
+                [controlKey(KEY2), B],
+            ]),
+            0,
+        );
+        const outcome = new RearrangeUseCase().execute([{ control: KEY2, source: KEY1 }], configuration, 0);
+        expect(outcome).toEqual(EditOutcome.UNSUPPORTED);
+        expect(configuration.action(KEY2, 0)).toEqual(B);
+    });
+});
+
 describe("device", () => {
     it("a 884x keyboard is asked until it answers", async () => {
         const device = new FakeDevice();
         const identity = KeyboardIdentity.of(6, 1, 10);
         device.identities = [KeyboardDeviceError.invalidReply(), null, identity];
-        const identification = await new IdentifyKeyboardUseCase(device).execute();
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
         expect(identification).toEqual({ format: "standard", identity });
         expect(device.asked).toBe(3);
     });
 
     it("a keyboard that never answers takes FE records", async () => {
         const device = new FakeDevice();
-        const identification = await new IdentifyKeyboardUseCase(device).execute();
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
         expect(identification).toEqual({ format: "unidentified", identity: null });
         expect(device.asked).toBe(3);
     });
@@ -314,8 +410,103 @@ describe("device", () => {
     it("a write failure ends the asking", async () => {
         const device = new FakeDevice();
         device.identities = [KeyboardDeviceError.writeFailed(1)];
-        expect(await failure(new IdentifyKeyboardUseCase(device).execute())).toEqual({ kind: "writeFailed", code: 1 });
+        expect(await failure(new IdentifyKeyboardUseCase(device).execute(USB))).toEqual({
+            kind: "writeFailed",
+            code: 1,
+        });
         expect(device.asked).toBe(1);
+    });
+
+    it("a known type takes its format without asking for a read", async () => {
+        const device = new FakeDevice();
+        device.identities = [KeyboardIdentity.of(3, 1, 1)];
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
+        expect(identification.format).toBe("legacy");
+        expect(KeyboardIdentification.settlement(identification)).toBe("byType");
+        expect(device.probed).toEqual([]);
+    });
+
+    it("a type not tried is read in its type's format first, then in the other", async () => {
+        const device = new FakeDevice();
+        const identity = KeyboardIdentity.of(3, 1, 77);
+        device.identities = [identity];
+        device.readsIn = ["legacy"];
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
+        expect(identification).toEqual({ format: "legacy", identity, settlement: "answered" });
+        expect(device.probed).toEqual(["standard", "legacy"]);
+        expect(KeyboardIdentification.formatMayBeWrong(identification)).toBe(false);
+    });
+
+    it("a type 2–9 is read in the legacy format first", async () => {
+        const device = new FakeDevice();
+        device.identities = [KeyboardIdentity.of(6, 1, 5)];
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
+        expect(identification.format).toBe("legacy");
+        expect(device.probed).toEqual(["legacy"]);
+    });
+
+    /** A standard firmware answers 15 of the 24 records of a legacy read: asked that first, it is asked the other way too. */
+    it("a part answer doesn't settle the format", async () => {
+        const device = new FakeDevice();
+        const identity = KeyboardIdentity.of(3, 1, 5);
+        device.identities = [identity];
+        device.readsIn = ["standard"];
+        device.readsPartly = { legacy: 15 };
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
+        expect(identification).toEqual({ format: "standard", identity, settlement: "answered" });
+        expect(device.probed).toEqual(["legacy", "standard"]);
+    });
+
+    it("of two part answers the longer is taken, and the type's format when they are as long", async () => {
+        const identity = KeyboardIdentity.of(3, 1, 5);
+        const identify = async (readsPartly: Partial<Record<RecordFormat, number>>) => {
+            const device = new FakeDevice();
+            device.identities = [identity];
+            device.readsIn = [];
+            device.readsPartly = readsPartly;
+            return new IdentifyKeyboardUseCase(device).execute(USB);
+        };
+        expect(await identify({ legacy: 15, standard: 18 })).toEqual({
+            format: "standard",
+            identity,
+            settlement: "answered",
+        });
+        expect((await identify({ legacy: 18, standard: 18 })).format).toBe("legacy");
+        expect(await identify({ legacy: 18 })).toEqual({ format: "legacy", identity, settlement: "answered" });
+    });
+
+    it("a type not tried that answers neither keeps its type's format", async () => {
+        const device = new FakeDevice();
+        const identity = KeyboardIdentity.of(3, 1, 77);
+        device.identities = [identity];
+        device.readsIn = KeyboardDeviceError.noReply();
+        const identification = await new IdentifyKeyboardUseCase(device).execute(USB);
+        expect(identification).toEqual({ format: "standard", identity, settlement: "unanswered" });
+        expect(KeyboardIdentification.formatMayBeWrong(identification)).toBe(true);
+    });
+
+    it("a format chosen for the keyboard is taken as it is", async () => {
+        const device = new FakeDevice();
+        const identity = KeyboardIdentity.of(6, 1, 10);
+        device.identities = [identity];
+        const options = new FakeOptions();
+        options.save({ recordFormat: "legacy" }, KeyboardModel.of(USB, identity));
+        const identification = await new IdentifyKeyboardUseCase(device, options).execute(USB);
+        expect(identification).toEqual({ format: "legacy", identity, settlement: "chosen" });
+        expect(device.probed).toEqual([]);
+        // Another keyboard of the same USB ID that answers otherwise keeps its own.
+        device.identities = [KeyboardIdentity.of(12, 2, 10)];
+        expect((await new IdentifyKeyboardUseCase(device, options).execute(USB)).format).toBe("standard");
+    });
+
+    it("options given for one identification are taken in place of those it was made with", async () => {
+        const device = new FakeDevice();
+        const identity = KeyboardIdentity.of(6, 1, 10);
+        device.identities = [identity];
+        const kept = new FakeOptions();
+        kept.save({ recordFormat: "legacy" }, KeyboardModel.of(USB, identity));
+        const identification = await new IdentifyKeyboardUseCase(device, kept).execute(USB, new FakeOptions());
+        expect(identification.format).toBe("standard");
     });
 
     it("reading the standard format reads lights too", async () => {

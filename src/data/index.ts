@@ -14,6 +14,7 @@ export {
 export * as choice from "./connection/choice";
 export { KeyboardDevice, type DeviceTiming, type Pause } from "./device";
 export { DeviceLogStore } from "./log";
+export { StorageKeyboardOptions } from "./options";
 export { StorageLayoutProfiles } from "./profiles";
 export * as k884x from "./protocols/k884x";
 export * as numbers from "./protocols/numbers";

@@ -5,11 +5,15 @@ import {
     KeyboardCapabilities,
     KeyboardConfiguration,
     KeyboardDeviceError,
+    KeyboardIdentification,
     KeyboardIdentity,
     KeyboardLayout,
+    KeyboardModel,
+    KeyboardOptions,
     KeyboardSource,
     KeyStroke,
     Modifiers,
+    RearrangeUseCase,
     RemoveLastStrokeUseCase,
     ResolvedLayout,
     Rotation,
@@ -19,6 +23,7 @@ import {
     SetPressDelayUseCase,
     SimulatedModel,
     formatUsbIdentity,
+    sameControl,
     sameUsbIdentity,
     type ChooseLayoutUseCase,
     type ConnectedKeyboard,
@@ -26,7 +31,8 @@ import {
     type EditOutcome,
     type EditTarget,
     type IdentifyKeyboardUseCase,
-    type KeyboardIdentification,
+    type KeyboardOptionsRepository,
+    type KeyboardOptionsUseCase,
     type KeyboardSourceUseCase,
     type ObserveAttachedKeyboardsUseCase,
     type ObserveConnectionUseCase,
@@ -55,6 +61,7 @@ import {
     type MouseChoice,
     type Rgb,
 } from "./choices";
+import { controlAt, intersects, movesOnto, spanned } from "./arrange";
 import { EditorState } from "./editor-state";
 import type { EditorEvent } from "./events";
 import { structurallyEqual } from "./equality";
@@ -69,14 +76,16 @@ import {
     type KeyboardDrawing,
     type KeyboardInfo,
     type KeyGroup,
+    type LayoutPoint,
     type LayoutSheetState,
     type LightingPage,
     type SelectionState,
     type ShapeDrawing,
     type SimulatorChoice,
 } from "./screen-state";
-import type { Activity, EditorTab, Notice, PendingSwitch } from "./state";
+import type { Activity, CommunicationChoice, EditorTab, Notice, PendingSwitch } from "./state";
 import type { KeyUsage } from "./tables/key-usages";
+import { TypedKeys, type HeldFlags } from "./tables/typed-keys";
 
 /** The use cases the editor works through, wired in by the composition root. */
 export interface EditorDependencies {
@@ -96,6 +105,8 @@ export interface EditorDependencies {
     } | null;
     /** Asking the user to grant a keyboard, where the connection needs it. */
     readonly requestAccess?: RequestKeyboardAccessUseCase | null;
+    /** Each keyboard's options — how it is talked to. */
+    readonly keyboardOptions?: KeyboardOptionsUseCase | null;
 }
 
 const appendStroke = new AppendStrokeUseCase();
@@ -105,6 +116,7 @@ const setPressDelay = new SetPressDelayUseCase();
 const setKeyDelay = new SetKeyDelayUseCase();
 const clear = new ClearUseCase();
 const setLighting = new SetLightingUseCase();
+const rearrange = new RearrangeUseCase();
 
 function sameKeyboard(a: ConnectedKeyboard | null, b: ConnectedKeyboard | null): boolean {
     return a === null || b === null ? a === b : structurallyEqual(a, b);
@@ -135,6 +147,17 @@ function saveFailure(error: unknown): Notice {
         }
     }
     return { kind: "keyboardGone" };
+}
+
+/** Whether the format the keyboard is read in may not be its own — the user's choice, or a guess no read confirmed. */
+function formatMayBeWrong(state: EditorState): boolean {
+    const identification = state.identification;
+    return identification !== null && KeyboardIdentification.formatMayBeWrong(identification);
+}
+
+/** What a failed read says: where to change the format, when it may not be the keyboard's. */
+function readFailure(state: EditorState): Notice {
+    return formatMayBeWrong(state) ? { kind: "readFailedTryOtherFormat" } : { kind: "readFailed" };
 }
 
 /** What a save says, by how it read back. */
@@ -342,6 +365,10 @@ export class EditorModel {
             state.identification = null;
             state.selection = null;
             state.held = Modifiers.NONE;
+            state.group = [];
+            state.drag = null;
+            state.isTypingKeys = false;
+            state.resetTyping();
             // A sheet for the keyboard that went goes with it; the next one asks again if it needs to. So does a
             // switch away from it waiting to be confirmed.
             state.isChoosingLayout = false;
@@ -416,6 +443,9 @@ export class EditorModel {
                 (request.id !== attached.selected || state.keyboard() === null)
             );
         }
+        if (request.kind === "communication") {
+            return state.identification?.identity != null && this.currentOptions().recordFormat !== request.choice;
+        }
         const next = sourceNamed(request.id);
         return this.deps.keyboardSource != null && next !== null && !sameSource(next, state.source);
     }
@@ -425,6 +455,10 @@ export class EditorModel {
         if (!this.switches(request)) return;
         if (request.kind === "keyboard") {
             this.deps.attachedKeyboards?.select.execute(request.id);
+            return;
+        }
+        if (request.kind === "communication") {
+            void this.applyCommunication(request.choice);
             return;
         }
         const next = sourceNamed(request.id);
@@ -461,7 +495,10 @@ export class EditorModel {
         const serial = this.begin("identifying");
         let identified: KeyboardIdentification;
         try {
-            identified = await this.deps.identifyKeyboard.execute();
+            identified = await this.deps.identifyKeyboard.execute(
+                keyboard.usb,
+                this.simulated() ? this.simulatorOptions() : undefined,
+            );
         } catch {
             const shown = await this.finish(serial, (state) => {
                 state.show({ kind: "identifyFailed" });
@@ -491,9 +528,12 @@ export class EditorModel {
             knownType: identified.identity === null || KeyboardIdentity.isKnownType(identified.identity),
             simulated: this.simulated(),
         });
-        if (readNow) await this.readWith(false);
+        const read = readNow ? await this.readWith(false) : undefined;
+        const readFailed = read === "failed" || read === "incomplete";
         const identity = identified.identity;
         if (identity === null || KeyboardIdentity.isKnownType(identity)) return;
+        // A read that failed or came back short in a format that may be wrong says where to change it, in place of this.
+        if (readFailed && KeyboardIdentification.formatMayBeWrong(identified)) return;
         this.update((state) => {
             // Not when the keyboard changed meanwhile: the one there now was identified on its own.
             if (state.connectionSerial === serial) state.show({ kind: "untestedFirmware", type: identity.kind });
@@ -535,12 +575,13 @@ export class EditorModel {
         await this.readWith(true);
     }
 
-    private async readWith(announce: boolean): Promise<void> {
+    /** How the read went, or `undefined` when there was none or the keyboard changed meanwhile. */
+    private async readWith(announce: boolean): Promise<"complete" | "incomplete" | "failed" | undefined> {
         const state = this.state;
         const capabilities = state.capabilities();
         const resolved = state.resolvedLayout;
-        if (capabilities === null || resolved === null) return;
-        if (!(state.isReady() && state.readsBack())) return;
+        if (capabilities === null || resolved === null) return undefined;
+        if (!(state.isReady() && state.readsBack())) return undefined;
         const configuration = state.configuration.clone();
         const serial = this.begin("reading");
         let outcome: ReadOutcome;
@@ -548,22 +589,26 @@ export class EditorModel {
             outcome = await this.deps.readKeyboard.execute(configuration, capabilities, resolved.layout);
         } catch {
             const failed = await this.finish(serial, (state) => {
-                state.show({ kind: "readFailed" });
+                state.show(readFailure(state));
                 return true;
             });
-            if (failed !== undefined)
-                this.emit({ action: "read", result: "failed", automatic: !announce, simulated: this.simulated() });
-            return;
+            if (failed === undefined) return undefined;
+            this.emit({ action: "read", result: "failed", automatic: !announce, simulated: this.simulated() });
+            return "failed";
         }
         const result = await this.finish(serial, (state) => {
             state.configuration = outcome.configuration;
-            if (outcome.error !== null) state.show({ kind: "readFailed" });
+            // Short in a format that may be wrong, what came may be another format's records (a standard keyboard
+            // answers a legacy read with fewer records): that says where to change the format.
+            if (outcome.error !== null || (outcome.unread.size > 0 && formatMayBeWrong(state)))
+                state.show(readFailure(state));
             else if (outcome.unread.size > 0) state.show({ kind: "readIncomplete" });
             else if (announce) state.show({ kind: "readComplete" });
             return outcome.error !== null ? "failed" : outcome.unread.size > 0 ? "incomplete" : "complete";
         });
         if (result !== undefined)
             this.emit({ action: "read", result, automatic: !announce, simulated: this.simulated() });
+        return result;
     }
 
     async save(): Promise<void> {
@@ -612,6 +657,8 @@ export class EditorModel {
             if (keyboard === null || resolved === null) return;
             const chosen = chooseLayout.execute(resolved, layout, rotation, keyboard.usb);
             if (state.selection !== null && !KeyboardLayout.has(chosen.layout, state.selection)) state.selection = null;
+            state.group = state.group.filter((control) => KeyboardLayout.has(chosen.layout, control));
+            if (state.group.length < 2) state.group = [];
             state.resolvedLayout = chosen;
             state.isChoosingLayout = false;
         });
@@ -642,7 +689,9 @@ export class EditorModel {
 
     select(control: ControlRef): void {
         this.update((state) => {
-            if (state.isReady()) state.selection = controlIdOf(control);
+            if (!state.isReady()) return;
+            state.selection = controlIdOf(control);
+            state.group = [];
         });
     }
 
@@ -715,7 +764,16 @@ export class EditorModel {
         this.edit((configuration, target) => setKeyDelay.execute(milliseconds, configuration, target));
     }
 
+    /** Clears the selected key, or every control chosen together. */
     clearSelected(): void {
+        const group = this.state.group;
+        if (group.length > 1) {
+            this.edit((configuration, target) => {
+                for (const control of group) clear.execute(configuration, { ...target, control });
+                return clear.execute(configuration, { ...target, control: group[0] ?? null });
+            });
+            return;
+        }
         this.edit((configuration, target) => clear.execute(configuration, target));
     }
 
@@ -735,6 +793,244 @@ export class EditorModel {
 
     setKeyColor(color: Rgb): void {
         this.edit((configuration, target) => setLighting.setKeyColor(keyColorOf(color), configuration, target));
+    }
+
+    // Arranging — a rectangle from an empty place chooses the controls it touches; a control dragged onto another trades
+    // actions with it, and controls chosen together move together, those they cover filling the places they left.
+    // Points are in the drawing's space, as the keyboard is drawn — turned.
+
+    /** How many controls are chosen together — none or one when there is no group. */
+    groupCount(): number {
+        return this.state.group.length;
+    }
+
+    /** A drag began at `point`: on a control it moves that control, or the group it is in; elsewhere it chooses. */
+    dragBegan(point: LayoutPoint): void {
+        this.update((state) => {
+            const geometry = screen.drawnGeometry(state);
+            const layout = state.resolvedLayout?.layout;
+            if (!state.isReady() || geometry === null || layout === undefined) return;
+            const control = controlAt(point, geometry, layout);
+            if (control === null) {
+                state.group = [];
+                state.drag = { kind: "marquee", start: point, current: point };
+                return;
+            }
+            const grouped = state.group.length > 1 && state.group.some((other) => sameControl(other, control));
+            if (!grouped) {
+                state.selection = control;
+                state.group = [];
+            }
+            const controls = grouped ? [...state.group] : [control];
+            state.drag = { kind: "moving", controls, anchor: control, start: point, current: point, moves: null };
+        });
+    }
+
+    dragMoved(point: LayoutPoint): void {
+        this.update((state) => this.moveDrag(state, point));
+    }
+
+    /** The drag ends at `point`: what it chose is chosen, or what it moved lands — when it lands anywhere new. */
+    dragEnded(point: LayoutPoint): void {
+        this.update((state) => {
+            this.moveDrag(state, point);
+            const drag = state.drag;
+            state.drag = null;
+            if (drag === null) return;
+            if (drag.kind === "marquee") {
+                // One control chosen is the selection; several are a group, and none is selected.
+                if (state.group.length === 1) {
+                    state.selection = state.group[0] ?? null;
+                    state.group = [];
+                } else if (state.group.length > 1) {
+                    state.selection = null;
+                }
+                return;
+            }
+            const geometry = screen.drawnGeometry(state);
+            const layout = state.resolvedLayout?.layout;
+            const target = geometry === null || layout === undefined ? null : controlAt(point, geometry, layout);
+            if (target === null || sameControl(target, drag.anchor)) return;
+            if (drag.moves === null || !state.isReady()) {
+                state.show({ kind: "cannotMoveThere" });
+                return;
+            }
+            const outcome = rearrange.execute(drag.moves, state.configuration, state.layer);
+            state.report(outcome);
+            if (outcome.kind !== "applied") return;
+            // The selection follows what was moved.
+            const landed = drag.moves
+                .filter((move) => drag.controls.some((control) => sameControl(control, move.source)))
+                .map((move) => move.control);
+            if (drag.controls.length === 1) state.selection = landed[0] ?? null;
+            else state.group = landed;
+        });
+    }
+
+    dragCancelled(): void {
+        this.update((state) => {
+            if (state.drag?.kind === "marquee") state.group = [];
+            state.drag = null;
+        });
+    }
+
+    /** Chooses no controls together. */
+    clearGroup(): void {
+        this.update((state) => {
+            state.group = [];
+        });
+    }
+
+    private moveDrag(state: EditorState, point: LayoutPoint): void {
+        const drag = state.drag;
+        const geometry = screen.drawnGeometry(state);
+        const layout = state.resolvedLayout?.layout;
+        if (drag === null || geometry === null || layout === undefined) return;
+        if (drag.kind === "marquee") {
+            const area = spanned(drag.start, point);
+            state.drag = { ...drag, current: point };
+            state.group = layout.controls.filter((control) => {
+                const rect = geometry.rect(control);
+                return rect !== null && intersects(rect, area);
+            });
+            return;
+        }
+        const target = controlAt(point, geometry, layout);
+        const moves =
+            target === null || sameControl(target, drag.anchor)
+                ? null
+                : movesOnto(drag.controls, drag.anchor, target, geometry, layout);
+        state.drag = { ...drag, current: point, moves };
+    }
+
+    // Typing on the computer's keyboard — each key, with the modifiers held, goes to the selected key as the Keys page's
+    // keys add it. Modifiers pressed and let go with no key between make the key a modifier key.
+
+    isTypingKeys(): boolean {
+        return this.state.isTypingKeys;
+    }
+
+    setTypingKeys(on: boolean): void {
+        this.update((state) => {
+            state.isTypingKeys = on;
+            state.resetTyping();
+        });
+    }
+
+    /**
+     * A key went down on the computer's keyboard — `code` the browser's name for where it is (`KeyboardEvent.code`).
+     * Returns whether it was taken: then the page keeps it from the browser. A key held down repeating adds nothing.
+     */
+    typedKeyDown(code: string, flags: HeldFlags, isRepeat: boolean): boolean {
+        if (!this.state.isTypingKeys) return false;
+        // A modifier let go while the page didn't have focus is held no more; nor is the Ctrl some browsers report before
+        // AltGr on Windows, which nobody pressed.
+        for (const [heldCode, held] of this.state.typedModifiers) {
+            if ((TypedKeys.held(held, flags) & held) !== Modifiers.NONE) continue;
+            this.state.typedModifiers.delete(heldCode);
+            this.state.typedChord &= ~held;
+        }
+        const modifier = TypedKeys.modifier(code);
+        if (modifier !== null) {
+            this.update((state) => {
+                // The first modifier down starts afresh: a key typed before it was not typed while it was held.
+                if (state.typedModifiers.size === 0) {
+                    state.typedKeyWhileHeld = false;
+                    state.typedChord = Modifiers.NONE;
+                }
+                state.typedModifiers.set(code, modifier);
+                state.typedChord |= modifier;
+            });
+            return true;
+        }
+        if (isRepeat) return true;
+        const usage = TypedKeys.usage(code);
+        const taken = usage !== null && (this.state.capabilities()?.takes(usage) ?? false);
+        const seen = [...this.state.typedModifiers.values()].reduce((all, one) => all | one, Modifiers.NONE);
+        this.update((state) => {
+            state.typedKeyWhileHeld = true;
+            if (taken) state.held = Modifiers.NONE;
+            else state.show({ kind: "keyNotTaken" });
+        });
+        if (taken) {
+            const stroke = KeyStroke.of(TypedKeys.held(seen, flags), usage);
+            this.edit((configuration, target) => appendStroke.execute(stroke, configuration, target));
+        }
+        return true;
+    }
+
+    /** A key went up on the computer's keyboard. Returns whether it was taken. */
+    typedKeyUp(code: string): boolean {
+        if (!this.state.isTypingKeys) return false;
+        if (TypedKeys.modifier(code) === null || !this.state.typedModifiers.has(code)) return true;
+        const state = this.state;
+        state.typedModifiers.delete(code);
+        if (state.typedModifiers.size > 0) return true;
+        const chord = state.typedChord;
+        const keyWent = state.typedKeyWhileHeld;
+        state.resetTyping();
+        if (chord === Modifiers.NONE || keyWent) return true;
+        this.update((state) => {
+            state.held = Modifiers.NONE;
+        });
+        this.edit((configuration, target) => appendStroke.execute(KeyStroke.of(chord, 0), configuration, target));
+        return true;
+    }
+
+    // Communication — how the app talks to the keyboard, kept for each keyboard. A simulated keyboard's is kept apart,
+    // while the page is open, so trying a setting on the simulator changes no keyboard's.
+
+    /** Whether the connected keyboard's communication can be changed now: one that answered, while nothing is under way. */
+    canChangeCommunication(): boolean {
+        const state = this.state;
+        return (
+            state.activity === null &&
+            state.identification?.identity != null &&
+            (this.simulated() || this.deps.keyboardOptions != null)
+        );
+    }
+
+    /** Talks to the connected keyboard another way, reading it again — asked first when changes not saved would go. */
+    setCommunication(choice: CommunicationChoice): void {
+        if (!this.canChangeCommunication()) return;
+        this.requestSwitch({ kind: "communication", choice });
+    }
+
+    private currentOptions(): KeyboardOptions {
+        const model = this.state.currentModel();
+        if (model === null) return KeyboardOptions.DEFAULTS;
+        if (this.simulated()) {
+            return this.state.simulatorOptions.get(KeyboardModel.storageKey(model)) ?? KeyboardOptions.DEFAULTS;
+        }
+        return this.deps.keyboardOptions?.options(model) ?? KeyboardOptions.DEFAULTS;
+    }
+
+    private setCurrentOptions(options: KeyboardOptions): void {
+        const model = this.state.currentModel();
+        if (model === null) return;
+        if (this.simulated()) this.state.simulatorOptions.set(KeyboardModel.storageKey(model), options);
+        else this.deps.keyboardOptions?.save(options, model);
+    }
+
+    /** The simulated keyboards' options, for identifying one. */
+    private simulatorOptions(): KeyboardOptionsRepository {
+        const kept = this.state.simulatorOptions;
+        return {
+            options: (model) => kept.get(KeyboardModel.storageKey(model)) ?? KeyboardOptions.DEFAULTS,
+            save: () => {},
+        };
+    }
+
+    private async applyCommunication(choice: CommunicationChoice): Promise<void> {
+        if (this.state.currentModel() === null || this.state.activity !== null) return;
+        this.setCurrentOptions({ ...this.currentOptions(), recordFormat: choice });
+        this.update((state) => {
+            state.identification = null;
+            state.selection = null;
+            state.group = [];
+            state.drag = null;
+        });
+        await this.identify();
     }
 
     // Simulator
@@ -784,7 +1080,7 @@ export class EditorModel {
     }
 
     keyboardInfo(): KeyboardInfo | null {
-        return screen.keyboardInfo(this.state);
+        return screen.keyboardInfo(this.state, this.currentOptions().recordFormat);
     }
 
     /** The keyboards plugged in, to choose which is open — only when there is more than one. */

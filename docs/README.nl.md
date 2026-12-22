@@ -12,6 +12,7 @@
 <p align="center"><a href="https://mini-kb.hobbyworker.me/nl/">Website</a> · <a href="https://hobbyworker.me/nl/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contact</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <b>Nederlands</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+
 Een webcomponent die vanuit de browser via WebHID toetsinstellingen naar kleine USB-macrotoetsenborden uit de
 884x-serie schrijft – zonder dat je iets hoeft te installeren. Voor elke actie van een toets of draaiknop (linksom
 draaien, indrukken, rechtsom draaien) stelt de app op de lagen 1–3 toetsaanslagen, een mediatoets of een muisactie
@@ -75,17 +76,28 @@ Deze repository bevat alleen de broncode – hier staan geen releases of gehoste
 2. Bij een toetsenbord dat zijn vorm niet doorgeeft, kies je de eerste keer de indeling – een van de indelingen uit
    de app van de fabrikant – en hoe het voor je ligt. De app onthoudt beide in deze browser voor die USB-ID. Met
    **Vorm…** en **Roteer** wijzig je ze later; een toetsenbord dat zijn vorm heeft doorgegeven, kun je alleen roteren.
-3. Kies een laag en daarna op het toetsenbord de toets of de actie van de draaiknop.
+3. Kies een laag en daarna op het toetsenbord de toets of de actie van de draaiknop. Sleep een toets of een actie van
+   een draaiknop naar een andere om ze om te wisselen. Sleep vanaf een lege plek om er meerdere te selecteren en sleep
+   er daarna een van om ze allemaal te verplaatsen.
 4. Geef er een actie aan:
    - **Toetsen** – houd speciale toetsen ingedrukt en klik dan op toetsen; elke klik voegt een toetsaanslag toe.
      **Alleen speciale toetsen** maakt van de toets een speciale toets. **QWERTY** legt de toetsen neer zoals op een
      volledig toetsenbord, **ABC** in groepen; alleen toetsen die het toetsenbord ondersteunt, zijn aan te klikken.
+   - **Typen op toetsenbord**, naast **QWERTY** en **ABC** – druk op de toetsen van je eigen toetsenbord in plaats van
+     erop te klikken. Ingedrukte speciale toetsen gaan mee, en alleen speciale toetsen indrukken maakt er een speciale
+     toets van. Zolang dit aanstaat, gaan toetscombinaties naar de toets en niet naar de app. Toetscombinaties die de
+     browser of het systeem voor zichzelf houdt, zoals Ctrl+W of ⌘W, komen niet binnen: klik die op het scherm aan.
    - **Multimedia**, **Muis** – vervangen wat de toets eerst deed.
    - **LED** – de verlichting van de laag; op nieuwere firmware selecteer je een van de toetsen 1–16 om die een kleur
      te geven.
    - **Vertraging** – op firmware die wachttijden onthoudt.
 5. **Bewaar** schrijft wat er gewijzigd is en leest het daarna terug, om te controleren of het toetsenbord het heeft
-   overgenomen. **Lees uit** vraagt het toetsenbord wat erop staat.
+   overgenomen. **Lees uit** vraagt het toetsenbord wat erop staat. De browser vraagt om bevestiging voordat je de
+   pagina verlaat als er wijzigingen niet zijn bewaard of als **Typen op toetsenbord** aanstaat.
+
+In **Toetsenbordinformatie** (ⓘ) bepaalt **Communicatie** hoe de app met het toetsenbord praat. **Automatisch** volgt
+het doorgegeven type en probeert bij een nog niet getest type beide manieren; **Ouder** en **Standaard** leggen er een
+vast. Worden toetsen niet goed uitgelezen of bewaard, probeer dan een andere.
 
 Het menu (☰) bevat **Apparaatlogboek**, dat onder het toetsenbord elk geschreven report en elk antwoord toont, en
 **Simulator**, waarmee je de app uitprobeert zonder het toetsenbord in kwestie: de app gedraagt zich alsof er een is
@@ -163,7 +175,7 @@ Nul waarschuwingen is de norm. Waarschuwingen worden opgelost, niet uitgeschakel
 - Toetsenborden die hun type niet doorgeven, kunnen hun instellingen niet melden, dus de app toont alleen wat erin is
   ingesteld.
 - Eén toetsenbord tegelijk.
-- Muisbewegingen en slepen worden niet aangeboden.
+- Een toets kan de muis niet bewegen en ook niet slepen.
 
 ## Licentie
 

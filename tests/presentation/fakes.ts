@@ -4,6 +4,9 @@ import {
     AttachedKeyboards,
     ChooseLayoutUseCase,
     IdentifyKeyboardUseCase,
+    KeyboardModel,
+    KeyboardOptions,
+    KeyboardOptionsUseCase,
     KeyboardSource,
     KeyboardSourceUseCase,
     KeyColor,
@@ -18,6 +21,7 @@ import {
     UsbIdentity,
     formatUsbIdentity,
     controlKey,
+    ReadAnswer,
     type ConnectedKeyboard,
     type ConnectionState,
     type ControlId,
@@ -29,6 +33,7 @@ import {
     type KeyboardDeviceRepository,
     type KeyboardIdentity,
     type KeyboardLayout,
+    type KeyboardOptionsRepository,
     type KeyboardSourceRepository,
     type LayerLighting,
     type LayerRead,
@@ -99,6 +104,19 @@ export class FakeConnection implements KeyboardConnectionRepository {
     }
 }
 
+/** Each keyboard's options, in memory. */
+export class FakeOptions implements KeyboardOptionsRepository {
+    readonly kept = new Map<string, KeyboardOptions>();
+
+    options(model: KeyboardModel): KeyboardOptions {
+        return this.kept.get(KeyboardModel.storageKey(model)) ?? KeyboardOptions.DEFAULTS;
+    }
+
+    save(options: KeyboardOptions, model: KeyboardModel): void {
+        this.kept.set(KeyboardModel.storageKey(model), options);
+    }
+}
+
 /** A keyboard that answers as told, and keeps what is written to it — as told — for reading back. */
 export class FakeDevice implements KeyboardDeviceRepository {
     identity: KeyboardIdentity | null = null;
@@ -122,6 +140,15 @@ export class FakeDevice implements KeyboardDeviceRepository {
     readHeld: Promise<void> | null = null;
     /** When set, a write is done only once this settles. */
     writeHeld: Promise<void> | null = null;
+    /** The formats the keyboard answers a read in. */
+    readsIn: RecordFormat[] = ["standard", "legacy"];
+    /** The formats it was asked to read in, in order. */
+    readonly probed: RecordFormat[] = [];
+
+    async readAnswer(format: RecordFormat): Promise<ReadAnswer> {
+        this.probed.push(format);
+        return this.readsIn.includes(format) ? { records: 24, isWhole: true } : ReadAnswer.NOTHING;
+    }
 
     async askIdentity(): Promise<KeyboardIdentity | null> {
         this.asked += 1;
@@ -208,24 +235,26 @@ export interface FixtureOptions {
     readonly withoutAccess?: boolean;
 }
 
-export async function fixture(options: FixtureOptions = {}) {
+export async function fixture(settings: FixtureOptions = {}) {
     const connection = new FakeConnection();
     const device = new FakeDevice();
     const profiles = new Profiles();
+    const options = new FakeOptions();
     const editor = new EditorModel({
         observeConnection: new ObserveConnectionUseCase(connection),
         retryConnection: new RetryConnectionUseCase(connection),
-        identifyKeyboard: new IdentifyKeyboardUseCase(device, 1),
+        identifyKeyboard: new IdentifyKeyboardUseCase(device, options, 1),
         resolveLayout: new ResolveLayoutUseCase(profiles),
         chooseLayout: new ChooseLayoutUseCase(profiles),
         readKeyboard: new ReadKeyboardUseCase(device),
         saveKeyboard: new SaveKeyboardUseCase(device),
-        keyboardSource: options.source === undefined ? null : new KeyboardSourceUseCase(options.source),
+        keyboardSource: settings.source === undefined ? null : new KeyboardSourceUseCase(settings.source),
         attachedKeyboards: {
             observe: new ObserveAttachedKeyboardsUseCase(connection),
             select: new SelectKeyboardUseCase(connection),
         },
-        requestAccess: options.withoutAccess ? null : new RequestKeyboardAccessUseCase(connection),
+        requestAccess: settings.withoutAccess ? null : new RequestKeyboardAccessUseCase(connection),
+        keyboardOptions: new KeyboardOptionsUseCase(options),
     });
     const stop = editor.start();
     await settle();
@@ -233,6 +262,7 @@ export async function fixture(options: FixtureOptions = {}) {
         connection,
         device,
         profiles,
+        options,
         editor,
         stop,
         async plug(keyboard: ConnectedKeyboard): Promise<void> {

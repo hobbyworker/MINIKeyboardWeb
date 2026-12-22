@@ -3,6 +3,8 @@
 
 import type {
     ActionCaption,
+    CommunicationChoice,
+    CommunicationState,
     ControlTitle,
     EditorTab,
     InfoChannel,
@@ -328,6 +330,8 @@ export function noticeMessage(notice: Notice): string {
             );
         case "readFailed":
             return t("Reading from the keyboard failed.");
+        case "readFailedTryOtherFormat":
+            return t("Reading from the keyboard failed. Try changing Communication in Keyboard Information (ⓘ).");
         case "writeFailed":
             return t("Writing to the keyboard failed (%@).", errorCode(notice.code));
         case "keyboardGone":
@@ -342,6 +346,10 @@ export function noticeMessage(notice: Notice): string {
             return t("Only keys 1–%lld have a color. Select one of them.", notice.keys);
         case "unsupported":
             return t("This keyboard can’t do that.");
+        case "cannotMoveThere":
+            return t("They can’t all be moved there.");
+        case "keyNotTaken":
+            return t("This keyboard doesn’t take this key.");
     }
 }
 
@@ -466,5 +474,31 @@ export function commandsText(commands: InfoCommands): string {
             return t("884x · Doesn’t Answer Identification");
         case "unknown":
             return "—";
+    }
+}
+
+export function communicationTitle(choice: CommunicationChoice): string {
+    switch (choice) {
+        case "automatic":
+            return t("Automatic");
+        case "legacy":
+            return t("Legacy");
+        case "standard":
+            return t("Standard");
+    }
+}
+
+/** What is in use while the keyboard is connected, and why. */
+export function communicationStatus(communication: CommunicationState): string {
+    const format = communication.inUse === "standard" ? t("Standard") : t("Legacy");
+    switch (communication.settlement) {
+        case "byType":
+            return t("In use: %@ — by the type the keyboard reports.", format);
+        case "chosen":
+            return t("In use: %@ — as chosen.", format);
+        case "answered":
+            return t("In use: %@ — the keyboard answered it.", format);
+        case "unanswered":
+            return t("In use: %@ — the keyboard answered neither way, so this is a guess.", format);
     }
 }

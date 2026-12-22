@@ -20,6 +20,7 @@ import {
     KeyboardIdentity,
     KeyboardLayout,
     KeyboardSource,
+    IdentifyKeyboardUseCase,
     KeyColor,
     KeyMacro,
     KeyStroke,
@@ -169,6 +170,48 @@ describe("simulated keyboards", () => {
         expect(outcome.kind === "saved" && outcome.check).toEqual({ kind: "matched" });
         expect(outcome.kind === "saved" && outcome.configuration.hasUnsavedChanges()).toBe(false);
         expect(keyboard.record(1, 25)?.[0]).toBe(0xfd);
+    });
+
+    /** A 1189:8840 whose firmware takes the legacy format though its type says standard — found by asking both. */
+    it("a type 77 keyboard answers the legacy read", async () => {
+        const model = SimulatedModel.all().find((each) => SimulatedModel.id(each) === "1189:8840-3-1-77-legacy");
+        if (model === undefined) throw new Error("no type 77 model");
+        expect(SimulatedModel.recordFormat(model)).toBe("legacy");
+        const keyboard = new SimulatedKeyboard(model);
+        const repository = device(keyboard, new DeviceLogStore());
+        expect(await repository.readAnswer("standard")).toEqual({ records: 0, isWhole: false });
+        expect(await repository.readAnswer("legacy")).toEqual({ records: 24, isWhole: true });
+        const identification = await new IdentifyKeyboardUseCase(repository).execute(model.usb);
+        expect(identification).toEqual({
+            format: "legacy",
+            identity: KeyboardIdentity.of(3, 1, 77),
+            settlement: "answered",
+        });
+        const read = await repository.readActions(0, "legacy", named("3add1"));
+        expect(read.unread).toEqual([]);
+    });
+
+    /**
+     * A type below 10 on standard firmware, which answers 15 records of a legacy read as the 514C:8850 does: it is talked
+     * to in standard records, and what is saved reads back.
+     */
+    it("a part of a legacy read isn't taken for legacy firmware", async () => {
+        const identity = KeyboardIdentity.of(3, 1, 5);
+        const usb = UsbIdentity.of(0x1189, 0x8840);
+        const keyboard = new SimulatedKeyboard({ usb, kind: { kind: "identified", identity }, firmware: "standard" });
+        const repository = device(keyboard, new DeviceLogStore());
+        expect(await repository.readAnswer("legacy")).toEqual({ records: 15, isWhole: false });
+        const identification = await new IdentifyKeyboardUseCase(repository).execute(usb);
+        expect(identification).toEqual({ format: "standard", identity, settlement: "answered" });
+
+        const layout = named("3add1");
+        const press = ControlId.knob(1, "press");
+        const configuration = new KeyboardConfiguration(3);
+        configuration.set(KeyAction.media(MediaKey.MUTE), press, 0);
+        await repository.write(configuration, identification.format, layout);
+        const read = await repository.readActions(0, "standard", layout);
+        expect(read.unread).toEqual([]);
+        expect(read.actions.get(controlKey(press))).toEqual(KeyAction.media(MediaKey.MUTE));
     });
 
     it("an unidentified keyboard answers nothing", async () => {

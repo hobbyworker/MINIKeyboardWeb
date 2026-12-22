@@ -281,6 +281,7 @@ describe("keyboard info", () => {
         expect(info?.interfaces.map((each) => each.isConfiguration)).toEqual([true, false, false, false, false]);
         expect(info?.channel).toEqual({ interface: 0, path: "hid", reportId: 3, reportLength: 65 });
         expect(info?.commands).toBe("unidentified");
+        expect(info?.communication).toBeNull();
     });
 
     /** What the browser doesn't say stays unsaid; what the keyboard answers is its firmware. */
@@ -299,6 +300,7 @@ describe("keyboard info", () => {
             interfaces: [],
             channel: { interface: 0, path: "hid", reportId: 3, reportLength: 65 },
             commands: "standard",
+            communication: { choice: "automatic", inUse: "standard", settlement: "byType" },
         });
         await unplug();
         device.identity = null;
